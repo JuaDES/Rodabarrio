@@ -2,9 +2,9 @@
 
 Sistema de préstamo de bicicletas y monopatines de la **Asociación Vecinal Los Aromos**. Los vecinos ven qué hay en cada estación, reservan un vehículo por 10 minutos, lo retiran, lo devuelven en cualquier estación con lugar y ven cuánto deben. El operador de la asociación controla el estado de las estaciones y los vehículos, da de alta estaciones y vehículos, manda vehículos a mantenimiento, registra los pagos en la sede y cambia las tarifas.
 
-**Aplicación publicada:** _(completar después de publicar: enlace de Netlify)_
+**Aplicación publicada:** https://rodabarrio.netlify.app
 
-**API publicada:** _(completar después de publicar: enlace de Render)_
+**API publicada:** https://rodabarrio-api.onrender.com
 
 Proyecto final del bootcamp Generación T (Módulo 5), hecho con desarrollo guiado por especificación y un equipo de agentes (ver `AGENTS.md`).
 

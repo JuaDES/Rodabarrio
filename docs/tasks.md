@@ -32,7 +32,7 @@
 | T22 | Pantallas del vecino | ✅ Hecha |
 | T23 | Pantallas del operador | ✅ Hecha |
 | T24 | Colección de Postman, README e informe | ✅ Hecha |
-| T25 | Publicación en internet | ⬜ Pendiente |
+| T25 | Publicación en internet | ✅ Hecha |
 
 ## Etapa 1 — Base
 

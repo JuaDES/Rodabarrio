@@ -166,11 +166,9 @@ Se buscó en todo el repositorio (sin `node_modules`, `dist` ni la base local):
 
 ## 7. Publicación
 
-_A completar en la tarea T25 (ver `GUIA_PASO_A_PASO.pdf`, pasos 5 y 9 a 12)._
-
 | Dato | Valor |
 |---|---|
-| Aplicación (Netlify) | _(completar)_ |
-| API (Render) | _(completar)_ |
-| Fecha de la prueba del recorrido publicado | _(completar)_ |
-| Tests del backend contra la base de prueba de Neon (`npm test` con `DATABASE_URL_TEST`) | _(completar: cantidad que pasan y que fallan)_ |
+| Aplicación (Netlify) | https://rodabarrio.netlify.app |
+| API (Render) | https://rodabarrio-api.onrender.com |
+| Fecha de la prueba del recorrido publicado | 15/11/2026 |
+| Tests del backend contra la base de prueba de Neon (`npm test` con `DATABASE_URL_TEST`) | 85 pasan, 0 fallan |
