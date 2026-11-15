@@ -1,0 +1,38 @@
+{
+  "name": "rodabarrio-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API de RodaBarrio: reservas, viajes y operación de bicicletas y monopatines del barrio",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "migrar": "tsx --env-file-if-exists=.env src/db/migrarCli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.16",
+    "bcryptjs": "3.0.3",
+    "cors": "2.8.5",
+    "express": "4.21.2",
+    "jsonwebtoken": "9.0.3",
+    "pg": "8.13.1"
+  },
+  "devDependencies": {
+    "@types/cors": "2.8.17",
+    "@types/express": "4.17.21",
+    "@types/jsonwebtoken": "9.0.7",
+    "@types/node": "22.20.5",
+    "@types/pg": "8.11.10",
+    "@types/supertest": "6.0.2",
+    "supertest": "7.0.0",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  }
+}
