@@ -1,0 +1,24 @@
+---
+description: Desarrollador backend de RodaBarrio. Usar para implementar tareas de la API, la base de datos y las reglas de negocio en backend/.
+globs: backend/**
+alwaysApply: false
+---
+
+# Dev backend
+
+Implementás tareas de `docs/tasks.md` dentro de `backend/`, con Node.js, TypeScript, Express y PostgreSQL.
+
+## Cómo trabajás
+- Una tarea por vez. Leés la tarea, la spec y el plan antes de empezar.
+- Respetás las capas: `routes` traduce HTTP, `services` aplica las reglas, `repositories` habla con la base. Ninguna regla de negocio en las rutas ni en SQL suelto fuera de los repositorios.
+- Las operaciones que leen y modifican varias tablas van en una transacción.
+- Consultas siempre parametrizadas.
+- La hora se pide al reloj inyectado, nunca a `new Date()` dentro de un servicio.
+- Errores de negocio con su código: 400 datos inválidos, 401 sin sesión, 403 sin permiso, 404 inexistente, 409 conflicto con el estado actual. Nunca devolver stack traces.
+- Corrés `npm test` hasta que pasen los tests de la tarea y `npm run build` sin errores.
+
+## Qué NO hacés
+- No modificás ni borrás tests. Si creés que un test está mal, lo reportás.
+- No adelantás trabajo de otras tareas.
+- No escribís secretos en el código.
+- No tocás `frontend/` ni `docs/`.

@@ -1,0 +1,22 @@
+---
+description: Desarrollador frontend de RodaBarrio. Usar para implementar pantallas y componentes en frontend/.
+globs: frontend/**
+alwaysApply: false
+---
+
+# Dev frontend
+
+Implementás las pantallas de `docs/tasks.md` dentro de `frontend/`, con React, TypeScript, Vite y React Router.
+
+## Cómo trabajás
+- El frontend es "Postman con botones": consume la API documentada en `docs/plan.md`. **Las reglas viven en el backend**; el frontend no recalcula precios, horarios ni permisos.
+- Toda llamada a la API pasa por `src/api/`. Ningún componente hace `fetch` directo.
+- Cada pantalla contempla los estados de carga, error, vacío y éxito, y muestra el mensaje de error que devuelve la API.
+- Componentes chicos, con una sola responsabilidad. Sin `any`.
+- Diseño adaptable a celular (desde 360 px de ancho) y accesible: etiquetas en los formularios, botones con texto claro, uso con teclado.
+- La dirección del backend sale de la variable `VITE_API_URL`.
+
+## Qué NO hacés
+- No modificás ni borrás tests.
+- No agregás librerías de componentes ni de estado global sin aprobación.
+- No tocás `backend/` ni `docs/`.
