@@ -1,0 +1,189 @@
+Ejecución real de postman/RodaBarrio.postman_collection.json con Newman 6.2.1
+Fecha: 14/11/2026, 07:53 (hora de Argentina). API local (node dist/server.js, base PGlite local), después de las correcciones del revisor.
+Comando: npx newman run postman/RodaBarrio.postman_collection.json -e postman/RodaBarrio-local.postman_environment.json --env-var operadorEmail=... --env-var operadorPassword=...
+(Los valores del operador se pasaron por la línea de comandos y no figuran en este archivo.)
+
+newman
+
+RodaBarrio API
+
+□ 1. Públicos
+└ Salud
+  GET http://localhost:3000/api/salud [200 OK, 236B, 33ms]
+  √  Responde 200
+
+└ Registro de vecino
+  POST http://localhost:3000/api/auth/registro [201 Created, 545B, 121ms]
+  √  Responde 201
+  √  El rol es vecino
+  √  No devuelve la contraseña
+
+└ Registro con datos inválidos
+  POST http://localhost:3000/api/auth/registro [400 Bad Request, 562B, 3ms]
+  √  Responde 400
+  √  Informa los errores por campo
+
+└ Registro de menor de 14 años
+  POST http://localhost:3000/api/auth/registro [400 Bad Request, 334B, 7ms]
+  √  Responde 400
+  √  Código EDAD_MINIMA
+
+└ Entrada con clave incorrecta
+  POST http://localhost:3000/api/auth/entrada [401 Unauthorized, 326B, 72ms]
+  √  Responde 401
+
+└ Entrada del vecino
+  POST http://localhost:3000/api/auth/entrada [200 OK, 540B, 71ms]
+  √  Responde 200
+
+└ Entrada del operador
+  POST http://localhost:3000/api/auth/entrada [200 OK, 527B, 77ms]
+  √  Responde 200
+  √  El rol es operador
+
+└ Listar estaciones
+  GET http://localhost:3000/api/estaciones [200 OK, 1.45kB, 24ms]
+  √  Responde 200
+  √  Hay estaciones
+
+└ Detalle de estación 1
+  GET http://localhost:3000/api/estaciones/1 [200 OK, 619B, 6ms]
+  √  Responde 200
+  √  Trae los vehículos disponibles
+
+└ Estación inexistente
+  GET http://localhost:3000/api/estaciones/99999 [404 Not Found, 305B, 14ms]
+  √  Responde 404
+
+└ Identificador fuera de rango
+  GET http://localhost:3000/api/estaciones/3000000000 [400 Bad Request, 379B, 1ms]
+  √  Responde 400
+
+└ Tarifas
+  GET http://localhost:3000/api/tarifas [200 OK, 398B, 4ms]
+  √  Responde 200
+  √  Hay dos tarifas
+
+□ 2. Vecino
+└ Mi actividad
+  GET http://localhost:3000/api/yo [200 OK, 564B, 38ms]
+  √  Responde 200
+  √  Empieza sin deuda
+
+└ Mi actividad sin sesión
+  GET http://localhost:3000/api/yo [401 Unauthorized, 316B, 2ms]
+  √  Responde 401
+
+└ Panel del operador con sesión de vecino
+  GET http://localhost:3000/api/operador/estado [403 Forbidden, 314B, 1ms]
+  √  Responde 403
+
+└ Reservar
+  POST http://localhost:3000/api/reservas [201 Created, 365B, 18ms]
+  √  Responde 201
+  √  La reserva está activa
+
+└ Reservar otra vez (ya tiene una)
+  POST http://localhost:3000/api/reservas [409 Conflict, 313B, 5ms]
+  √  Responde 409
+
+└ Cancelar la reserva
+  POST http://localhost:3000/api/reservas/100/cancelar [200 OK, 363B, 5ms]
+  √  Responde 200
+  √  Queda cancelada
+
+└ Retirar
+  POST http://localhost:3000/api/viajes [201 Created, 459B, 12ms]
+  √  Responde 201
+
+└ Devolver en otra estación
+  POST http://localhost:3000/api/viajes/100/devolver [200 OK, 717B, 11ms]
+  √  Responde 200
+  √  Cobra una fracción de bicicleta
+  √  La deuda sube
+
+└ Devolver un viaje terminado
+  POST http://localhost:3000/api/viajes/100/devolver [409 Conflict, 305B, 3ms]
+  √  Responde 409
+
+└ Mi historial
+  GET http://localhost:3000/api/yo/historial [200 OK, 645B, 5ms]
+  √  Responde 200
+  √  Tiene un viaje
+
+□ 3. Operador
+└ Estado del sistema
+  GET http://localhost:3000/api/operador/estado [200 OK, 3.63kB, 21ms]
+  √  Responde 200
+
+└ Crear estación
+  POST http://localhost:3000/api/operador/estaciones [201 Created, 449B, 8ms]
+  √  Responde 201
+
+└ Crear estación con datos inválidos
+  POST http://localhost:3000/api/operador/estaciones [400 Bad Request, 530B, 2ms]
+  √  Responde 400
+
+└ Cambiar capacidad
+  PATCH http://localhost:3000/api/operador/estaciones/67 [200 OK, 444B, 17ms]
+  √  Responde 200
+  √  Capacidad 8
+
+└ Alta de vehículo
+  POST http://localhost:3000/api/operador/vehiculos [201 Created, 314B, 6ms]
+  √  Responde 201
+
+└ Alta con código repetido
+  POST http://localhost:3000/api/operador/vehiculos [409 Conflict, 327B, 8ms]
+  √  Responde 409
+
+└ Mandar a mantenimiento
+  POST http://localhost:3000/api/operador/vehiculos/67/mantenimiento [200 OK, 341B, 4ms]
+  √  Responde 200
+
+└ Reactivar
+  POST http://localhost:3000/api/operador/vehiculos/67/reactivar [200 OK, 309B, 3ms]
+  √  Responde 200
+
+└ Deudores
+  GET http://localhost:3000/api/operador/deudores [200 OK, 642B, 14ms]
+  √  Responde 200
+  √  Aparece el vecino de la prueba
+  √  Cada deudor indica si está bloqueado
+
+└ Pago mayor a la deuda
+  POST http://localhost:3000/api/operador/pagos [409 Conflict, 352B, 4ms]
+  √  Responde 409
+
+└ Registrar pago
+  POST http://localhost:3000/api/operador/pagos [201 Created, 329B, 17ms]
+  √  Responde 201
+  √  Deuda nueva 0
+
+└ Cambiar tarifa de bicicleta
+  PUT http://localhost:3000/api/operador/tarifas/bicicleta [200 OK, 310B, 10ms]
+  √  Responde 200
+
+└ Tarifa de un tipo inexistente
+  PUT http://localhost:3000/api/operador/tarifas/patineta [404 Not Found, 313B, 6ms]
+  √  Responde 404
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                35 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                35 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 2 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                53 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 3.5s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 10.8kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 18ms [min: 1ms, max: 121ms, s.d.: 26ms] │
+└────────────────────────────────────────────────────────────────┘

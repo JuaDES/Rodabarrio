@@ -1,0 +1,17 @@
+﻿Frontend: npm test (Vitest 2.1.8). Corrida del 14/11/2026 07:53 (hora de Argentina).
+
+
+ RUN  v2.1.8 C:/Users/Nicoleta/Desktop/Generación T - Trabajos/Módulo 5 - Proyecto Final/rodabarrio/frontend
+
+ ✓ src/utils/formato.test.ts > formato > muestra pesos con separador de miles
+ ✓ src/utils/formato.test.ts > formato > muestra fechas y horas en hora de Argentina aunque el instante sea UTC
+ ✓ src/utils/formato.test.ts > formato > duración y cuenta regresiva
+ ✓ src/utils/formato.test.ts > errores de la API > toma el mensaje y los errores por campo de la respuesta
+ ✓ src/utils/formato.test.ts > errores de la API > si la respuesta no trae formato conocido usa un mensaje genérico
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  07:55:01
+   Duration  443ms (transform 39ms, setup 0ms, collect 42ms, tests 22ms, environment 0ms, prepare 125ms)
+
+
