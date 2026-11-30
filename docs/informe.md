@@ -77,11 +77,13 @@ Corrida del 14/11/2026 con `npm test` (Vitest 2.1.8 + Supertest, PostgreSQL en m
 
 `npm test` (Vitest): **1 archivo, 5 tests, 5 pasan.** Prueban el formato de pesos, fechas y horas en hora de Argentina, la cuenta regresiva y cómo se leen los errores de la API. `npm run build` (que incluye la verificación de TypeScript) sin errores.
 
-### 5.3 Limitación: las pruebas de concurrencia todavía no corrieron en PostgreSQL real
+### 5.3 Pruebas de concurrencia en PostgreSQL real (Neon)
 
-Las pruebas de pedidos simultáneos (RN16 y RN17 en `reservas.test.ts`, RN24 en `viajes.test.ts`, RN32 en `operador.test.ts`) **corrieron solo con PGlite**. PGlite tiene una sola conexión, así que las transacciones se ejecutan de a una (`backend/src/db/db.ts`): esas pruebas comprueban que el segundo pedido recibe 409, pero **no prueban los bloqueos `FOR UPDATE`**, porque las transacciones nunca llegan a cruzarse. En esta computadora no había PostgreSQL ni una cuenta de Neon para probarlo.
+Durante el desarrollo, las pruebas de pedidos simultáneos (RN16 y RN17 en `reservas.test.ts`, RN24 en `viajes.test.ts`, RN32 en `operador.test.ts`) **corrieron solo con PGlite**. PGlite tiene una sola conexión, así que las transacciones se ejecutan de a una (`backend/src/db/db.ts`): ahí esas pruebas comprueban que el segundo pedido recibe 409, pero **no prueban los bloqueos `FOR UPDATE`**, porque las transacciones nunca llegan a cruzarse. En la computadora de desarrollo no había PostgreSQL ni una cuenta de Neon para probarlo.
 
-Por eso, correr los tests contra la base de prueba de Neon (`DATABASE_URL_TEST`) es parte obligatoria de T25, y su resultado va en la sección 7. Si alguna de esas pruebas falla en Neon, se reabre la tarea que corresponda (T11, T14, T15 o T19).
+Por eso, correr los tests contra la base de prueba de Neon (`DATABASE_URL_TEST`) quedó como parte obligatoria de T25. Con Neon la API usa un pool de conexiones de `pg`, y los pedidos simultáneos de esas pruebas llegan por conexiones distintas: ahí sí se cruzan las transacciones y entran en juego los bloqueos.
+
+**Resultado:** el 15/11/2026, el responsable del proyecto corrió `npm test` con `DATABASE_URL_TEST` apuntando a la base `rodabarrio_test` de Neon: **85 tests, 85 pasan, 0 fallan**, incluidas las cuatro pruebas de concurrencia. Ninguna tarea se reabrió. La salida de esa corrida no se guardó en `docs/pruebas/`; el dato es el que registró el responsable en la sección 7.
 
 ### 5.4 Pruebas de la API con Postman
 
@@ -107,7 +109,7 @@ Un agente revisor, con las reglas de `.cursor/rules/revisor.mdc` y sin el contex
   - En el 1 se cambió el orden en `reservar`, `cancelar` y `retirar`.
   - En el 3 y el 4 primero se escribió el test y después el código. El test del 4 se corrió antes del arreglo y **falló** (`bloqueado` venía `undefined`); el del 3 se agregó cuando el arreglo ya estaba hecho, así que no se lo vio fallar.
   - En el 5, la pantalla ahora le pregunta al backend al llegar a 0.
-- **Segunda revisión: APROBADO.** El hallazgo 2 quedó aceptado como limitación documentada, con la condición de correr las pruebas en Neon como parte de T25.
+- **Segunda revisión: APROBADO.** El hallazgo 2 quedó aceptado como limitación documentada, con la condición de correr las pruebas en Neon como parte de T25. La condición se cumplió: 85 de 85 tests pasan en Neon (sección 5.3).
 - **Tercera revisión: APROBADO**, sin hallazgos. Revisó el cambio de `config.ts` (sección 5.7) y confirmó que este informe y `tasks.md` cumplen las condiciones del hallazgo 2. Recomendó advertir en la guía que `DATABASE_URL_TEST` nunca apunte a la base de producción, porque los tests borran las tablas: la advertencia se agregó.
 
 ### 5.6 Prueba en el navegador (escritorio y celular)
@@ -160,11 +162,11 @@ Se buscó en todo el repositorio (sin `node_modules`, `dist` ni la base local):
 
 ## 6. Lo que no se pudo probar
 
-- **Los tests contra Neon**, incluidas las pruebas de concurrencia en PostgreSQL real (sección 5.3). Requieren la cuenta del responsable del proyecto.
-- **La versión publicada** (Render, Netlify, CORS en internet): requiere sus cuentas. Es la tarea T25.
 - En el navegador **no** se probaron el límite de deuda de $3000, el bloqueo por 3 reservas vencidas ni el vencimiento real de una reserva a los 10 minutos: hacerlos de verdad lleva horas de uso. Están cubiertos por los tests automáticos, que adelantan el reloj.
 
 ## 7. Publicación
+
+La aplicación quedó publicada el 15/11/2026: frontend en Netlify, API en Render y base en Neon, con CORS limitado a la dirección de Netlify. Ese mismo día, el responsable del proyecto probó el recorrido principal desde internet.
 
 | Dato | Valor |
 |---|---|
