@@ -1,0 +1,14 @@
+Salida de npm audit después de la mejora H02 (docs/mejoras.md).
+Versión de npm: 11.20.0
+
+== backend: npm audit (todas las dependencias)
+found 0 vulnerabilities
+
+== backend: npm audit --omit=dev (solo producción)
+found 0 vulnerabilities
+
+== frontend: npm audit (todas las dependencias)
+found 0 vulnerabilities
+
+== frontend: npm audit --omit=dev (solo producción)
+found 0 vulnerabilities

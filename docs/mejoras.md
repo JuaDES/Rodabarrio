@@ -26,7 +26,7 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 | ID | Hallazgo | Área | Gravedad | Entrega | Estado |
 |---|---|---|---|---|---|
 | H01 | Se pueden probar contraseñas sin límite (fuerza bruta) | Ingreso | Crítica | Día 1 | **Corregido** |
-| H02 | Dependencias con vulnerabilidades conocidas | Dependencias | Alta | — | Pendiente |
+| H02 | Dependencias con vulnerabilidades conocidas | Dependencias | Alta | Día 1-2 | **Corregido** |
 | H03 | Con contraseñas de más de 72 bytes, otra contraseña también entra | Ingreso | Alta | — | Pendiente |
 | H04 | Registrar un pago no pide confirmación y no se puede deshacer | Experiencia de uso | Alta | — | Pendiente |
 | H05 | Faltan las cabeceras de seguridad (frontend y API) | Seguridad | Media | — | Pendiente |
@@ -39,6 +39,7 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 | H12 | Cancelar una reserva no pide confirmación | Experiencia de uso | Baja | — | Pendiente |
 | H13 | El título de la pestaña es siempre el mismo | Accesibilidad | Baja | — | Pendiente |
 | H14 | El historial muestra 100 viajes como máximo y no avisa | Experiencia de uso | Baja | — | Pendiente |
+| H15 | La aplicación no tiene ícono de pestaña | Experiencia de uso | Baja | — | Pendiente |
 
 ## Hallazgos
 
@@ -62,7 +63,25 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 - **Cómo reproducirlo:** `npm audit` en `backend` y en `frontend`.
   - Resultado obtenido: backend, 11 vulnerabilidades (2 críticas, 4 altas, 5 moderadas); frontend, 8 (2 críticas, 4 altas, 2 moderadas).
   - Resultado esperado: sin vulnerabilidades conocidas en lo que corre en producción.
-- **Gravedad:** Alta. **Estado:** Pendiente.
+- **Gravedad:** Alta. **Entrega:** Día 1-2. **Estado:** Corregido.
+- **Corrección:** se actualizaron las librerías afectadas a versiones exactas que ya traen los arreglos. Para cada una se eligió la versión más chica que resuelve todos los avisos y que ya llevaba varias semanas publicada (las recién salidas todavía no tienen uso suficiente).
+
+  Tabla: Librerías actualizadas en H02
+
+  | Librería | Dónde | Antes | Después | Se usa en |
+  |---|---|---|---|---|
+  | `express` | backend | 4.21.2 | 4.22.3 | Producción |
+  | `tsx` | backend | 4.19.2 | 4.23.15 | Desarrollo |
+  | `vitest` | backend y frontend | 2.1.8 | 4.1.12 | Desarrollo (tests) |
+  | `react-router-dom` | frontend | 6.30.1 | 7.18.5 | Producción |
+  | `vite` | frontend | 5.4.11 | 6.4.6 | Desarrollo y compilación |
+
+  - `react-router-dom` cambió de versión mayor (6 a 7). La aplicación usa solo `BrowserRouter`, `Routes`, `Route`, `Link`, `NavLink`, `Navigate`, `useNavigate` y `useParams`, que en la versión 7 funcionan igual, así que no hubo que cambiar código.
+  - Archivos: `backend/package.json`, `backend/package-lock.json`, `frontend/package.json`, `frontend/package-lock.json`. No se tocó código de la aplicación.
+- **Cómo se comprobó:** como no es un cambio de comportamiento, no lleva un test nuevo; se comprobó así:
+  - `npm audit`, después: backend **0 vulnerabilidades**; frontend **0 vulnerabilidades** (salida en `docs/pruebas/npm-audit.txt`).
+  - Tests: backend 90 de 90, frontend 5 de 5; `npm run typecheck` y `npm run build` sin errores en los dos.
+  - Navegación en el navegador con la versión compilada: inicio, estaciones, detalle de una estación, entrar, historial, panel del operador, ruta protegida (una vecina que abre `/operador` vuelve a estaciones) y ruta inexistente ("Página no encontrada"). Todo respondió igual que antes.
 
 ### H03 — Con contraseñas de más de 72 bytes, otra contraseña también entra
 
@@ -170,6 +189,15 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 - **Cómo reproducirlo:** leer `viajesRepo.finalizadosDe` (`LIMIT 100`) y la pantalla de historial, que no indica el corte.
   - Resultado obtenido: el corte es silencioso.
   - Resultado esperado: paginar o avisar que se muestran los últimos 100.
+- **Gravedad:** Baja. **Estado:** Pendiente.
+
+### H15 — La aplicación no tiene ícono de pestaña
+
+- **Mejorar en:** el frontend (`index.html` y `public/`).
+- **Porque:** el navegador pide `/favicon.ico` en cada carga y recibe `404`. La pestaña y los favoritos muestran el ícono genérico, y la consola del navegador muestra un error en cada pantalla.
+- **Cómo reproducirlo:** abrir la aplicación con la consola del navegador abierta. *(Encontrado al probar la navegación de H02.)*
+  - Resultado obtenido: `404 GET /favicon.ico` y "Failed to load resource" en la consola.
+  - Resultado esperado: un ícono propio y la consola sin errores.
 - **Gravedad:** Baja. **Estado:** Pendiente.
 
 ## Probado y resistió
