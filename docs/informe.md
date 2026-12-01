@@ -174,3 +174,13 @@ La aplicación quedó publicada el 15/11/2026: frontend en Netlify, API en Rende
 | API (Render) | https://rodabarrio-api.onrender.com |
 | Fecha de la prueba del recorrido publicado | 15/11/2026 |
 | Tests del backend contra la base de prueba de Neon (`npm test` con `DATABASE_URL_TEST`) | 85 pasan, 0 fallan |
+
+## 8. Mejoras después de la entrega
+
+Después de la entrega, el proyecto se sometió a una auditoría para "destruirlo": se intentó romper en diez áreas (permisos, validación, inyección, ingreso, reglas, concurrencia, errores, experiencia de uso, celular y accesibilidad, dependencias). Cada falla confirmada se anotó como hallazgo (H01, H02…) en `docs/mejoras.md`, con cómo reproducirla y su resultado real, y se corrige por partes: primero un test que falla, después la corrección, y al final todos los tests.
+
+| Entrega | Hallazgos corregidos | Tests del backend | Tests del frontend |
+|---|---|---|---|
+| Día 1 | H01 (límite de intentos de ingreso, regla nueva RN35) | 90 de 90 | 5 de 5 |
+
+El detalle de cada hallazgo, lo que se probó y resistió, y lo que queda pendiente está en `docs/mejoras.md`.

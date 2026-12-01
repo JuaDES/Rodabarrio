@@ -1,0 +1,193 @@
+# RodaBarrio — Registro de hallazgos y mejoras
+
+> Después de la entrega del proyecto, la consigna fue "destruirlo": intentar romperlo por todos lados para encontrar sus puntos débiles, anotarlos y corregirlos **por partes**, mostrando cada parte en clase. Este archivo es el registro: cada hallazgo se anota primero (qué mejorar y por qué, cómo reproducirlo) y después, cuando se corrige, se completa la corrección y el test que la prueba.
+>
+> Reglas de trabajo: cada falla se **reproduce de verdad** antes de anotarla; para cada corrección se escribe primero un **test que falla** y después se corrige el código hasta que pasa; al final de cada parte pasan **todos** los tests. Si una corrección necesita una regla de negocio nueva, se agrega a `docs/spec.md` y se aclara acá.
+
+## Cómo se buscaron las fallas
+
+Se probaron diez áreas, con pedidos reales a la API (en una base local descartable y, para las cabeceras, contra la versión publicada) y con la aplicación abierta en un navegador:
+
+1. Permisos y datos ajenos (tokens adulterados, reservas de otro vecino).
+2. Validación de datos (textos enormes, tipos equivocados, JSON roto, fechas raras).
+3. Inyección de HTML/JavaScript y de SQL.
+4. Ingreso y contraseñas (fuerza bruta, contraseñas largas, cierre de sesión).
+5. Reglas de negocio en sus límites (ya cubiertas por los 85 tests del proyecto).
+6. Concurrencia (doble clic, pedidos simultáneos).
+7. Errores y servidor caído o lento.
+8. Experiencia de uso (confirmaciones, sesión vencida).
+9. Celular y accesibilidad (pantallas de 360 px, títulos).
+10. Seguridad de las dependencias (`npm audit`) y cabeceras de seguridad.
+
+**Gravedad:** *Crítica* = permite saltear la seguridad o las reglas; *Alta* = deja datos inconsistentes o expone a un ataque conocido; *Media* = error mal manejado o riesgo acotado; *Baja* = detalle.
+
+## Resumen
+
+| ID | Hallazgo | Área | Gravedad | Entrega | Estado |
+|---|---|---|---|---|---|
+| H01 | Se pueden probar contraseñas sin límite (fuerza bruta) | Ingreso | Crítica | Día 1 | **Corregido** |
+| H02 | Dependencias con vulnerabilidades conocidas | Dependencias | Alta | — | Pendiente |
+| H03 | Con contraseñas de más de 72 bytes, otra contraseña también entra | Ingreso | Alta | — | Pendiente |
+| H04 | Registrar un pago no pide confirmación y no se puede deshacer | Experiencia de uso | Alta | — | Pendiente |
+| H05 | Faltan las cabeceras de seguridad (frontend y API) | Seguridad | Media | — | Pendiente |
+| H06 | Se pueden crear cuentas sin límite | Ingreso | Media | — | Pendiente |
+| H07 | El tiempo de respuesta revela qué emails tienen cuenta | Ingreso | Media | — | Pendiente |
+| H08 | "Salir" no cierra la sesión en el servidor | Ingreso | Media | — | Pendiente |
+| H09 | Con la sesión vencida, la pantalla sigue mostrando al usuario adentro | Experiencia de uso | Media | — | Pendiente |
+| H10 | Con el servidor dormido, solo dice "Cargando…" sin explicar | Errores | Media | — | Pendiente |
+| H11 | Se acepta una fecha de nacimiento imposible (1800) | Validación | Baja | — | Pendiente |
+| H12 | Cancelar una reserva no pide confirmación | Experiencia de uso | Baja | — | Pendiente |
+| H13 | El título de la pestaña es siempre el mismo | Accesibilidad | Baja | — | Pendiente |
+| H14 | El historial muestra 100 viajes como máximo y no avisa | Experiencia de uso | Baja | — | Pendiente |
+
+## Hallazgos
+
+### H01 — Se pueden probar contraseñas sin límite (fuerza bruta)
+
+- **Mejorar en:** el ingreso (`POST /api/auth/entrada`).
+- **Porque:** no hay ningún límite de intentos. Un programa puede probar miles de contraseñas contra la cuenta de un vecino o del operador hasta adivinarla.
+- **Cómo reproducirlo:** registrar una cuenta y mandar 60 contraseñas equivocadas seguidas; después, la correcta.
+  - Resultado obtenido: las 60 respuestas fueron `401` (en 4,3 segundos) y la correcta entró igual (`200`).
+  - Resultado esperado: después de unos pocos intentos fallidos, la cuenta se bloquea por un tiempo.
+- **Gravedad:** Crítica. **Entrega:** Día 1. **Estado:** Corregido.
+- **Corrección:** regla nueva **RN35**: con 5 contraseñas equivocadas para un mismo email en 15 minutos, ese email queda bloqueado 15 minutos, aunque después se escriba la correcta. Un ingreso correcto reinicia la cuenta. Vale también para emails sin cuenta, para no revelar cuáles existen. Responde `429 DEMASIADOS_INTENTOS` con el mensaje "Demasiados intentos fallidos. Por seguridad, esperá 15 minutos antes de volver a intentar."
+  - Archivos: `backend/src/domain/limitador.ts` (nuevo: cuenta intentos por clave en una ventana de tiempo), `backend/src/services/auth.service.ts`, `backend/src/domain/tipos.ts`, `backend/src/domain/errores.ts`; `docs/spec.md` (RN35 y criterio en HU02), `docs/plan.md`.
+  - El conteo se guarda en la memoria del servidor: si el servidor se reinicia, se reinicia el conteo. Alcanza para frenar la fuerza bruta.
+- **Test que lo prueba:** `backend/tests/seguridad.test.ts`, bloque "H01 — Límite de intentos de ingreso (RN35)" (5 tests). Antes de la corrección, 3 de esos 5 fallaron; después pasaron todos. Suite completa: 90 de 90.
+
+### H02 — Dependencias con vulnerabilidades conocidas
+
+- **Mejorar en:** las librerías del backend y del frontend.
+- **Porque:** `npm audit` informa vulnerabilidades publicadas. Las que llegan a producción: `express` 4.21.2 (a través de `body-parser`, `path-to-regexp` y `qs`, ataques de denegación de servicio) y `react-router-dom` 6.30.1 (redirecciones abiertas que pueden terminar en XSS). Las demás son herramientas de desarrollo (`vitest`, `vite`, `tsx`, `esbuild`).
+- **Cómo reproducirlo:** `npm audit` en `backend` y en `frontend`.
+  - Resultado obtenido: backend, 11 vulnerabilidades (2 críticas, 4 altas, 5 moderadas); frontend, 8 (2 críticas, 4 altas, 2 moderadas).
+  - Resultado esperado: sin vulnerabilidades conocidas en lo que corre en producción.
+- **Gravedad:** Alta. **Estado:** Pendiente.
+
+### H03 — Con contraseñas de más de 72 bytes, otra contraseña también entra
+
+- **Mejorar en:** el registro y el ingreso.
+- **Porque:** bcrypt solo mira los primeros 72 **bytes** de la contraseña, pero la validación cuenta **caracteres**. Una letra con tilde o una ñ ocupa 2 bytes, así que una contraseña de 40 caracteres puede pasar de 72 bytes, y todo lo que viene después se ignora.
+- **Cómo reproducirlo:** registrarse con 36 "ñ" seguidas de "AAAA" (40 caracteres, 76 bytes) y entrar con 36 "ñ" seguidas de "ZZZZ".
+  - Resultado obtenido: el registro se acepta (`201`) y **la otra contraseña entra** (`200`).
+  - Resultado esperado: solo entra la contraseña exacta.
+- **Gravedad:** Alta. **Estado:** Pendiente.
+
+### H04 — Registrar un pago no pide confirmación y no se puede deshacer
+
+- **Mejorar en:** el panel del operador, pestaña "Deudores y pagos".
+- **Porque:** el campo de monto viene con la deuda completa y un solo clic en "Registrar pago" la deja en cero. Si el operador se equivoca de vecino o de monto, no hay forma de deshacerlo: la deuda queda mal.
+- **Cómo reproducirlo:** entrar como operador, abrir "Deudores y pagos" y tocar "Registrar pago" en cualquier vecino.
+  - Resultado obtenido: el pago se registra en el acto ("Pago registrado para … Deuda nueva: $0."), sin ninguna pregunta.
+  - Resultado esperado: antes de registrar, la aplicación muestra el vecino, el monto y la deuda que queda, y pide confirmar.
+- **Gravedad:** Alta. **Estado:** Pendiente.
+
+### H05 — Faltan las cabeceras de seguridad (frontend y API)
+
+- **Mejorar en:** la configuración de Netlify (frontend) y la API.
+- **Porque:** la versión publicada no manda `X-Frame-Options` ni `Content-Security-Policy`, así que otra página puede mostrarla dentro de un marco y engañar al usuario para que toque botones (clickjacking). Tampoco manda `X-Content-Type-Options` ni `Referrer-Policy`.
+- **Cómo reproducirlo:** pedir las cabeceras de `https://rodabarrio.netlify.app` y de `https://rodabarrio-api.onrender.com/api/salud`.
+  - Resultado obtenido: Netlify solo manda `Strict-Transport-Security`; la API, ninguna de seguridad.
+  - Resultado esperado: las cabeceras básicas presentes en las dos.
+- **Gravedad:** Media. **Estado:** Pendiente.
+
+### H06 — Se pueden crear cuentas sin límite
+
+- **Mejorar en:** el registro (`POST /api/auth/registro`).
+- **Porque:** un programa puede llenar la base de cuentas falsas.
+- **Cómo reproducirlo:** crear 30 cuentas seguidas desde el mismo lugar.
+  - Resultado obtenido: las 30 se crearon (`201`) en 2,1 segundos.
+  - Resultado esperado: un límite de cuentas nuevas por dirección de red en un lapso.
+- **Gravedad:** Media. **Estado:** Pendiente.
+
+### H07 — El tiempo de respuesta revela qué emails tienen cuenta
+
+- **Mejorar en:** el ingreso.
+- **Porque:** si el email existe, el servidor compara la contraseña con bcrypt (lento); si no existe, responde enseguida. Midiendo el tiempo se sabe qué emails están registrados, aunque el mensaje sea el mismo.
+- **Cómo reproducirlo:** medir 15 ingresos fallidos con un email registrado y 15 con uno inexistente.
+  - Resultado obtenido: mediana de 70,1 ms con email registrado y 1,1 ms con email inexistente.
+  - Resultado esperado: tiempos parecidos en los dos casos.
+- **Gravedad:** Media. **Estado:** Pendiente.
+
+### H08 — "Salir" no cierra la sesión en el servidor
+
+- **Mejorar en:** el cierre de sesión.
+- **Porque:** "Salir" solo borra el token del navegador. Si alguien lo copió antes (por ejemplo, en una computadora compartida), le sigue sirviendo hasta 8 horas.
+- **Cómo reproducirlo:** entrar, guardar el token, "salir" y usar el token guardado.
+  - Resultado obtenido: `GET /api/yo` con ese token responde `200`.
+  - Resultado esperado: después de salir, ese token deja de servir (`401`).
+- **Gravedad:** Media. **Estado:** Pendiente.
+
+### H09 — Con la sesión vencida, la pantalla sigue mostrando al usuario adentro
+
+- **Mejorar en:** el frontend, cuando la API responde que la sesión no sirve.
+- **Porque:** la pantalla dice "Tenés que entrar para hacer esto." pero el encabezado sigue mostrando el nombre y el menú del usuario, y no lo lleva a entrar de nuevo. Es confuso.
+- **Cómo reproducirlo:** con una sesión iniciada, cambiar el token guardado en el navegador por uno inválido (o esperar las 8 horas) y abrir "Mi actividad".
+  - Resultado obtenido: mensaje de error, pero el encabezado muestra "Prueba Interfaz · Salir".
+  - Resultado esperado: se cierra la sesión sola y se va a "Entrar" con un aviso de que venció.
+- **Gravedad:** Media. **Estado:** Pendiente.
+
+### H10 — Con el servidor dormido, solo dice "Cargando…" sin explicar
+
+- **Mejorar en:** el frontend, mientras espera respuestas.
+- **Porque:** el plan gratuito de Render "duerme" la API y el primer pedido puede tardar casi un minuto. Durante ese tiempo la pantalla solo dice "Cargando…" y parece colgada.
+- **Cómo reproducirlo:** demorar 25 segundos las respuestas de la API y abrir "Estaciones".
+  - Resultado obtenido: a los 12 segundos la pantalla sigue diciendo solo "Cargando…".
+  - Resultado esperado: después de unos segundos, un aviso de que el servidor se está despertando y puede tardar hasta un minuto.
+- **Gravedad:** Media. **Estado:** Pendiente.
+
+### H11 — Se acepta una fecha de nacimiento imposible (1800)
+
+- **Mejorar en:** el registro.
+- **Porque:** la fecha de nacimiento no tiene límite hacia atrás: se puede crear una cuenta de 226 años, lo que vuelve poco confiable el dato de la edad.
+- **Cómo reproducirlo:** registrarse con fecha de nacimiento 1800-01-01.
+  - Resultado obtenido: `201`, y "Mi actividad" informa 226 años.
+  - Resultado esperado: el registro se rechaza con un mensaje en la fecha.
+- **Gravedad:** Baja. **Estado:** Pendiente.
+
+### H12 — Cancelar una reserva no pide confirmación
+
+- **Mejorar en:** "Mi actividad", botón "Cancelar reserva".
+- **Porque:** un toque sin querer cancela la reserva, y el vehículo puede quedar para otra persona.
+- **Cómo reproducirlo:** reservar y tocar "Cancelar reserva".
+  - Resultado obtenido: se cancela en el acto.
+  - Resultado esperado: pide confirmar antes de cancelar.
+- **Gravedad:** Baja. **Estado:** Pendiente.
+
+### H13 — El título de la pestaña es siempre el mismo
+
+- **Mejorar en:** el frontend.
+- **Porque:** todas las pantallas se llaman "RodaBarrio". Con varias pestañas abiertas, o con un lector de pantalla, no se sabe en qué pantalla se está.
+- **Cómo reproducirlo:** abrir "Estaciones" y "Panel del operador" y mirar el título de la pestaña.
+  - Resultado obtenido: "RodaBarrio" en las dos.
+  - Resultado esperado: el nombre de la pantalla en el título.
+- **Gravedad:** Baja. **Estado:** Pendiente.
+
+### H14 — El historial muestra 100 viajes como máximo y no avisa
+
+- **Mejorar en:** "Historial" (`GET /api/yo/historial`).
+- **Porque:** la consulta trae como máximo los últimos 100 viajes. Un vecino con más viajes ve una lista incompleta sin saberlo.
+- **Cómo reproducirlo:** leer `viajesRepo.finalizadosDe` (`LIMIT 100`) y la pantalla de historial, que no indica el corte.
+  - Resultado obtenido: el corte es silencioso.
+  - Resultado esperado: paginar o avisar que se muestran los últimos 100.
+- **Gravedad:** Baja. **Estado:** Pendiente.
+
+## Probado y resistió
+
+Estas pruebas se hicieron y la aplicación respondió bien; quedan anotadas porque también son resultados.
+
+| Prueba | Resultado |
+|---|---|
+| Token con el rol cambiado a "operador" | `401`: la firma no coincide. |
+| Un vecino intenta cancelar la reserva de otro | `404`: no puede ver ni tocar datos ajenos. |
+| Nombre de 10 000 caracteres | `400` con el error en el campo. |
+| JSON roto | `400 JSON_INVALIDO`, sin detalles internos. |
+| Cuerpo de 30 KB | `413 PEDIDO_MUY_GRANDE`. |
+| `vehiculoId` como texto, con decimales o negativo | `400` en los tres casos. |
+| Nombre con solo espacios | `400`. |
+| Nombre `<img src=x onerror=alert(1)>` mostrado en el panel del operador | Se ve como texto; no se ejecutó nada. |
+| Email `' OR 1=1 --` en el ingreso | `401`: las consultas son parametrizadas. |
+| Pedido desde otro sitio (CORS) | La API no le da permiso. |
+| Doble clic en "Reservar 10 min" | Se crea una sola reserva. |
+| API caída | La pantalla explica que no se pudo conectar. |
+| Todas las pantallas a 360 px de ancho | Nada se sale de la pantalla. |
