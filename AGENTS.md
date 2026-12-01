@@ -22,7 +22,7 @@ RodaBarrio es una aplicación web para que los vecinos del barrio Los Aromos res
 ## Stack
 
 - **Backend:** Node.js 22 o superior, TypeScript, Express, en capas `routes` → `services` → `repositories`. PostgreSQL con el driver `pg`. Tests con Vitest y Supertest.
-- **Frontend:** React 18, TypeScript, Vite, React Router. Tests con Vitest.
+- **Frontend:** React 18, TypeScript, Vite, React Router. Tests con Vitest (las pantallas, con Testing Library sobre jsdom).
 - **Despliegue:** frontend en Netlify, backend en Render, base en Neon.
 
 ## Reglas para todos los agentes

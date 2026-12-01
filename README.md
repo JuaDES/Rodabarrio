@@ -23,6 +23,7 @@ Reglas principales: se reserva de 7:00 a 21:20 y se retira de 7:00 a 21:30 (hora
 | Parte | Tecnología |
 |---|---|
 | Frontend | React 18, TypeScript, Vite, React Router, Vitest |
+| Tests del frontend | Vitest; las pantallas se prueban con Testing Library sobre jsdom (un navegador simulado) |
 | Backend | Node.js, TypeScript, Express, JWT, bcryptjs |
 | Base de datos | PostgreSQL en Neon (en la computadora, si no hay `DATABASE_URL`, PGlite) |
 | Tests del backend | Vitest + Supertest sobre PostgreSQL real (PGlite en memoria o la base de prueba de Neon) |
@@ -74,7 +75,7 @@ cd frontend
 npm test
 ```
 
-Resultado de la última corrida: backend **90 tests en 8 archivos, todos pasan**; frontend **5 tests, todos pasan** (detalle en `docs/informe.md`).
+Resultado de la última corrida: backend **94 tests en 8 archivos, todos pasan**; frontend **8 tests en 2 archivos, todos pasan** (detalle en `docs/informe.md`).
 
 ## Postman
 

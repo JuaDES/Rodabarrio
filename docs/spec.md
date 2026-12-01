@@ -193,6 +193,7 @@ La Asociación Vecinal Los Aromos presta bicicletas y monopatines desde cuatro e
 - Dado que un vecino debe $1800, cuando registro un pago de $1000, entonces su deuda queda en $800. (RN31, RN32)
 - Dado que un vecino debe $800, cuando intento registrar un pago de $900 o de $0, entonces el sistema lo rechaza. (RN32)
 - Dado que abro la lista de deudores, entonces veo solo vecinos con deuda mayor a 0, ordenados de mayor a menor deuda. (RN31)
+- Dado que toco "Registrar pago", entonces la aplicación me muestra el vecino, el monto, la deuda actual y la que queda, y avisa que no se puede deshacer; el pago se registra recién cuando confirmo, y si vuelvo atrás no se registra nada. (RN32) *(Criterio agregado en las mejoras: hallazgo H04.)*
 
 ### HU14 — Cambiar tarifas (operador)
 

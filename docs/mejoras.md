@@ -28,7 +28,7 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 | H01 | Se pueden probar contraseñas sin límite (fuerza bruta) | Ingreso | Crítica | Día 1 | **Corregido** |
 | H02 | Dependencias con vulnerabilidades conocidas | Dependencias | Alta | Día 1-2 | **Corregido** |
 | H03 | Con contraseñas de más de 72 bytes, otra contraseña también entra | Ingreso | Alta | Día 1-2 | **Corregido** |
-| H04 | Registrar un pago no pide confirmación y no se puede deshacer | Experiencia de uso | Alta | — | Pendiente |
+| H04 | Registrar un pago no pide confirmación y no se puede deshacer | Experiencia de uso | Alta | Día 1-2 | **Corregido** |
 | H05 | Faltan las cabeceras de seguridad (frontend y API) | Seguridad | Media | — | Pendiente |
 | H06 | Se pueden crear cuentas sin límite | Ingreso | Media | — | Pendiente |
 | H07 | El tiempo de respuesta revela qué emails tienen cuenta | Ingreso | Media | — | Pendiente |
@@ -107,7 +107,13 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 - **Cómo reproducirlo:** entrar como operador, abrir "Deudores y pagos" y tocar "Registrar pago" en cualquier vecino.
   - Resultado obtenido: el pago se registra en el acto ("Pago registrado para … Deuda nueva: $0."), sin ninguna pregunta.
   - Resultado esperado: antes de registrar, la aplicación muestra el vecino, el monto y la deuda que queda, y pide confirmar.
-- **Gravedad:** Alta. **Estado:** Pendiente.
+- **Gravedad:** Alta. **Entrega:** Día 1-2. **Estado:** Corregido.
+- **Corrección:** al tocar "Registrar pago" aparece, debajo del vecino, un recuadro "¿Registrar un pago de $… para … (email)?" con la deuda actual, la deuda que queda y el aviso "Un pago registrado no se puede deshacer." El pago se manda recién con **"Sí, registrar pago"**; con **"Volver"** no se registra nada y el monto escrito queda como estaba. Si se cambia el monto con el recuadro abierto, el recuadro se cierra y hay que volver a confirmar. Un monto mayor que la deuda no pide confirmación: lo rechaza la API como antes ("El pago no puede superar la deuda ($…)."), sin registrar nada; un monto de 0 o con decimales lo sigue frenando el propio formulario.
+  - Es un cambio de pantalla: la regla RN32 no cambió. Se agregó un criterio de aceptación en HU13 (`docs/spec.md`).
+  - Archivos: `frontend/src/paginas/operador/PanelOperador.tsx` (`Deudores`, ahora exportado para poder probarlo), `frontend/src/estilos.css` (estilo `.confirmacion`).
+  - **Librerías nuevas (solo para tests, no llegan a la aplicación publicada):** `jsdom` 30.1.3, que simula un navegador dentro de Node para que Vitest pueda dibujar una pantalla; `@testing-library/react` 16.3.3 y `@testing-library/dom` 10.4.2, que dibujan el componente y lo usan como una persona (buscan botones por su texto y los tocan). Hasta ahora los tests del frontend solo probaban funciones; para probar que una pantalla pide confirmación hace falta dibujarla. `npm audit` sigue en 0.
+- **Test que lo prueba:** `frontend/src/paginas/operador/Deudores.test.tsx`, "H04 — Registrar un pago pide confirmación (HU13)" (3 tests, con la API reemplazada por una de prueba): el recuadro muestra vecino, monto, deuda actual y deuda que queda sin registrar nada; "Sí, registrar pago" registra una sola vez; "Volver" no registra. Antes de la corrección fallaron los 3 (no existía el recuadro); después pasaron. Frontend: 8 de 8.
+- **Comprobado a mano** en el navegador con la API local: una vecina con $300 de deuda, monto $200 → recuadro con "Deuda actual: $300. Deuda que queda: $100." → "Sí, registrar pago" → "Pago registrado para … Deuda nueva: $100." Con $500 (más que la deuda) no apareció el recuadro y la API respondió `409` "El pago no puede superar la deuda ($100).".
 
 ### H05 — Faltan las cabeceras de seguridad (frontend y API)
 

@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { api } from '../../api/endpoints';
 import { ErrorApi } from '../../api/cliente';
-import type { EstadoSistema, TipoVehiculo } from '../../api/tipos';
+import type { Deudor, EstadoSistema, TipoVehiculo } from '../../api/tipos';
 import { Aviso, Cargando, mensajeDe, useDatos } from '../../componentes/Comunes';
 import { fechaHora, NOMBRE_ESTADO, NOMBRE_TIPO, pesos } from '../../utils/formato';
 
@@ -224,10 +224,22 @@ function Vehiculos({ datos, recargar }: { datos: EstadoSistema; recargar: () => 
   );
 }
 
-function Deudores({ recargar }: { recargar: () => void }) {
+export function Deudores({ recargar }: { recargar: () => void }) {
   const deudores = useDatos(() => api.deudores());
   const { ejecutar, ocupado, aviso } = useAccion(() => { deudores.recargar(); recargar(); });
   const [montos, setMontos] = useState<Record<number, string>>({});
+  // H04: un pago no se puede deshacer, así que se registra recién después de confirmarlo.
+  const [porConfirmar, setPorConfirmar] = useState<{ id: number; monto: number } | null>(null);
+
+  function registrar(d: Deudor, monto: number) {
+    setPorConfirmar(null);
+    ejecutar(async () => {
+      const r = await api.registrarPago(d.id, monto);
+      // Se borra lo escrito para que el campo vuelva a proponer la deuda nueva.
+      setMontos(({ [d.id]: _borrado, ...resto }) => resto);
+      return `Pago registrado para ${d.nombre}. Deuda nueva: ${pesos(r.deudaNueva)}.`;
+    });
+  }
 
   return (
     <>
@@ -242,18 +254,30 @@ function Deudores({ recargar }: { recargar: () => void }) {
             <div><strong>{d.nombre}</strong><br /><span className="nota">{d.email}</span><br />Deuda: <strong>{pesos(d.deuda)}</strong>{d.bloqueado && <span className="etiqueta falla">Bloqueado</span>}</div>
             <form className="en-linea" onSubmit={(e) => {
               e.preventDefault();
-              ejecutar(async () => {
-                const r = await api.registrarPago(d.id, Number(montos[d.id] ?? d.deuda));
-                // Se borra lo escrito para que el campo vuelva a proponer la deuda nueva.
-                setMontos(({ [d.id]: _borrado, ...resto }) => resto);
-                return `Pago registrado para ${d.nombre}. Deuda nueva: ${pesos(r.deudaNueva)}.`;
-              });
+              const monto = Number(montos[d.id] ?? d.deuda);
+              // Un monto inválido va directo a la API, que lo rechaza con su mensaje sin registrar nada.
+              if (Number.isInteger(monto) && monto >= 1 && monto <= d.deuda) setPorConfirmar({ id: d.id, monto });
+              else registrar(d, monto);
             }}>
               <label className="en-linea">Monto $
-                <input type="number" min={1} value={montos[d.id] ?? String(d.deuda)} onChange={(e) => setMontos({ ...montos, [d.id]: e.target.value })} />
+                <input type="number" min={1} value={montos[d.id] ?? String(d.deuda)} onChange={(e) => {
+                  setMontos({ ...montos, [d.id]: e.target.value });
+                  if (porConfirmar?.id === d.id) setPorConfirmar(null); // cambió el monto: hay que volver a confirmar
+                }} />
               </label>
-              <button className="chico" disabled={ocupado}>Registrar pago</button>
+              <button className="chico" disabled={ocupado || porConfirmar?.id === d.id}>Registrar pago</button>
             </form>
+            {porConfirmar?.id === d.id && (
+              <div className="confirmacion" role="group" aria-label="Confirmar pago">
+                <p>¿Registrar un pago de <strong>{pesos(porConfirmar.monto)}</strong> para <strong>{d.nombre}</strong> ({d.email})?</p>
+                <p>Deuda actual: {pesos(d.deuda)}. Deuda que queda: <strong>{pesos(d.deuda - porConfirmar.monto)}</strong>.</p>
+                <p className="nota">Un pago registrado no se puede deshacer.</p>
+                <div className="acciones">
+                  <button type="button" className="chico" disabled={ocupado} onClick={() => registrar(d, porConfirmar.monto)}>Sí, registrar pago</button>
+                  <button type="button" className="chico secundario" onClick={() => setPorConfirmar(null)}>Volver</button>
+                </div>
+              </div>
+            )}
           </li>
         ))}
       </ul>

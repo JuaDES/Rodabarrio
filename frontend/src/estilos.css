@@ -85,6 +85,8 @@ button.chico { padding: 0.3rem 0.7rem; font-size: 0.9rem; }
 .lista-vehiculos, .lista-simple { list-style: none; padding: 0; }
 .vehiculo, .fila-capacidad { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .acciones { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.confirmacion { flex-basis: 100%; background: var(--ambar-claro); border: 1px solid #ecd29a; border-radius: var(--radio); padding: 0.7rem 1rem; }
+.confirmacion p { margin: 0 0 0.5rem; }
 
 .etiqueta { display: inline-block; margin-left: 0.5rem; padding: 0.05rem 0.55rem; font-size: 0.8rem; font-weight: 600; border-radius: 999px; background: #eef1ef; color: var(--texto-suave); }
 .etiqueta.bicicleta { background: var(--verde-claro); color: var(--verde-oscuro); }
