@@ -25,12 +25,12 @@ describe('H05 — Cabeceras de seguridad del frontend publicado (public/_headers
     expect(c['content-security-policy']).toContain("frame-ancestors 'none'");
   });
 
-  it('solo permite scripts y estilos propios, y pedidos a la API publicada', () => {
+  it('solo permite scripts y estilos propios, y pedidos a la API publicada y a la de la versión mejorada (H18)', () => {
     const csp = c['content-security-policy'];
     expect(csp).toContain("default-src 'self'");
     expect(csp).toContain("script-src 'self'");
     expect(csp).not.toContain('unsafe-inline');
-    expect(csp).toMatch(/connect-src 'self' https:\/\/rodabarrio-api\.onrender\.com(;|$)/);
+    expect(csp).toMatch(/connect-src 'self' https:\/\/rodabarrio-api\.onrender\.com https:\/\/rodabarrio-api-mejorada\.onrender\.com(;|$)/);
   });
 
   it('manda las demás cabeceras básicas', () => {

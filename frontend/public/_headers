@@ -1,7 +1,8 @@
 # Cabeceras de seguridad que Netlify agrega a todas las páginas publicadas (hallazgo H05, docs/mejoras.md).
+# connect-src permite la API publicada y la de la versión mejorada (H18, docs/testing/hallazgos.md).
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://rodabarrio-api.onrender.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://rodabarrio-api.onrender.com https://rodabarrio-api-mejorada.onrender.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
