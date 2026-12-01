@@ -75,7 +75,7 @@ cd frontend
 npm test
 ```
 
-Resultado de la última corrida: backend **103 tests en 8 archivos, todos pasan**; frontend **18 tests en 5 archivos, todos pasan** (detalle en `docs/informe.md`).
+Resultado de la última corrida: backend **106 tests en 8 archivos, todos pasan**; frontend **29 tests en 6 archivos, todos pasan** (detalle en `docs/informe.md`).
 
 ## Postman
 

@@ -50,10 +50,13 @@ export async function miActividad(ctx: Contexto, usuarioId: number) {
 }
 
 export async function miHistorial(ctx: Contexto, usuarioId: number) {
-  const [viajes, pagos, deuda] = await Promise.all([
+  // H14: se devuelven los últimos 100 de cada uno y, además, cuántos hay en total, para avisarlo en la pantalla.
+  const [viajes, pagos, deuda, totalViajes, totalPagos] = await Promise.all([
     viajesRepo.finalizadosDe(ctx.db, usuarioId),
     cuentasRepo.pagosDe(ctx.db, usuarioId),
     cuentasRepo.deudaDe(ctx.db, usuarioId),
+    viajesRepo.contarFinalizadosDe(ctx.db, usuarioId),
+    cuentasRepo.contarPagosDe(ctx.db, usuarioId),
   ]);
-  return { viajes, pagos, deuda };
+  return { viajes, pagos, deuda, totalViajes, totalPagos };
 }

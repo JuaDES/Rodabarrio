@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api/endpoints';
 import { ErrorApi } from '../api/cliente';
-import { AVISO_SERVIDOR_DESPERTANDO, Aviso, mensajeDe, useDemora } from '../componentes/Comunes';
+import { AVISO_SERVIDOR_DESPERTANDO, Aviso, mensajeDe, useDemora, useTitulo } from '../componentes/Comunes';
 import { useSesion } from '../sesion';
 
 export default function Registro() {
@@ -13,6 +13,7 @@ export default function Registro() {
   const [errores, setErrores] = useState<Record<string, string>>({});
   const [enviando, setEnviando] = useState(false);
   const demorado = useDemora(enviando); // H10
+  useTitulo('Crear cuenta');
 
   const cambiar = (campo: keyof typeof datos) => (e: { target: { value: string } }) => setDatos({ ...datos, [campo]: e.target.value });
 

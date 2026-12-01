@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { EDAD_MINIMA_REGISTRO, edadEn } from '../domain/edad.js';
+import { EDAD_MAXIMA_REGISTRO, EDAD_MINIMA_REGISTRO, edadEn } from '../domain/edad.js';
 import { ErrorNegocio, conflicto } from '../domain/errores.js';
 import { horaLocal } from '../domain/horario.js';
 import { LimitadorDeIntentos, minutosHasta } from '../domain/limitador.js';
@@ -88,6 +88,11 @@ export async function registrar(ctx: Contexto, cuerpo: Record<string, unknown>, 
 
   const hoy = horaLocal(ctx.reloj.ahora()).fecha;
   if (fechaNacimiento > hoy) throw new ErrorNegocio(400, 'DATOS_INVALIDOS', 'Revisá los datos ingresados.', { errores: { fechaNacimiento: 'La fecha de nacimiento no puede ser futura.' } });
+  if (edadEn(fechaNacimiento, hoy) > EDAD_MAXIMA_REGISTRO) {
+    throw new ErrorNegocio(400, 'DATOS_INVALIDOS', 'Revisá los datos ingresados.', {
+      errores: { fechaNacimiento: `Revisá la fecha de nacimiento: no puede ser de hace más de ${EDAD_MAXIMA_REGISTRO} años.` },
+    });
+  }
   if (edadEn(fechaNacimiento, hoy) < EDAD_MINIMA_REGISTRO) {
     throw new ErrorNegocio(400, 'EDAD_MINIMA', `Para registrarte tenés que tener al menos ${EDAD_MINIMA_REGISTRO} años.`);
   }

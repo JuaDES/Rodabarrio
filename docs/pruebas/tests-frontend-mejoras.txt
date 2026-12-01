@@ -1,34 +1,47 @@
-Corrida completa de los tests del frontend después de las mejoras (docs/mejoras.md). Entrega: Día 3-4.
+Corrida completa de los tests del frontend después de las mejoras (docs/mejoras.md). Entrega: Día 4-5.
 
 
  RUN  v4.1.12 rodabarrio/frontend
 
- ✓ src/cabeceras.test.ts > H05 — Cabeceras de seguridad del frontend publicado (public/_headers) > no deja que otra página muestre la aplicación dentro de un marco (clickjacking) 1ms
+ ✓ src/cabeceras.test.ts > H05 — Cabeceras de seguridad del frontend publicado (public/_headers) > no deja que otra página muestre la aplicación dentro de un marco (clickjacking) 2ms
  ✓ src/cabeceras.test.ts > H05 — Cabeceras de seguridad del frontend publicado (public/_headers) > solo permite scripts y estilos propios, y pedidos a la API publicada 0ms
  ✓ src/cabeceras.test.ts > H05 — Cabeceras de seguridad del frontend publicado (public/_headers) > manda las demás cabeceras básicas 0ms
- ✓ src/utils/formato.test.ts > formato > muestra pesos con separador de miles 16ms
+ ✓ src/utils/formato.test.ts > formato > muestra pesos con separador de miles 22ms
  ✓ src/utils/formato.test.ts > formato > muestra fechas y horas en hora de Argentina aunque el instante sea UTC 5ms
  ✓ src/utils/formato.test.ts > formato > duración y cuenta regresiva 0ms
  ✓ src/utils/formato.test.ts > errores de la API > toma el mensaje y los errores por campo de la respuesta 1ms
  ✓ src/utils/formato.test.ts > errores de la API > si la respuesta no trae formato conocido usa un mensaje genérico 0ms
-(node:27840) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(node:17200) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:2076) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(node:19344) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:27032) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(node:6468) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
 (Use `node --trace-warnings ...` to show where the warning was created)
- ✓ src/servidorLento.test.tsx > H10 — Aviso cuando el servidor tarda en responder > "Cargando…" suma el aviso recién a los 5 segundos 27ms
- ✓ src/servidorLento.test.tsx > H10 — Aviso cuando el servidor tarda en responder > al entrar, si la respuesta tarda, también avisa 115ms
- ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > al tocar "Registrar pago" muestra el vecino, el monto y la deuda que queda, y todavía no registra nada 173ms
- ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > con "Sí, registrar pago" el pago se registra una sola vez 29ms
+(node:12800) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/servidorLento.test.tsx > H10 — Aviso cuando el servidor tarda en responder > "Cargando…" suma el aviso recién a los 5 segundos 28ms
+ ✓ src/servidorLento.test.tsx > H10 — Aviso cuando el servidor tarda en responder > al entrar, si la respuesta tarda, también avisa 142ms
+ ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > al tocar "Registrar pago" muestra el vecino, el monto y la deuda que queda, y todavía no registra nada 180ms
+ ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > con "Sí, registrar pago" el pago se registra una sola vez 42ms
  ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > con "Volver" no se registra nada y el monto escrito queda como estaba 32ms
- ✓ src/sesionVencida.test.tsx > H09 — Sesión vencida > si la API responde que la sesión no sirve, se cierra sola y lleva a "Entrar" con un aviso 150ms
- ✓ src/sesionVencida.test.tsx > H09 — Sesión vencida > una sesión guardada que ya venció no se usa al abrir la aplicación 23ms
- ✓ src/sesionVencida.test.tsx > H09 — Sesión vencida > una contraseña equivocada al entrar no se confunde con una sesión vencida 27ms
- ✓ src/sesionVencida.test.tsx > H09 — Sesión vencida > después de entrar de nuevo, vuelve a la pantalla donde estaba 56ms
- ✓ src/sesionVencida.test.tsx > H08 — "Salir" avisa al servidor (RN37) > manda la salida con el token de la sesión y vuelve a "Entrar" sin aviso de sesión vencida 25ms
+ ✓ src/sesionVencida.test.tsx > H09 — Sesión vencida > si la API responde que la sesión no sirve, se cierra sola y lleva a "Entrar" con un aviso 175ms
+ ✓ src/sesionVencida.test.tsx > H09 — Sesión vencida > una sesión guardada que ya venció no se usa al abrir la aplicación 16ms
+ ✓ src/sesionVencida.test.tsx > H09 — Sesión vencida > una contraseña equivocada al entrar no se confunde con una sesión vencida 30ms
+ ✓ src/detallesDeUso.test.tsx > H12 — Cancelar una reserva pide confirmación > "Cancelar reserva" pregunta antes, y "No, mantenerla" no cancela 191ms
+ ✓ src/detallesDeUso.test.tsx > H12 — Cancelar una reserva pide confirmación > con "Sí, cancelar reserva" se cancela una sola vez 33ms
+ ✓ src/detallesDeUso.test.tsx > H13 — El título de la pestaña dice en qué pantalla se está > /estaciones 5ms
+ ✓ src/detallesDeUso.test.tsx > H13 — El título de la pestaña dice en qué pantalla se está > /entrar 6ms
+ ✓ src/detallesDeUso.test.tsx > H13 — El título de la pestaña dice en qué pantalla se está > /registro 5ms
+ ✓ src/detallesDeUso.test.tsx > H13 — El título de la pestaña dice en qué pantalla se está > /mi-actividad 5ms
+ ✓ src/detallesDeUso.test.tsx > H13 — El título de la pestaña dice en qué pantalla se está > /no-existe 3ms
+ ✓ src/detallesDeUso.test.tsx > H14 — El historial avisa si muestra solo los últimos > con más viajes y pagos de los que se muestran, lo dice 10ms
+ ✓ src/detallesDeUso.test.tsx > H14 — El historial avisa si muestra solo los últimos > si se muestran todos, no dice nada 22ms
+ ✓ src/detallesDeUso.test.tsx > H15 — La aplicación tiene ícono de pestaña > index.html declara un ícono propio 0ms
+ ✓ src/detallesDeUso.test.tsx > H15 — La aplicación tiene ícono de pestaña > el ícono existe en public/ y es un SVG 3ms
+ ✓ src/sesionVencida.test.tsx > H09 — Sesión vencida > después de entrar de nuevo, vuelve a la pantalla donde estaba 55ms
+ ✓ src/sesionVencida.test.tsx > H08 — "Salir" avisa al servidor (RN37) > manda la salida con el token de la sesión y vuelve a "Entrar" sin aviso de sesión vencida 15ms
 
- Test Files  5 passed (5)
-      Tests  18 passed (18)
-   Duration  2.11s (transform 339ms, setup 90ms, import 1.14s, tests 688ms, environment 3.68s)
+ Test Files  6 passed (6)
+      Tests  29 passed (29)
+   Duration  2.19s (transform 414ms, setup 115ms, import 1.57s, tests 1.04s, environment 5.04s)
 

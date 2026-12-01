@@ -198,3 +198,28 @@ describe('T16 — Mi actividad e historial (HU08)', () => {
     expect(res.body.pagos.map((p: { monto: number }) => p.monto)).toEqual([200]);
   });
 });
+
+describe('H14 — El historial avisa cuántos viajes y pagos hay en total', () => {
+  it('devuelve los últimos 100 viajes y 100 pagos, y además el total de cada uno', async () => {
+    const v = await e.vecino();
+    const op = await e.operador();
+    const estacion = await e.idEstacion('Plaza Central');
+    const vehiculo = await e.idVehiculo('B-003');
+    // 101 viajes terminados y 101 pagos cargados directo en la base (por la API llevaría 202 pedidos).
+    await e.db.query(
+      `INSERT INTO viajes (usuario_id, vehiculo_id, estacion_origen_id, estacion_destino_id, inicio, fin, precio_fraccion, costo, estado)
+       SELECT $1, $2, $3, $3, now() - make_interval(hours => n), now() - make_interval(hours => n) + make_interval(mins => 10), 300, 300, 'finalizado'
+       FROM generate_series(1, 101) AS n`,
+      [v.id, vehiculo, estacion],
+    );
+    await e.db.query(
+      `INSERT INTO pagos (usuario_id, operador_id, monto, creado_en) SELECT $1, $2, 1, now() - make_interval(hours => n) FROM generate_series(1, 101) AS n`,
+      [v.id, op.id],
+    );
+    const res = await e.api().get('/api/yo/historial').set(v.auth);
+    expect(res.body.viajes).toHaveLength(100);
+    expect(res.body.pagos).toHaveLength(100);
+    expect(res.body.totalViajes).toBe(101);
+    expect(res.body.totalPagos).toBe(101);
+  });
+});

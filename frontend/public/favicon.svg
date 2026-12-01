@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Ícono de RodaBarrio (hallazgo H15): una bicicleta simple sobre el verde de la aplicación. -->
+  <rect width="64" height="64" rx="14" fill="#1f7a4d"/>
+  <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="18" cy="40" r="10"/>
+    <circle cx="46" cy="40" r="10"/>
+    <path d="M18 40 L28 24 L40 24 L46 40"/>
+    <path d="M28 24 L34 40 L40 24"/>
+    <path d="M24 18 L32 18"/>
+  </g>
+</svg>

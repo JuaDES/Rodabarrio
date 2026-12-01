@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api/endpoints';
-import { Aviso, Cargando, mensajeDe, useDatos } from '../componentes/Comunes';
+import { Aviso, Cargando, mensajeDe, useDatos, useTitulo } from '../componentes/Comunes';
 import { useSesion } from '../sesion';
 import { NOMBRE_TIPO } from '../utils/formato';
 
@@ -13,6 +13,7 @@ export default function DetalleEstacion() {
   const [error, setError] = useState<string | null>(null);
   const [ocupado, setOcupado] = useState<number | null>(null);
   const esVecino = sesion?.usuario.rol === 'vecino';
+  useTitulo(estacion.datos?.nombre ?? 'Estación');
 
   async function accion(vehiculoId: number, tipo: 'reservar' | 'retirar') {
     setError(null);

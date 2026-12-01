@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../api/endpoints';
-import { AVISO_SERVIDOR_DESPERTANDO, Aviso, mensajeDe, useDemora } from '../componentes/Comunes';
+import { AVISO_SERVIDOR_DESPERTANDO, Aviso, mensajeDe, useDemora, useTitulo } from '../componentes/Comunes';
 import { useSesion } from '../sesion';
 
 export default function Entrar() {
@@ -15,6 +15,7 @@ export default function Entrar() {
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const demorado = useDemora(enviando); // H10
+  useTitulo('Entrar');
 
   async function enviar(e: FormEvent) {
     e.preventDefault();

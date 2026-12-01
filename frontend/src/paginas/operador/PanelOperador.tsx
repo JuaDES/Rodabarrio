@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { api } from '../../api/endpoints';
 import { ErrorApi } from '../../api/cliente';
 import type { Deudor, EstadoSistema, TipoVehiculo } from '../../api/tipos';
-import { Aviso, Cargando, mensajeDe, useDatos } from '../../componentes/Comunes';
+import { Aviso, Cargando, Confirmacion, mensajeDe, useDatos, useTitulo } from '../../componentes/Comunes';
 import { fechaHora, NOMBRE_ESTADO, NOMBRE_TIPO, pesos } from '../../utils/formato';
 
 type Pestania = 'estado' | 'estaciones' | 'vehiculos' | 'deudores' | 'tarifas';
@@ -45,6 +45,7 @@ function useAccion(alTerminar: () => void) {
 
 export default function PanelOperador() {
   const [pestania, setPestania] = useState<Pestania>('estado');
+  useTitulo('Panel del operador');
   const estado = useDatos(() => api.estadoSistema());
 
   return (
@@ -268,15 +269,11 @@ export function Deudores({ recargar }: { recargar: () => void }) {
               <button className="chico" disabled={ocupado || porConfirmar?.id === d.id}>Registrar pago</button>
             </form>
             {porConfirmar?.id === d.id && (
-              <div className="confirmacion" role="group" aria-label="Confirmar pago">
+              <Confirmacion titulo="Confirmar pago" textoConfirmar="Sí, registrar pago" ocupado={ocupado} onConfirmar={() => registrar(d, porConfirmar.monto)} onVolver={() => setPorConfirmar(null)}>
                 <p>¿Registrar un pago de <strong>{pesos(porConfirmar.monto)}</strong> para <strong>{d.nombre}</strong> ({d.email})?</p>
                 <p>Deuda actual: {pesos(d.deuda)}. Deuda que queda: <strong>{pesos(d.deuda - porConfirmar.monto)}</strong>.</p>
                 <p className="nota">Un pago registrado no se puede deshacer.</p>
-                <div className="acciones">
-                  <button type="button" className="chico" disabled={ocupado} onClick={() => registrar(d, porConfirmar.monto)}>Sí, registrar pago</button>
-                  <button type="button" className="chico secundario" onClick={() => setPorConfirmar(null)}>Volver</button>
-                </div>
-              </div>
+              </Confirmacion>
             )}
           </li>
         ))}

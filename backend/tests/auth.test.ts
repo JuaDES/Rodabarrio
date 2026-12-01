@@ -80,3 +80,19 @@ describe('T08 — Sesión y roles', () => {
     expect(res.body.error.codigo).toBe('JSON_INVALIDO');
   });
 });
+
+describe('H11 — Fecha de nacimiento posible (RN01)', () => {
+  // Hoy en los tests: 16/11/2026. Edad máxima: 120 años.
+  const registrar = (email: string, fechaNacimiento: string) => e.api().post('/api/auth/registro').send(datos({ email, fechaNacimiento }));
+
+  it('rechaza una fecha de nacimiento de 1800, con el error en el campo', async () => {
+    const res = await registrar('h11-1800@rodabarrio.test', '1800-01-01');
+    expect(res.status).toBe(400);
+    expect(res.body.error.detalle.errores.fechaNacimiento).toMatch(/120 años/);
+  });
+
+  it('acepta a alguien de 120 años y rechaza a alguien de 121', async () => {
+    expect((await registrar('h11-120@rodabarrio.test', '1906-11-16')).status).toBe(201);
+    expect((await registrar('h11-121@rodabarrio.test', '1905-11-16')).status).toBe(400);
+  });
+});

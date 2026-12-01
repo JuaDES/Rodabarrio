@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { api } from '../api/endpoints';
-import { Aviso, Cargando, useDatos } from '../componentes/Comunes';
+import { Aviso, Cargando, useDatos, useTitulo } from '../componentes/Comunes';
 import { NOMBRE_TIPO, pesos } from '../utils/formato';
 
 export default function Estaciones() {
   const estaciones = useDatos(() => api.estaciones());
   const tarifas = useDatos(() => api.tarifas());
+  useTitulo('Estaciones');
 
   return (
     <section>

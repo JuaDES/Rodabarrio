@@ -24,7 +24,7 @@ La Asociación Vecinal Los Aromos presta bicicletas y monopatines desde cuatro e
 
 ### Usuarios y acceso
 
-- **RN01** — Para registrarse se pide nombre (1 a 60 caracteres), email válido y único, contraseña de al menos 8 caracteres y de **hasta 72 bytes** (72 letras comunes; las letras con tilde, la ñ y los emojis ocupan 2 o más) y fecha de nacimiento. Una contraseña de más de 72 bytes nunca deja entrar. *(El límite en bytes se agregó en las mejoras: hallazgo H03, `docs/mejoras.md`.)* La persona tiene que tener **14 años cumplidos** a la fecha de hoy (hora de Argentina). (D11)
+- **RN01** — Para registrarse se pide nombre (1 a 60 caracteres), email válido y único, contraseña de al menos 8 caracteres y de **hasta 72 bytes** (72 letras comunes; las letras con tilde, la ñ y los emojis ocupan 2 o más) y fecha de nacimiento. Una contraseña de más de 72 bytes nunca deja entrar. *(El límite en bytes se agregó en las mejoras: hallazgo H03, `docs/mejoras.md`.)* La persona tiene que tener **14 años cumplidos** a la fecha de hoy (hora de Argentina) y **no más de 120 años** (una fecha más vieja es un error de tipeo). (D11) *(La edad máxima se agregó en las mejoras: hallazgo H11, `docs/mejoras.md`.)*
 - **RN02** — Para **reservar o retirar un monopatín** el vecino tiene que tener **16 años cumplidos**. (D11)
 - **RN03** — No hay registro de operadores desde la web. Si al iniciar el sistema no existe ningún operador, se crea uno con el email y la contraseña configurados por quien lo instala. (D17)
 - **RN04** — Ver estaciones, disponibilidad y tarifas no requiere sesión. Todo lo demás requiere sesión. Las acciones de operador solo las puede hacer un operador, y reservar, retirar y devolver solo un vecino.
@@ -90,6 +90,7 @@ La Asociación Vecinal Los Aromos presta bicicletas y monopatines desde cuatro e
 - Dado que tengo 13 años, cuando intento registrarme, entonces el sistema lo rechaza indicando que la edad mínima es 14. (RN01)
 - Dado que ya existe una cuenta con mi email, cuando intento registrarme con el mismo email, entonces el sistema lo rechaza. (RN01)
 - Dado que intento registrarme con una contraseña de 7 caracteres, entonces el sistema la rechaza. (RN01)
+- Dado que pongo como fecha de nacimiento el 01/01/1800, entonces el sistema la rechaza con un mensaje en ese campo. (RN01)
 - Dado que intento registrarme con una contraseña de 40 caracteres que ocupa más de 72 bytes (por ejemplo, con muchas ñ), entonces el sistema la rechaza explicando que es demasiado larga. (RN01)
 - Dado que desde mi conexión ya se intentó crear 20 cuentas en la última hora, cuando intento crear otra, entonces el sistema me pide que pruebe de nuevo en 60 minutos. (RN36)
 
@@ -129,6 +130,7 @@ La Asociación Vecinal Los Aromos presta bicicletas y monopatines desde cuatro e
 
 - Dado que tengo una reserva activa, cuando la cancelo, entonces el vehículo vuelve a estar disponible y la cancelación no cuenta como vencida. (RN20)
 - Dado que mi reserva ya venció, cuando intento cancelarla, entonces el sistema me informa que ya no está activa. (RN18, RN20)
+- Dado que toco "Cancelar reserva", entonces la aplicación me pregunta antes, avisando que el vehículo queda libre para otra persona; si elijo mantenerla, no se cancela. (RN20) *(Criterio agregado en las mejoras: hallazgo H12.)*
 
 ### HU06 — Retirar un vehículo
 
@@ -159,6 +161,7 @@ La Asociación Vecinal Los Aromos presta bicicletas y monopatines desde cuatro e
 - Dado que tengo una reserva activa, cuando entro a "Mi actividad", entonces veo el vehículo, la estación y la hora de vencimiento. (RN15)
 - Dado que tengo un viaje en curso, entonces veo desde cuándo, el costo hasta el momento según las reglas de precio y si ya pasé los 120 minutos. (RN27, RN28)
 - Dado que hice viajes y pagos, entonces veo mi deuda y la lista de viajes y pagos. (RN31)
+- Dado que tengo más de 100 viajes o más de 100 pagos, entonces veo los últimos 100 y un aviso de cuántos hay en total. (RN31) *(Criterio agregado en las mejoras: hallazgo H14.)*
 
 ### HU09 — Ver el estado del sistema (operador)
 

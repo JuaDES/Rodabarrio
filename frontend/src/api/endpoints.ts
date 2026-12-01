@@ -13,7 +13,7 @@ export const api = {
 
   salir: () => pedir<null>('POST', '/auth/salida'), // RN37: cierra la sesión también en el servidor
   miActividad: () => pedir<MiActividad>('GET', '/yo'),
-  miHistorial: () => pedir<{ viajes: Viaje[]; pagos: Pago[]; deuda: number }>('GET', '/yo/historial'),
+  miHistorial: () => pedir<{ viajes: Viaje[]; pagos: Pago[]; deuda: number; totalViajes: number; totalPagos: number }>('GET', '/yo/historial'),
   reservar: (vehiculoId: number) => pedir<Reserva>('POST', '/reservas', { vehiculoId }),
   cancelarReserva: (id: number) => pedir<Reserva>('POST', `/reservas/${id}/cancelar`),
   retirar: (vehiculoId: number) => pedir<Viaje>('POST', '/viajes', { vehiculoId }),

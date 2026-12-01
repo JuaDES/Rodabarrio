@@ -136,7 +136,7 @@ Formato: JSON. Errores: `{ "error": { "codigo": "TEXTO_CORTO", "mensaje": "Mensa
 | `POST /api/viajes` | vecino | vehiculoId | 201 viaje | 400, 403, 404, 409 | HU06 |
 | `POST /api/viajes/:id/devolver` | vecino | estacionId, falla | 200 viaje con costo | 400, 404, 409 estación llena (con `estacionesConLugar`) | HU07 |
 | `GET /api/yo` | vecino | — | 200 perfil, deuda, reserva activa, viaje en curso con costo actual | 401 | HU08 |
-| `GET /api/yo/historial` | vecino | — | 200 viajes y pagos | 401 | HU08 |
+| `GET /api/yo/historial` | vecino | — | 200 últimos 100 viajes y 100 pagos, más `totalViajes` y `totalPagos` | 401 | HU08 |
 | `GET /api/operador/estado` | operador | — | 200 estaciones con ocupación y todos los vehículos | 401, 403 | HU09 |
 | `POST /api/operador/estaciones` | operador | nombre, direccion, capacidad | 201 | 400, 409 | HU10 |
 | `PATCH /api/operador/estaciones/:id` | operador | capacidad | 200 | 400, 404, 409 | HU10 |
@@ -152,7 +152,7 @@ Formato: JSON. Errores: `{ "error": { "codigo": "TEXTO_CORTO", "mensaje": "Mensa
 
 | Regla | Dónde se programa |
 |---|---|
-| RN01 registro y edad 14 | `services/auth.service.ts` (`registrar`) + `domain/edad.ts` |
+| RN01 registro, edad 14 y edad máxima 120 | `services/auth.service.ts` (`registrar`) + `domain/edad.ts` (`EDAD_MINIMA_REGISTRO`, `EDAD_MAXIMA_REGISTRO`) |
 | RN01 contraseña de hasta 72 bytes | `domain/tipos.ts` (`passwordDemasiadoLarga`, cuenta bytes UTF-8) usado en `services/auth.service.ts` (`registrar`, `entrar` y `asegurarOperadorInicial`) |
 | RN02 edad 16 para monopatín | `services/reservas.service.ts` y `services/viajes.service.ts` con `domain/edad.ts` |
 | RN03 operador inicial | `services/auth.service.ts` (`asegurarOperadorInicial`), llamado al iniciar el servidor (`server.ts`) |

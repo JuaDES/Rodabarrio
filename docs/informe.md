@@ -185,5 +185,6 @@ Después de la entrega, el proyecto se sometió a una auditoría para "destruirl
 | Día 1-2 | H02 (dependencias sin vulnerabilidades conocidas: `npm audit` en 0), H03 (contraseña de hasta 72 bytes, RN01 ampliada), H04 (confirmación antes de registrar un pago) | 94 de 94 | 8 de 8 |
 | Día 2-3 | H05 (cabeceras de seguridad en la API y en Netlify), H06 (límite de cuentas nuevas por conexión, regla nueva RN36), H07 (el tiempo de respuesta ya no revela qué emails tienen cuenta) | 99 de 99 | 11 de 11 |
 | Día 3-4 | H08 ("Salir" cierra la sesión en el servidor, regla nueva RN37), H09 (sesión vencida: se cierra sola, avisa y vuelve a la pantalla), H10 (aviso cuando el servidor está despertando) | 103 de 103 | 18 de 18 |
+| Día 4-5 | H11 (fecha de nacimiento de hasta 120 años), H12 (confirmación antes de cancelar una reserva), H13 (título de pestaña por pantalla), H14 (el historial avisa si muestra solo los últimos 100), H15 (ícono propio) | 106 de 106 | 29 de 29 |
 
 El detalle de cada hallazgo, lo que se probó y resistió, y lo que queda pendiente está en `docs/mejoras.md`. Las salidas de la última corrida están en `docs/pruebas/tests-backend-mejoras.txt`, `docs/pruebas/tests-frontend-mejoras.txt` y `docs/pruebas/npm-audit.txt`.

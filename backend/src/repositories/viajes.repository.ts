@@ -64,6 +64,11 @@ export const viajesRepo = {
     return rows[0];
   },
 
+  async contarFinalizadosDe(q: Consultable, usuarioId: number): Promise<number> {
+    const { rows } = await q.query<{ n: number }>(`SELECT count(*)::int AS n FROM viajes WHERE usuario_id = $1 AND estado = 'finalizado'`, [usuarioId]);
+    return rows[0].n;
+  },
+
   async finalizadosDe(q: Consultable, usuarioId: number): Promise<ViajeDetallado[]> {
     const { rows } = await q.query<ViajeDetallado>(
       `SELECT ${DETALLE} WHERE vi.usuario_id = $1 AND vi.estado = 'finalizado' ORDER BY vi.inicio DESC LIMIT 100`,

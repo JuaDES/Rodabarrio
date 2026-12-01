@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { api } from './api/endpoints';
-import { RutaProtegida } from './componentes/Comunes';
+import { RutaProtegida, useTitulo } from './componentes/Comunes';
 import { useSesion } from './sesion';
 import Entrar from './paginas/Entrar';
 import Registro from './paginas/Registro';
@@ -59,6 +59,11 @@ function Encabezado() {
   );
 }
 
+function NoEncontrada() {
+  useTitulo('Página no encontrada');
+  return <section className="tarjeta"><h1>Página no encontrada</h1><p><Link to="/">Volver al inicio</Link></p></section>;
+}
+
 function Inicio() {
   const { sesion } = useSesion();
   return <Navigate to={sesion?.usuario.rol === 'operador' ? '/operador' : '/estaciones'} replace />;
@@ -78,7 +83,7 @@ export default function App() {
           <Route path="/mi-actividad" element={<RutaProtegida rol="vecino"><MiActividad /></RutaProtegida>} />
           <Route path="/historial" element={<RutaProtegida rol="vecino"><Historial /></RutaProtegida>} />
           <Route path="/operador" element={<RutaProtegida rol="operador"><PanelOperador /></RutaProtegida>} />
-          <Route path="*" element={<section className="tarjeta"><h1>Página no encontrada</h1><p><Link to="/">Volver al inicio</Link></p></section>} />
+          <Route path="*" element={<NoEncontrada />} />
         </Routes>
       </main>
       <footer className="pie">Asociación Vecinal Los Aromos · RodaBarrio</footer>

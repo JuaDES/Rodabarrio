@@ -35,11 +35,11 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 | H08 | "Salir" no cierra la sesión en el servidor | Ingreso | Media | Día 3-4 | **Corregido** |
 | H09 | Con la sesión vencida, la pantalla sigue mostrando al usuario adentro | Experiencia de uso | Media | Día 3-4 | **Corregido** |
 | H10 | Con el servidor dormido, solo dice "Cargando…" sin explicar | Errores | Media | Día 3-4 | **Corregido** |
-| H11 | Se acepta una fecha de nacimiento imposible (1800) | Validación | Baja | — | Pendiente |
-| H12 | Cancelar una reserva no pide confirmación | Experiencia de uso | Baja | — | Pendiente |
-| H13 | El título de la pestaña es siempre el mismo | Accesibilidad | Baja | — | Pendiente |
-| H14 | El historial muestra 100 viajes como máximo y no avisa | Experiencia de uso | Baja | — | Pendiente |
-| H15 | La aplicación no tiene ícono de pestaña | Experiencia de uso | Baja | — | Pendiente |
+| H11 | Se acepta una fecha de nacimiento imposible (1800) | Validación | Baja | Día 4-5 | **Corregido** |
+| H12 | Cancelar una reserva no pide confirmación | Experiencia de uso | Baja | Día 4-5 | **Corregido** |
+| H13 | El título de la pestaña es siempre el mismo | Accesibilidad | Baja | Día 4-5 | **Corregido** |
+| H14 | El historial muestra 100 viajes como máximo y no avisa | Experiencia de uso | Baja | Día 4-5 | **Corregido** |
+| H15 | La aplicación no tiene ícono de pestaña | Experiencia de uso | Baja | Día 4-5 | **Corregido** |
 
 ## Hallazgos
 
@@ -221,7 +221,11 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 - **Cómo reproducirlo:** registrarse con fecha de nacimiento 1800-01-01.
   - Resultado obtenido: `201`, y "Mi actividad" informa 226 años.
   - Resultado esperado: el registro se rechaza con un mensaje en la fecha.
-- **Gravedad:** Baja. **Estado:** Pendiente.
+- **Gravedad:** Baja. **Entrega:** Día 4-5. **Estado:** Corregido.
+- **Corrección:** se amplió **RN01**: la persona puede tener **como máximo 120 años**. Una fecha más vieja se rechaza con `400` y el mensaje en el campo: "Revisá la fecha de nacimiento: no puede ser de hace más de 120 años." Se eligió 120 porque no deja afuera a nadie real: hoy no hay personas vivas de esa edad.
+  - Archivos: `backend/src/domain/edad.ts` (`EDAD_MAXIMA_REGISTRO`), `backend/src/services/auth.service.ts` (`registrar`); `docs/spec.md` (RN01 y criterio en HU01), `docs/plan.md`.
+- **Test que lo prueba:** `backend/tests/auth.test.ts`, "H11 — Fecha de nacimiento posible (RN01)" (2 tests): 1800 se rechaza con el error en el campo; 120 años justos se aceptan y 121 no. Antes de la corrección fallaron los dos; después pasaron.
+- **Comprobado a mano** en la API local: con 01/01/1800, `400` con el mensaje; con 15/06/1950, `201`.
 
 ### H12 — Cancelar una reserva no pide confirmación
 
@@ -230,7 +234,11 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 - **Cómo reproducirlo:** reservar y tocar "Cancelar reserva".
   - Resultado obtenido: se cancela en el acto.
   - Resultado esperado: pide confirmar antes de cancelar.
-- **Gravedad:** Baja. **Estado:** Pendiente.
+- **Gravedad:** Baja. **Entrega:** Día 4-5. **Estado:** Corregido.
+- **Corrección:** "Cancelar reserva" ahora muestra un recuadro: "¿Cancelar la reserva del B-001 en Plaza Central? El vehículo queda libre y otra persona puede reservarlo.", con **"Sí, cancelar reserva"** y **"No, mantenerla"**. El recuadro es el mismo componente que el de los pagos (H04), que pasó a ser común (`Confirmacion`), así las dos confirmaciones se ven y se usan igual.
+  - Archivos: `frontend/src/componentes/Comunes.tsx` (`Confirmacion`), `frontend/src/paginas/MiActividad.tsx`, `frontend/src/paginas/operador/PanelOperador.tsx` (usa el componente común; los tests de H04 siguen pasando); criterio nuevo en HU05.
+- **Test que lo prueba:** `frontend/src/detallesDeUso.test.tsx`, "H12 — Cancelar una reserva pide confirmación" (2 tests): pregunta antes y "No, mantenerla" no cancela; "Sí, cancelar reserva" cancela una sola vez. Antes de la corrección fallaron los dos; después pasaron.
+- **Comprobado a mano** en el navegador (con la API de demostración, porque a esa hora ya no se podía reservar): se reservó el B-001, "Cancelar reserva" mostró el recuadro, "No, mantenerla" dejó la reserva y "Sí, cancelar reserva" la canceló ("Cancelaste la reserva.").
 
 ### H13 — El título de la pestaña es siempre el mismo
 
@@ -239,7 +247,11 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 - **Cómo reproducirlo:** abrir "Estaciones" y "Panel del operador" y mirar el título de la pestaña.
   - Resultado obtenido: "RodaBarrio" en las dos.
   - Resultado esperado: el nombre de la pantalla en el título.
-- **Gravedad:** Baja. **Estado:** Pendiente.
+- **Gravedad:** Baja. **Entrega:** Día 4-5. **Estado:** Corregido.
+- **Corrección:** cada pantalla pone su nombre en la pestaña: "Estaciones · RodaBarrio", "Plaza Central · RodaBarrio" (el detalle usa el nombre de la estación), "Entrar · RodaBarrio", "Crear cuenta · RodaBarrio", "Mi actividad · RodaBarrio", "Historial · RodaBarrio", "Panel del operador · RodaBarrio" y "Página no encontrada · RodaBarrio".
+  - Archivos: `frontend/src/componentes/Comunes.tsx` (`useTitulo`) y cada pantalla de `frontend/src/paginas/`; `frontend/src/App.tsx` (la página no encontrada pasó a ser un componente).
+- **Test que lo prueba:** `frontend/src/detallesDeUso.test.tsx`, "H13 — El título de la pestaña dice en qué pantalla se está" (5 pantallas). Antes de la corrección fallaron las 5; después pasaron.
+- **Comprobado a mano** en el navegador: los títulos de estaciones, detalle de Plaza Central, entrar, crear cuenta y página no encontrada fueron los esperados.
 
 ### H14 — El historial muestra 100 viajes como máximo y no avisa
 
@@ -248,7 +260,14 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 - **Cómo reproducirlo:** leer `viajesRepo.finalizadosDe` (`LIMIT 100`) y la pantalla de historial, que no indica el corte.
   - Resultado obtenido: el corte es silencioso.
   - Resultado esperado: paginar o avisar que se muestran los últimos 100.
-- **Gravedad:** Baja. **Estado:** Pendiente.
+- **Gravedad:** Baja. **Entrega:** Día 4-5. **Estado:** Corregido.
+- **Corrección:** `GET /api/yo/historial` sigue devolviendo los últimos 100 viajes y 100 pagos (así la respuesta no crece sin límite), y además `totalViajes` y `totalPagos`. Si hay más de los que se muestran, la pantalla avisa debajo de cada tabla: "Se muestran los últimos 100 de 150 viajes. Los anteriores también cuentan para la deuda." Se eligió avisar y no paginar porque 100 viajes ya es mucho historial para un vecino del barrio.
+  - Archivos: `backend/src/services/yo.service.ts`, `backend/src/repositories/viajes.repository.ts` (`contarFinalizadosDe`), `backend/src/repositories/cuentas.repository.ts` (`contarPagosDe`), `frontend/src/paginas/Historial.tsx`, `frontend/src/api/endpoints.ts`; criterio nuevo en HU08, `docs/plan.md`.
+  - También tenían el mismo corte los **pagos**, que en la auditoría no se habían anotado: se resolvió igual.
+- **Tests que lo prueban:**
+  - `backend/tests/viajes.test.ts`, "H14": con 101 viajes y 101 pagos, la respuesta trae 100 de cada uno y los totales 101. Antes de la corrección falló (no había totales); después pasó.
+  - `frontend/src/detallesDeUso.test.tsx`, "H14" (2 tests): con más de los que se muestran aparece el aviso; si se muestran todos, no. Antes de la corrección falló el primero (el segundo ya pasaba, porque no había aviso); después pasaron los dos.
+- **Comprobado a mano** en la API local: la vecina de prueba tiene 1 viaje y 1 pago, y la respuesta trae `totalViajes: 1` y `totalPagos: 1`, sin aviso en la pantalla.
 
 ### H15 — La aplicación no tiene ícono de pestaña
 
@@ -257,7 +276,10 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 - **Cómo reproducirlo:** abrir la aplicación con la consola del navegador abierta. *(Encontrado al probar la navegación de H02.)*
   - Resultado obtenido: `404 GET /favicon.ico` y "Failed to load resource" en la consola.
   - Resultado esperado: un ícono propio y la consola sin errores.
-- **Gravedad:** Baja. **Estado:** Pendiente.
+- **Gravedad:** Baja. **Entrega:** Día 4-5. **Estado:** Corregido.
+- **Corrección:** ícono nuevo `frontend/public/favicon.svg` (una bicicleta blanca sobre el verde de la aplicación, dibujada en SVG, sin imágenes externas) y `<link rel="icon">` en `frontend/index.html`. La política de seguridad de H05 lo permite porque es un archivo propio.
+- **Test que lo prueba:** `frontend/src/detallesDeUso.test.tsx`, "H15" (2 tests): `index.html` declara el ícono y el archivo existe y es un SVG. Antes de la corrección fallaron los dos; después pasaron.
+- **Comprobado a mano:** `GET /favicon.svg` responde `200 image/svg+xml` y la consola del navegador ya no muestra errores al recorrer las pantallas.
 
 ## Probado y resistió
 

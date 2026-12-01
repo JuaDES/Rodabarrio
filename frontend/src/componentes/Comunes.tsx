@@ -30,6 +30,34 @@ export function Cargando({ texto = 'Cargando…' }: { texto?: string }) {
   );
 }
 
+/** H04, H12: recuadro que pide confirmar una acción que no se puede deshacer. */
+export function Confirmacion({ titulo, children, textoConfirmar, textoVolver = 'Volver', ocupado = false, onConfirmar, onVolver }: {
+  titulo: string;
+  children: ReactNode;
+  textoConfirmar: string;
+  textoVolver?: string;
+  ocupado?: boolean;
+  onConfirmar: () => void;
+  onVolver: () => void;
+}) {
+  return (
+    <div className="confirmacion" role="group" aria-label={titulo}>
+      {children}
+      <div className="acciones">
+        <button type="button" className="chico" disabled={ocupado} onClick={onConfirmar}>{textoConfirmar}</button>
+        <button type="button" className="chico secundario" onClick={onVolver}>{textoVolver}</button>
+      </div>
+    </div>
+  );
+}
+
+/** H13: el título de la pestaña dice en qué pantalla se está (útil con varias pestañas y con lector de pantalla). */
+export function useTitulo(pantalla: string) {
+  useEffect(() => {
+    document.title = `${pantalla} · RodaBarrio`;
+  }, [pantalla]);
+}
+
 export function Aviso({ tipo, children }: { tipo: 'error' | 'exito' | 'info'; children: ReactNode }) {
   return <div className={`aviso aviso-${tipo}`} role={tipo === 'error' ? 'alert' : 'status'}>{children}</div>;
 }

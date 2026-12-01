@@ -71,6 +71,11 @@ export const cuentasRepo = {
     return rows[0];
   },
 
+  async contarPagosDe(q: Consultable, usuarioId: number): Promise<number> {
+    const { rows } = await q.query<{ n: number }>('SELECT count(*)::int AS n FROM pagos WHERE usuario_id = $1', [usuarioId]);
+    return rows[0].n;
+  },
+
   async pagosDe(q: Consultable, usuarioId: number): Promise<Pago[]> {
     const { rows } = await q.query<Pago>(
       `SELECT id, usuario_id AS "usuarioId", monto, creado_en AS "creadoEn" FROM pagos WHERE usuario_id = $1 ORDER BY creado_en DESC LIMIT 100`,

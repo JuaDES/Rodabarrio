@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../api/endpoints';
 import { ErrorApi } from '../api/cliente';
 import type { MiActividad as Actividad } from '../api/tipos';
-import { Aviso, Cargando, mensajeDe, useDatos } from '../componentes/Comunes';
+import { Aviso, Cargando, Confirmacion, mensajeDe, useDatos, useTitulo } from '../componentes/Comunes';
 import { cuentaRegresiva, duracion, fechaHora, hora, NOMBRE_TIPO, pesos } from '../utils/formato';
 
 type EstacionConLugar = { id: number; nombre: string; anclajesLibres: number };
@@ -12,6 +12,7 @@ export default function MiActividad() {
   const actividad = useDatos(() => api.miActividad());
   const estaciones = useDatos(() => api.estaciones());
   const [mensaje, setMensaje] = useState<{ tipo: 'error' | 'exito'; texto: string } | null>(null);
+  useTitulo('Mi actividad');
 
   // Se vuelve a consultar cada 30 segundos para ver el costo y la reserva al día.
   useEffect(() => {
@@ -67,6 +68,8 @@ function TarjetaReserva({ actividad, onListo, onFallo, onVencida }: {
   const r = actividad.reservaActiva!;
   const [restantes, setRestantes] = useState(r.segundosRestantes);
   const [ocupado, setOcupado] = useState(false);
+  // H12: cancelar libera el vehículo para otra persona, así que se pregunta antes.
+  const [confirmando, setConfirmando] = useState(false);
 
   useEffect(() => {
     setRestantes(r.segundosRestantes);
@@ -84,6 +87,7 @@ function TarjetaReserva({ actividad, onListo, onFallo, onVencida }: {
   }, [llegoACero]);
 
   async function hacer(accion: 'retirar' | 'cancelar') {
+    setConfirmando(false);
     setOcupado(true);
     try {
       if (accion === 'retirar') { await api.retirar(r.vehiculoId); onListo(`Retiraste el ${r.vehiculoCodigo}. ¡Buen viaje!`); }
@@ -102,8 +106,14 @@ function TarjetaReserva({ actividad, onListo, onFallo, onVencida }: {
       <p className="cuenta" aria-live="polite">{restantes > 0 ? <>Vence en <strong>{cuentaRegresiva(restantes)}</strong> (a las {hora(r.venceEn)})</> : 'Se terminó el tiempo de la reserva. Si nadie más lo reservó, igual podés retirarlo.'}</p>
       <div className="acciones">
         <button disabled={ocupado} onClick={() => hacer('retirar')}>Retirar</button>
-        <button className="secundario" disabled={ocupado} onClick={() => hacer('cancelar')}>Cancelar reserva</button>
+        <button className="secundario" disabled={ocupado || confirmando} onClick={() => setConfirmando(true)}>Cancelar reserva</button>
       </div>
+      {confirmando && (
+        <Confirmacion titulo="Confirmar cancelación" textoConfirmar="Sí, cancelar reserva" textoVolver="No, mantenerla" ocupado={ocupado} onConfirmar={() => hacer('cancelar')} onVolver={() => setConfirmando(false)}>
+          <p>¿Cancelar la reserva del <strong>{r.vehiculoCodigo}</strong> en {r.estacionNombre}?</p>
+          <p className="nota">El vehículo queda libre y otra persona puede reservarlo.</p>
+        </Confirmacion>
+      )}
     </div>
   );
 }

@@ -1,13 +1,14 @@
 import { api } from '../api/endpoints';
-import { Aviso, Cargando, useDatos } from '../componentes/Comunes';
+import { Aviso, Cargando, useDatos, useTitulo } from '../componentes/Comunes';
 import { fechaHora, NOMBRE_TIPO, pesos } from '../utils/formato';
 
 export default function Historial() {
   const historial = useDatos(() => api.miHistorial());
+  useTitulo('Historial');
 
   if (historial.cargando && !historial.datos) return <Cargando />;
   if (historial.error) return <Aviso tipo="error">{historial.error}</Aviso>;
-  const { viajes, pagos, deuda } = historial.datos!;
+  const { viajes, pagos, deuda, totalViajes, totalPagos } = historial.datos!;
   const terminados = viajes.filter((v) => v.estado === 'finalizado');
 
   return (
@@ -36,6 +37,7 @@ export default function Historial() {
           </table>
         </div>
       )}
+      {totalViajes > viajes.length && <p className="nota">Se muestran los últimos {viajes.length} de {totalViajes} viajes. Los anteriores también cuentan para la deuda.</p>}
 
       <h2>Pagos</h2>
       {pagos.length === 0 ? <p className="tarjeta">No registraste pagos.</p> : (
@@ -46,6 +48,7 @@ export default function Historial() {
           </table>
         </div>
       )}
+      {totalPagos > pagos.length && <p className="nota">Se muestran los últimos {pagos.length} de {totalPagos} pagos. Los anteriores también cuentan para la deuda.</p>}
     </section>
   );
 }
