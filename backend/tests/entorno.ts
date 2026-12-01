@@ -31,7 +31,8 @@ export async function crearEntorno(inicio = LUNES_10) {
   const reloj = new RelojDePrueba(inicio);
   const ctx: Contexto = { db, reloj, jwtSecret: 'clave-solo-para-tests', bcryptRounds: 4 };
   await asegurarOperadorInicial(ctx, OPERADOR);
-  const app = crearApp(ctx, ['http://localhost:5173']);
+  // Un proxy de confianza, como en Render: los tests pueden simular conexiones distintas con X-Forwarded-For (RN36).
+  const app = crearApp(ctx, ['http://localhost:5173'], 1);
   const api = () => request(app);
   let contador = 0;
 
@@ -44,7 +45,8 @@ export async function crearEntorno(inicio = LUNES_10) {
     /** Registra un vecino por la API y devuelve su id y su token. */
     async vecino(fechaNacimiento = '2000-05-10', nombre?: string) {
       contador += 1;
-      const res = await api().post('/api/auth/registro').send({
+      // Cada vecino de prueba llega desde una conexión distinta, para no chocar con el límite de RN36.
+      const res = await api().post('/api/auth/registro').set('X-Forwarded-For', `10.0.${Math.floor(contador / 250)}.${(contador % 250) + 1}`).send({
         nombre: nombre ?? `Vecino ${contador}`,
         email: `vecino${contador}@rodabarrio.test`,
         password: 'clave-segura-1',

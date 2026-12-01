@@ -1,18 +1,21 @@
-Corrida completa de los tests del frontend después de las mejoras (docs/mejoras.md). Entrega: Día 1-2.
+Corrida completa de los tests del frontend después de las mejoras (docs/mejoras.md). Entrega: Día 2-3.
 
 
  RUN  v4.1.12 rodabarrio/frontend
 
+ ✓ src/cabeceras.test.ts > H05 — Cabeceras de seguridad del frontend publicado (public/_headers) > no deja que otra página muestre la aplicación dentro de un marco (clickjacking) 1ms
+ ✓ src/cabeceras.test.ts > H05 — Cabeceras de seguridad del frontend publicado (public/_headers) > solo permite scripts y estilos propios, y pedidos a la API publicada 0ms
+ ✓ src/cabeceras.test.ts > H05 — Cabeceras de seguridad del frontend publicado (public/_headers) > manda las demás cabeceras básicas 0ms
  ✓ src/utils/formato.test.ts > formato > muestra pesos con separador de miles 16ms
  ✓ src/utils/formato.test.ts > formato > muestra fechas y horas en hora de Argentina aunque el instante sea UTC 5ms
  ✓ src/utils/formato.test.ts > formato > duración y cuenta regresiva 0ms
  ✓ src/utils/formato.test.ts > errores de la API > toma el mensaje y los errores por campo de la respuesta 1ms
  ✓ src/utils/formato.test.ts > errores de la API > si la respuesta no trae formato conocido usa un mensaje genérico 0ms
- ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > al tocar "Registrar pago" muestra el vecino, el monto y la deuda que queda, y todavía no registra nada 151ms
- ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > con "Sí, registrar pago" el pago se registra una sola vez 37ms
- ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > con "Volver" no se registra nada y el monto escrito queda como estaba 25ms
+ ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > al tocar "Registrar pago" muestra el vecino, el monto y la deuda que queda, y todavía no registra nada 145ms
+ ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > con "Sí, registrar pago" el pago se registra una sola vez 25ms
+ ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > con "Volver" no se registra nada y el monto escrito queda como estaba 27ms
 
- Test Files  2 passed (2)
-      Tests  8 passed (8)
-   Duration  1.89s (transform 107ms, setup 0ms, import 378ms, tests 237ms, environment 1.16s)
+ Test Files  3 passed (3)
+      Tests  11 passed (11)
+   Duration  1.87s (transform 123ms, setup 0ms, import 416ms, tests 226ms, environment 1.16s)
 

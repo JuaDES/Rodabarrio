@@ -29,9 +29,9 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 | H02 | Dependencias con vulnerabilidades conocidas | Dependencias | Alta | Día 1-2 | **Corregido** |
 | H03 | Con contraseñas de más de 72 bytes, otra contraseña también entra | Ingreso | Alta | Día 1-2 | **Corregido** |
 | H04 | Registrar un pago no pide confirmación y no se puede deshacer | Experiencia de uso | Alta | Día 1-2 | **Corregido** |
-| H05 | Faltan las cabeceras de seguridad (frontend y API) | Seguridad | Media | — | Pendiente |
-| H06 | Se pueden crear cuentas sin límite | Ingreso | Media | — | Pendiente |
-| H07 | El tiempo de respuesta revela qué emails tienen cuenta | Ingreso | Media | — | Pendiente |
+| H05 | Faltan las cabeceras de seguridad (frontend y API) | Seguridad | Media | Día 2-3 | **Corregido** |
+| H06 | Se pueden crear cuentas sin límite | Ingreso | Media | Día 2-3 | **Corregido** |
+| H07 | El tiempo de respuesta revela qué emails tienen cuenta | Ingreso | Media | Día 2-3 | **Corregido** |
 | H08 | "Salir" no cierra la sesión en el servidor | Ingreso | Media | — | Pendiente |
 | H09 | Con la sesión vencida, la pantalla sigue mostrando al usuario adentro | Experiencia de uso | Media | — | Pendiente |
 | H10 | Con el servidor dormido, solo dice "Cargando…" sin explicar | Errores | Media | — | Pendiente |
@@ -122,7 +122,16 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 - **Cómo reproducirlo:** pedir las cabeceras de `https://rodabarrio.netlify.app` y de `https://rodabarrio-api.onrender.com/api/salud`.
   - Resultado obtenido: Netlify solo manda `Strict-Transport-Security`; la API, ninguna de seguridad.
   - Resultado esperado: las cabeceras básicas presentes en las dos.
-- **Gravedad:** Media. **Estado:** Pendiente.
+- **Gravedad:** Media. **Entrega:** Día 2-3. **Estado:** Corregido.
+- **Corrección:**
+  - **API:** un intermediario nuevo (`backend/src/http/cabeceras.ts`) agrega a **todas** las respuestas, también a los errores: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'` (la API solo devuelve datos, así que no necesita cargar nada) y `Cache-Control: no-store` (para que los datos personales no queden guardados en la caché, por ejemplo en una computadora compartida).
+  - **Frontend:** archivo nuevo `frontend/public/_headers`, que Netlify lee al publicar. Manda `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (sin cámara, micrófono, ubicación ni pagos) y una `Content-Security-Policy` que solo permite scripts, estilos e imágenes propios, pedidos solo a la propia página y a `https://rodabarrio-api.onrender.com`, y ningún marco.
+  - No se usó la librería `helmet`: son cinco cabeceras fijas y escribirlas a mano deja claro qué hace cada una (decisión anotada en `docs/plan.md`).
+- **Tests que lo prueban:**
+  - `backend/tests/seguridad.test.ts`, "H05 — Cabeceras de seguridad de la API": pide una ruta normal, una inexistente y un JSON roto, y revisa las cinco cabeceras en las tres respuestas. Antes de la corrección falló; después pasó.
+  - `frontend/src/cabeceras.test.ts` (3 tests): lee `public/_headers` y revisa que impida los marcos, que la política no tenga `unsafe-inline` y que deje pedir solo a la API publicada. Antes de la corrección fallaba porque el archivo no existía; después pasaron.
+- **Comprobado a mano** en la computadora: la API local manda las cinco cabeceras. El frontend compilado, servido con las mismas cabeceras que pone Netlify (cambiando solo la dirección de la API por la local), funcionó en todas las pantallas (estaciones, detalle, entrar, mi actividad, historial, panel del operador con sus pestañas y la confirmación de pago, crear cuenta) sin ningún error en la consola. Una página ajena que intentó mostrar la aplicación dentro de un marco recibió un marco vacío con error: el navegador lo bloqueó.
+- **Queda por comprobar después de publicar:** que Netlify y Render manden las cabeceras en la versión publicada.
 
 ### H06 — Se pueden crear cuentas sin límite
 
@@ -131,7 +140,15 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 - **Cómo reproducirlo:** crear 30 cuentas seguidas desde el mismo lugar.
   - Resultado obtenido: las 30 se crearon (`201`) en 2,1 segundos.
   - Resultado esperado: un límite de cuentas nuevas por dirección de red en un lapso.
-- **Gravedad:** Media. **Estado:** Pendiente.
+- **Gravedad:** Media. **Entrega:** Día 2-3. **Estado:** Corregido.
+- **Corrección:** regla nueva **RN36**: desde una misma conexión se pueden hacer como máximo **20 intentos de crear cuenta por hora**; al llegar a 20, esa conexión espera 60 minutos y recibe `429 DEMASIADOS_REGISTROS` con el mensaje "Se crearon demasiadas cuentas desde esta conexión. Probá de nuevo en 60 minutos." Cuentan los registros que crean la cuenta y también los que chocan con un email ya registrado (si no, alguien podría probar emails sin límite para saber cuáles tienen cuenta); los datos inválidos no cuentan.
+  - Se eligió 20 por hora y no menos porque en una escuela o en la sede de la asociación muchas personas comparten la misma conexión: con un límite chico, una clase entera no podría registrarse.
+  - Para saber desde qué conexión llega cada pedido, la API usa `trust proxy` = 1 en producción, porque en Render hay un proxy delante. Con ese valor Express toma la dirección que agregó el proxy y no le cree a la que mande el cliente (con `true` se podría inventar una dirección para saltear el límite). Se puede cambiar con la variable `TRUST_PROXY`.
+  - Reusa el `LimitadorDeIntentos` de H01, con otra clave (la dirección en lugar del email). El conteo vive en la memoria del servidor.
+  - Archivos: `backend/src/services/auth.service.ts` (`registrar`), `backend/src/routes/rutas.ts` (le pasa `req.ip`), `backend/src/app.ts` y `backend/src/config.ts` (`trust proxy`, `TRUST_PROXY`), `backend/src/server.ts`, `backend/src/domain/tipos.ts`, `backend/.env.example`; `backend/tests/entorno.ts` (los vecinos de prueba llegan desde conexiones distintas); `docs/spec.md` (RN36 y criterio en HU01), `docs/plan.md`, `README.md`.
+- **Test que lo prueba:** `backend/tests/seguridad.test.ts`, "H06 — Límite de cuentas nuevas por conexión (RN36)" (3 tests): 20 cuentas pasan, la 21 recibe 429, otra conexión sigue pudiendo y a los 60 minutos se libera; los emails repetidos cuentan; los datos inválidos no. Antes de la corrección fallaron los dos primeros (el tercero ya pasaba, porque no había ningún límite); después pasaron los tres.
+- **Comprobado a mano** repitiendo la prueba de la auditoría en la API local: 30 registros seguidos desde la misma conexión (que ya había creado 5 cuentas en la prueba de H07) dieron 15 `201` y 15 `429`; el primer `429` fue el pedido 16, es decir, el intento número 21.
+- **Queda por comprobar después de publicar:** que en Render el límite se aplique por conexión y no a todos juntos (que el proxy sea uno solo, como se configuró).
 
 ### H07 — El tiempo de respuesta revela qué emails tienen cuenta
 
@@ -140,7 +157,12 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 - **Cómo reproducirlo:** medir 15 ingresos fallidos con un email registrado y 15 con uno inexistente.
   - Resultado obtenido: mediana de 70,1 ms con email registrado y 1,1 ms con email inexistente.
   - Resultado esperado: tiempos parecidos en los dos casos.
-- **Gravedad:** Media. **Estado:** Pendiente.
+- **Gravedad:** Media. **Entrega:** Día 2-3. **Estado:** Corregido.
+- **Corrección:** el ingreso ahora compara **siempre** una contraseña con bcrypt: si el email no existe (o la contraseña pasa de 72 bytes, H03), compara contra un hash de relleno y descarta el resultado. Así todos los ingresos fallidos tardan lo mismo. El hash de relleno se calcula una sola vez, con el mismo costo que los hashes reales.
+  - Archivo: `backend/src/services/auth.service.ts` (`entrar`).
+  - Relación con H06: el registro responde "Ya existe una cuenta con ese email", y eso también revela qué emails existen. Hace falta para que la persona sepa que ya tiene cuenta; desde H06 esos intentos cuentan para el límite de 20 por hora, así que no se pueden probar emails en masa.
+- **Test que lo prueba:** `backend/tests/seguridad.test.ts`, "H07 — El tiempo de respuesta no revela qué emails tienen cuenta": cuenta cuántas veces se llama a `bcrypt.compare` en tres ingresos fallidos (email inexistente, contraseña equivocada y contraseña de más de 72 bytes); tiene que ser una vez en cada uno. Antes de la corrección falló (con el email inexistente no se llamaba nunca); después pasó.
+- **Comprobado a mano** con la misma medición de la auditoría en la API local: mediana de **70,3 ms** con email registrado y **70,2 ms** con email inexistente (antes: 70,1 ms y 1,1 ms).
 
 ### H08 — "Salir" no cierra la sesión en el servidor
 

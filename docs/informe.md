@@ -183,5 +183,6 @@ Después de la entrega, el proyecto se sometió a una auditoría para "destruirl
 |---|---|---|---|
 | Día 1 | H01 (límite de intentos de ingreso, regla nueva RN35) | 90 de 90 | 5 de 5 |
 | Día 1-2 | H02 (dependencias sin vulnerabilidades conocidas: `npm audit` en 0), H03 (contraseña de hasta 72 bytes, RN01 ampliada), H04 (confirmación antes de registrar un pago) | 94 de 94 | 8 de 8 |
+| Día 2-3 | H05 (cabeceras de seguridad en la API y en Netlify), H06 (límite de cuentas nuevas por conexión, regla nueva RN36), H07 (el tiempo de respuesta ya no revela qué emails tienen cuenta) | 99 de 99 | 11 de 11 |
 
 El detalle de cada hallazgo, lo que se probó y resistió, y lo que queda pendiente está en `docs/mejoras.md`. Las salidas de la última corrida están en `docs/pruebas/tests-backend-mejoras.txt`, `docs/pruebas/tests-frontend-mejoras.txt` y `docs/pruebas/npm-audit.txt`.

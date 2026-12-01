@@ -9,6 +9,8 @@ export interface Config {
   frontendUrls: string[];
   operadorInicial: { email: string; password: string } | undefined;
   bcryptRounds: number;
+  /** Proxies entre internet y la API: en Render hay uno (RN36). Se puede cambiar con TRUST_PROXY. */
+  proxiesDeConfianza: number;
 }
 
 export function leerConfig(env: NodeJS.ProcessEnv = process.env): Config {
@@ -31,5 +33,6 @@ export function leerConfig(env: NodeJS.ProcessEnv = process.env): Config {
     frontendUrls: (env.FRONTEND_URL ?? 'http://localhost:5173').split(',').map((u) => u.trim().replace(/\/$/, '')).filter(Boolean),
     operadorInicial: email && password ? { email, password } : undefined,
     bcryptRounds: Number(env.BCRYPT_ROUNDS) || 10,
+    proxiesDeConfianza: env.TRUST_PROXY !== undefined && env.TRUST_PROXY.trim() !== '' ? Number(env.TRUST_PROXY) || 0 : produccion ? 1 : 0,
   };
 }

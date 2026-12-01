@@ -30,6 +30,7 @@ La Asociación Vecinal Los Aromos presta bicicletas y monopatines desde cuatro e
 - **RN04** — Ver estaciones, disponibilidad y tarifas no requiere sesión. Todo lo demás requiere sesión. Las acciones de operador solo las puede hacer un operador, y reservar, retirar y devolver solo un vecino.
 - **RN05** — Las contraseñas se guardan con hash; nunca se guardan ni se devuelven en texto.
 - **RN35** — Si se ingresa **5 veces** una contraseña equivocada para un mismo email dentro de **15 minutos**, ese email queda **bloqueado 15 minutos**: no se puede entrar aunque después se escriba la contraseña correcta. Un ingreso correcto reinicia la cuenta de intentos. Vale también para emails sin cuenta, para no revelar cuáles existen. *(Regla agregada en las mejoras: hallazgo H01, `docs/mejoras.md`.)*
+- **RN36** — Desde una misma conexión (dirección de red) se pueden hacer como máximo **20 intentos de crear cuenta por hora**. Cuentan los que crean la cuenta y los que chocan con un email ya registrado; los datos inválidos no cuentan. Al llegar a 20, esa conexión espera **60 minutos**. Otras conexiones no se ven afectadas. *(Regla agregada en las mejoras: hallazgo H06, `docs/mejoras.md`.)*
 
 ### Horario y tiempo
 
@@ -89,6 +90,7 @@ La Asociación Vecinal Los Aromos presta bicicletas y monopatines desde cuatro e
 - Dado que ya existe una cuenta con mi email, cuando intento registrarme con el mismo email, entonces el sistema lo rechaza. (RN01)
 - Dado que intento registrarme con una contraseña de 7 caracteres, entonces el sistema la rechaza. (RN01)
 - Dado que intento registrarme con una contraseña de 40 caracteres que ocupa más de 72 bytes (por ejemplo, con muchas ñ), entonces el sistema la rechaza explicando que es demasiado larga. (RN01)
+- Dado que desde mi conexión ya se intentó crear 20 cuentas en la última hora, cuando intento crear otra, entonces el sistema me pide que pruebe de nuevo en 60 minutos. (RN36)
 
 ### HU02 — Entrar al sistema
 

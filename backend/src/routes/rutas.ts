@@ -21,7 +21,7 @@ export function rutas(ctx: Contexto): Router {
   r.get('/salud', (_req, res) => res.json({ ok: true }));
 
   // Público (RN04)
-  r.post('/auth/registro', h(async (req, res) => res.status(201).json(await auth.registrar(ctx, cuerpo(req.body)))));
+  r.post('/auth/registro', h(async (req, res) => res.status(201).json(await auth.registrar(ctx, cuerpo(req.body), req.ip ?? ''))));
   r.post('/auth/entrada', h(async (req, res) => res.json(await auth.entrar(ctx, cuerpo(req.body)))));
   r.get('/estaciones', h(async (_req, res) => res.json(await estaciones.listarEstaciones(ctx))));
   r.get('/estaciones/:id', h(async (req, res) => res.json(await estaciones.detalleEstacion(ctx, idDeRuta(req.params.id)))));

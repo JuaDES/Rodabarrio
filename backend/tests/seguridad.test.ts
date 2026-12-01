@@ -1,4 +1,5 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import bcrypt from 'bcryptjs';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { crearEntorno, type Entorno } from './entorno.js';
 import { asegurarOperadorInicial } from '../src/services/auth.service.js';
 
@@ -89,5 +90,75 @@ describe('H03 — Contraseñas de más de 72 bytes (RN01)', () => {
     await e.db.query(`DELETE FROM usuarios WHERE rol = 'operador'`);
     await expect(asegurarOperadorInicial(e.ctx, { email: 'operador2@rodabarrio.test', password: 'ñ'.repeat(40) })).rejects.toThrow(/72/);
     expect(await asegurarOperadorInicial(e.ctx, { email: 'operador2@rodabarrio.test', password: 'operador-corto-1' })).toBe(true);
+  });
+});
+
+describe('H05 — Cabeceras de seguridad de la API', () => {
+  const esperadas = {
+    'x-content-type-options': 'nosniff',
+    'x-frame-options': 'DENY',
+    'referrer-policy': 'no-referrer',
+    'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+    'cache-control': 'no-store',
+  };
+
+  it('las manda en una respuesta normal, en una ruta inexistente y en un error', async () => {
+    const respuestas = [
+      await e.api().get('/api/salud'),
+      await e.api().get('/api/no-existe'),
+      await e.api().post('/api/auth/entrada').set('Content-Type', 'application/json').send('{roto'),
+    ];
+    expect(respuestas.map((r) => r.status)).toEqual([200, 404, 400]);
+    for (const r of respuestas) {
+      expect(r.headers).toMatchObject(esperadas);
+      expect(r.headers['x-powered-by']).toBeUndefined();
+    }
+  });
+});
+
+describe('H06 — Límite de cuentas nuevas por conexión (RN36)', () => {
+  const registrarDesde = (ip: string, email: string) =>
+    e.api().post('/api/auth/registro').set('X-Forwarded-For', ip).send({ nombre: 'Vecino Masivo', email, password: 'clave-segura-1', fechaNacimiento: '2000-01-01' });
+
+  it('desde una misma conexión se crean hasta 20 cuentas por hora; la siguiente espera, y otra conexión sigue pudiendo', async () => {
+    for (let i = 1; i <= 20; i++) expect((await registrarDesde('203.0.113.7', `masivo${i}@rodabarrio.test`)).status).toBe(201);
+    const bloqueada = await registrarDesde('203.0.113.7', 'masivo21@rodabarrio.test');
+    expect(bloqueada.status).toBe(429);
+    expect(bloqueada.body.error.codigo).toBe('DEMASIADOS_REGISTROS');
+    expect(bloqueada.body.error.mensaje).toContain('60 minutos');
+    expect((await registrarDesde('203.0.113.8', 'otra-conexion@rodabarrio.test')).status).toBe(201);
+    e.reloj.avanzarMinutos(60);
+    expect((await registrarDesde('203.0.113.7', 'masivo22@rodabarrio.test')).status).toBe(201);
+  });
+
+  it('los intentos con un email que ya tiene cuenta también cuentan (así no se pueden probar emails sin límite)', async () => {
+    await registrarDesde('203.0.113.9', 'repetido@rodabarrio.test');
+    for (let i = 1; i <= 19; i++) expect((await registrarDesde('203.0.113.9', 'repetido@rodabarrio.test')).status).toBe(409);
+    expect((await registrarDesde('203.0.113.9', 'nuevo-tras-repetidos@rodabarrio.test')).status).toBe(429);
+  });
+
+  it('los datos inválidos no cuentan', async () => {
+    for (let i = 1; i <= 25; i++) {
+      const res = await e.api().post('/api/auth/registro').set('X-Forwarded-For', '203.0.113.10').send({ nombre: '', email: 'mal', password: '1', fechaNacimiento: 'x' });
+      expect(res.status).toBe(400);
+    }
+    expect((await registrarDesde('203.0.113.10', 'valido-tras-errores@rodabarrio.test')).status).toBe(201);
+  });
+});
+
+describe('H07 — El tiempo de respuesta no revela qué emails tienen cuenta', () => {
+  it('compara la contraseña con bcrypt una vez, exista o no el email', async () => {
+    const c = await cuenta();
+    const comparar = vi.spyOn(bcrypt, 'compare');
+    try {
+      await entrar('no-existe-h07@rodabarrio.test', 'cualquier-clave-1');
+      expect(comparar).toHaveBeenCalledTimes(1);
+      await entrar(c.email, 'equivocada-h07');
+      expect(comparar).toHaveBeenCalledTimes(2);
+      await entrar(c.email, 'ñ'.repeat(40)); // más de 72 bytes: tampoco se nota por el tiempo
+      expect(comparar).toHaveBeenCalledTimes(3);
+    } finally {
+      comparar.mockRestore();
+    }
   });
 });

@@ -9,7 +9,9 @@ import {
   INTENTOS_INGRESO_MAXIMOS,
   PASSWORD_MAXIMO_BYTES,
   PASSWORD_MINIMO_CARACTERES,
+  REGISTROS_POR_CONEXION,
   VENTANA_INTENTOS_MINUTOS,
+  VENTANA_REGISTROS_MINUTOS,
   passwordDemasiadoLarga,
   type Rol,
 } from '../domain/tipos.js';
@@ -17,15 +19,31 @@ import { Validador } from '../domain/validaciones.js';
 import { usuariosRepo, type Usuario } from '../repositories/usuarios.repository.js';
 import { esViolacionUnica, type Contexto } from './contexto.js';
 
-// Un limitador por instancia de la aplicación (en los tests, uno por entorno).
-const limitadores = new WeakMap<Contexto, LimitadorDeIntentos>();
-function limitadorDeIngreso(ctx: Contexto): LimitadorDeIntentos {
+// Limitadores por instancia de la aplicación (en los tests, uno por entorno):
+// ingreso cuenta contraseñas equivocadas por email (RN35); registro cuenta cuentas nuevas por conexión (RN36).
+const limitadores = new WeakMap<Contexto, { ingreso: LimitadorDeIntentos; registro: LimitadorDeIntentos }>();
+function limitadoresDe(ctx: Contexto) {
   let l = limitadores.get(ctx);
   if (!l) {
-    l = new LimitadorDeIntentos(INTENTOS_INGRESO_MAXIMOS, VENTANA_INTENTOS_MINUTOS, BLOQUEO_INGRESO_MINUTOS);
+    l = {
+      ingreso: new LimitadorDeIntentos(INTENTOS_INGRESO_MAXIMOS, VENTANA_INTENTOS_MINUTOS, BLOQUEO_INGRESO_MINUTOS),
+      registro: new LimitadorDeIntentos(REGISTROS_POR_CONEXION, VENTANA_REGISTROS_MINUTOS, VENTANA_REGISTROS_MINUTOS),
+    };
     limitadores.set(ctx, l);
   }
   return l;
+}
+
+// H07: cuando no hay contraseña para comparar (el email no existe o la contraseña pasa de 72 bytes)
+// se compara igual contra un hash de relleno, para que la respuesta tarde lo mismo en todos los casos.
+const hashesDeRelleno = new Map<number, Promise<string>>();
+function hashDeRelleno(rondas: number): Promise<string> {
+  let h = hashesDeRelleno.get(rondas);
+  if (!h) {
+    h = bcrypt.hash('relleno-para-igualar-tiempos', rondas);
+    hashesDeRelleno.set(rondas, h);
+  }
+  return h;
 }
 
 export interface Sesion {
@@ -46,8 +64,8 @@ export function leerToken(ctx: Contexto, token: string): { id: number; rol: Rol 
   }
 }
 
-/** HU01 — RN01, RN05 */
-export async function registrar(ctx: Contexto, cuerpo: Record<string, unknown>): Promise<Sesion> {
+/** HU01 — RN01, RN05, RN36. `conexion` es la dirección de red de quien pide. */
+export async function registrar(ctx: Contexto, cuerpo: Record<string, unknown>, conexion = ''): Promise<Sesion> {
   const v = new Validador(cuerpo);
   const nombre = v.texto('nombre', 1, 60, 'El nombre');
   const email = v.email();
@@ -67,6 +85,21 @@ export async function registrar(ctx: Contexto, cuerpo: Record<string, unknown>):
     throw new ErrorNegocio(400, 'EDAD_MINIMA', `Para registrarte tenés que tener al menos ${EDAD_MINIMA_REGISTRO} años.`);
   }
 
+  // RN36: desde una misma conexión, hasta 20 intentos de crear cuenta por hora (cuentan los que
+  // crean la cuenta y los que chocan con un email ya registrado; los datos inválidos no cuentan).
+  const { registro } = limitadoresDe(ctx);
+  const ahora = ctx.reloj.ahora();
+  const bloqueo = registro.bloqueadoHasta(conexion, ahora);
+  if (bloqueo) {
+    throw new ErrorNegocio(
+      429,
+      'DEMASIADOS_REGISTROS',
+      `Se crearon demasiadas cuentas desde esta conexión. Probá de nuevo en ${minutosHasta(bloqueo, ahora)} minutos.`,
+      { hasta: bloqueo.toISOString() },
+    );
+  }
+  registro.registrar(conexion, ahora);
+
   const passwordHash = await bcrypt.hash(password, ctx.bcryptRounds);
   try {
     const usuario = await usuariosRepo.crear(ctx.db, { nombre, email, passwordHash, fechaNacimiento, rol: 'vecino', creadoEn: ctx.reloj.ahora() });
@@ -85,7 +118,7 @@ export async function entrar(ctx: Contexto, cuerpo: Record<string, unknown>): Pr
 
   // RN35: con 5 contraseñas equivocadas en 15 minutos, ese email queda bloqueado 15 minutos.
   // Vale también para emails que no existen, así la respuesta no revela cuáles tienen cuenta.
-  const limitador = limitadorDeIngreso(ctx);
+  const limitador = limitadoresDe(ctx).ingreso;
   const ahora = ctx.reloj.ahora();
   const bloqueo = limitador.bloqueadoHasta(email, ahora);
   if (bloqueo) {
@@ -98,9 +131,14 @@ export async function entrar(ctx: Contexto, cuerpo: Record<string, unknown>): Pr
   }
 
   const encontrado = await usuariosRepo.porEmailConHash(ctx.db, email);
-  // H03 (RN01): una contraseña de más de 72 bytes nunca es la correcta; si se comparara,
-  // bcrypt miraría solo el principio y dejaría entrar con otra que empiece igual.
-  const correcta = encontrado && !passwordDemasiadoLarga(password) ? await bcrypt.compare(password, encontrado.passwordHash) : false;
+  // H03 (RN01): una contraseña de más de 72 bytes nunca es la correcta; si se comparara con el hash
+  // real, bcrypt miraría solo el principio y dejaría entrar con otra que empiece igual.
+  // H07: siempre se hace una comparación (con el hash real o con uno de relleno), así el tiempo
+  // de respuesta no revela si el email tiene cuenta.
+  const larga = passwordDemasiadoLarga(password);
+  const hash = encontrado && !larga ? encontrado.passwordHash : await hashDeRelleno(ctx.bcryptRounds);
+  const coincide = await bcrypt.compare(password, hash);
+  const correcta = encontrado !== undefined && !larga && coincide;
   if (!encontrado || !correcta) {
     limitador.registrar(email, ahora);
     throw new ErrorNegocio(401, 'CREDENCIALES_INVALIDAS', 'Email o contraseña incorrectos.');

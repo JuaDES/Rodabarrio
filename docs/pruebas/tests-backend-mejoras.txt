@@ -1,88 +1,93 @@
-Corrida completa de los tests del backend después de las mejoras (docs/mejoras.md). Entrega: Día 1-2.
+Corrida completa de los tests del backend después de las mejoras (docs/mejoras.md). Entrega: Día 2-3.
 
 
  RUN  v4.1.12 rodabarrio/backend
 
- ✓ tests/viajes.test.ts > T14 — Retirar (HU06) > RN21/RN22: retira el monopatín que reservó: empieza el viaje, el vehículo queda en uso y la reserva usada 1515ms
+ ✓ tests/viajes.test.ts > T14 — Retirar (HU06) > RN21/RN22: retira el monopatín que reservó: empieza el viaje, el vehículo queda en uso y la reserva usada 1476ms
  ✓ tests/viajes.test.ts > T14 — Retirar (HU06) > RN22: retira un vehículo disponible sin reserva 1101ms
- ✓ tests/viajes.test.ts > T14 — Retirar (HU06) > RN22: no puede retirar un vehículo reservado por otro vecino 1119ms
- ✓ tests/viajes.test.ts > T14 — Retirar (HU06) > RN17: si tiene reservado otro vehículo, no puede retirar uno distinto 1081ms
- ✓ tests/viajes.test.ts > T14 — Retirar (HU06) > RN08: a las 21:30 puede retirar y a las 21:31 no 1074ms
- ✓ tests/viajes.test.ts > T14 — Retirar (HU06) > RN23: con deuda de $3500 no puede retirar 1055ms
- ✓ tests/viajes.test.ts > T14 — Retirar (HU06) > RN17: con un viaje en curso no puede retirar otro 1079ms
- ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN27/RN31: bici retirada a las 10:00 y devuelta a las 10:16 en el Club Social cuesta $600 y suma deuda 1094ms
- ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN28: monopatín de 10:00 a 12:10 cuesta $5000 1080ms
- ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN29: 1 minuto y vuelta a la misma estación no se cobra 1027ms
- ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN24: en una estación llena no se devuelve y se informan las estaciones con lugar 1095ms
- ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN24: dos vecinos devuelven a la vez en una estación con un solo lugar: solo uno lo logra 1080ms
- ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN25: con falla informada el vehículo queda en mantenimiento en esa estación 1026ms
- ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN30: si la tarifa cambia durante el viaje se cobra la de cuando empezó 1081ms
- ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN09/RN23: a las 23:00 y con deuda alta igual puede devolver 1081ms
- ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > no puede devolver un viaje ajeno ni uno ya terminado 1106ms
- ✓ tests/viajes.test.ts > T16 — Mi actividad e historial (HU08) > con reserva activa muestra el vehículo, la estación y cuánto falta para que venza 1064ms
- ✓ tests/viajes.test.ts > T16 — Mi actividad e historial (HU08) > con viaje en curso muestra el costo hasta el momento y si pasó los 120 minutos 1058ms
- ✓ tests/viajes.test.ts > T16 — Mi actividad e historial (HU08) > RN31: deuda e historial de viajes y pagos 1076ms
- ✓ tests/operador.test.ts > T17 — Estado del sistema y estaciones (HU09, HU10) > HU09: el operador ve cada estación con su ocupación y cada vehículo con su estado 1469ms
- ✓ tests/operador.test.ts > T17 — Estado del sistema y estaciones (HU09, HU10) > RN13: crea la estación Biblioteca con 5 anclajes libres; nombre repetido da 409 1119ms
- ✓ tests/operador.test.ts > T17 — Estado del sistema y estaciones (HU09, HU10) > RN12: no puede bajar la capacidad por debajo de los ocupados; sí al número exacto 1112ms
- ✓ tests/operador.test.ts > T18 — Alta de vehículos y mantenimiento (HU11, HU12) > RN14: da de alta B-010 disponible en la Escuela Técnica 1094ms
- ✓ tests/operador.test.ts > T18 — Alta de vehículos y mantenimiento (HU11, HU12) > RN14: un monopatín con código B-011 se rechaza; un código repetido da 409; una estación llena también 1105ms
- ✓ tests/operador.test.ts > T18 — Alta de vehículos y mantenimiento (HU11, HU12) > RN33: un vehículo reservado pasa a mantenimiento, la reserva se cancela y no cuenta como vencida 1066ms
- ✓ tests/operador.test.ts > T18 — Alta de vehículos y mantenimiento (HU11, HU12) > RN33: un vehículo en uso no se puede mandar a mantenimiento 1057ms
- ✓ tests/operador.test.ts > T18 — Alta de vehículos y mantenimiento (HU11, HU12) > RN34: reactivar deja el vehículo disponible; reactivar uno disponible da 409 1070ms
- ✓ tests/operador.test.ts > T19 — Deudores y pagos (HU13) > RN32: con deuda de $1800, un pago de $1000 la deja en $800 1066ms
- ✓ tests/operador.test.ts > T19 — Deudores y pagos (HU13) > RN32: un pago mayor a la deuda o de $0 se rechaza; igual a la deuda se acepta 1084ms
- ✓ tests/operador.test.ts > T19 — Deudores y pagos (HU13) > RN32: dos pagos simultáneos que juntos superan la deuda: solo uno pasa 1035ms
- ✓ tests/operador.test.ts > T19 — Deudores y pagos (HU13) > RN31: la lista de deudores muestra solo deudas mayores a 0, de mayor a menor 1059ms
- ✓ tests/operador.test.ts > T19 — Deudores y pagos (HU13) > RN23: cada deudor indica si está bloqueado (el frontend no repite el límite) 1018ms
- ✓ tests/operador.test.ts > T20 — Tarifas (HU14) > RN26/RN30: cambia la tarifa de bicicleta a $350 y los viajes nuevos se cobran así 994ms
- ✓ tests/operador.test.ts > T20 — Tarifas (HU14) > RN26: $0, $150 000 o un tipo inexistente se rechazan 1019ms
- ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > RN15: a las 10:00 reserva B-001 hasta las 10:10 y el vehículo queda reservado 1488ms
- ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > RN07: a las 21:20 se puede reservar y a las 21:21 no 1149ms
- ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > RN16: dos vecinos reservan el mismo vehículo al mismo tiempo y solo uno lo consigue 1072ms
- ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > RN17: con una reserva activa no puede reservar otro; dos pedidos juntos del mismo vecino: solo uno 1034ms
- ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > RN17: con un viaje en curso no puede reservar 1089ms
- ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > RN02: con 15 años no puede reservar un monopatín; con 16 cumplidos hoy sí 1093ms
- ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > RN23: con deuda de $2999 puede reservar; con $3000 no 1084ms
- ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > vehículo en mantenimiento o inexistente 1087ms
- ✓ tests/reservas.test.ts > T12 — Bloqueo por reservas vencidas (HU04) > RN19: con 3 vencidas en 7 días no puede reservar por 24 horas desde la última; sí puede retirar 1100ms
- ✓ tests/reservas.test.ts > T12 — Bloqueo por reservas vencidas (HU04) > RN19: 24 horas después de la última vencida vuelve a poder reservar 1095ms
- ✓ tests/reservas.test.ts > T12 — Bloqueo por reservas vencidas (HU04) > RN19/RN20: las canceladas no cuentan; vencidas de hace más de 7 días tampoco 1113ms
- ✓ tests/reservas.test.ts > T13 — Cancelar (HU05) > RN20: cancela su reserva activa y el vehículo vuelve a estar disponible 1023ms
- ✓ tests/reservas.test.ts > T13 — Cancelar (HU05) > RN18/RN20: una reserva vencida ya no se puede cancelar 1002ms
- ✓ tests/reservas.test.ts > T13 — Cancelar (HU05) > no puede cancelar la reserva de otro vecino 990ms
- ✓ tests/seguridad.test.ts > H01 — Límite de intentos de ingreso (RN35) > después de 5 contraseñas equivocadas el email queda bloqueado 15 minutos, aunque después pongan la correcta 73ms
- ✓ tests/seguridad.test.ts > H01 — Límite de intentos de ingreso (RN35) > un ingreso correcto reinicia la cuenta de intentos 38ms
- ✓ tests/seguridad.test.ts > H01 — Límite de intentos de ingreso (RN35) > los intentos fallidos de hace más de 15 minutos no cuentan 26ms
- ✓ tests/seguridad.test.ts > H01 — Límite de intentos de ingreso (RN35) > el bloqueo de una cuenta no afecta a las demás 31ms
- ✓ tests/seguridad.test.ts > H01 — Límite de intentos de ingreso (RN35) > también se bloquean los intentos contra un email que no existe, con la misma respuesta 10ms
+ ✓ tests/viajes.test.ts > T14 — Retirar (HU06) > RN22: no puede retirar un vehículo reservado por otro vecino 1128ms
+ ✓ tests/viajes.test.ts > T14 — Retirar (HU06) > RN17: si tiene reservado otro vehículo, no puede retirar uno distinto 1071ms
+ ✓ tests/viajes.test.ts > T14 — Retirar (HU06) > RN08: a las 21:30 puede retirar y a las 21:31 no 1033ms
+ ✓ tests/viajes.test.ts > T14 — Retirar (HU06) > RN23: con deuda de $3500 no puede retirar 1058ms
+ ✓ tests/viajes.test.ts > T14 — Retirar (HU06) > RN17: con un viaje en curso no puede retirar otro 1073ms
+ ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN27/RN31: bici retirada a las 10:00 y devuelta a las 10:16 en el Club Social cuesta $600 y suma deuda 1063ms
+ ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN28: monopatín de 10:00 a 12:10 cuesta $5000 1084ms
+ ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN29: 1 minuto y vuelta a la misma estación no se cobra 1035ms
+ ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN24: en una estación llena no se devuelve y se informan las estaciones con lugar 1007ms
+ ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN24: dos vecinos devuelven a la vez en una estación con un solo lugar: solo uno lo logra 1085ms
+ ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN25: con falla informada el vehículo queda en mantenimiento en esa estación 1020ms
+ ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN30: si la tarifa cambia durante el viaje se cobra la de cuando empezó 1002ms
+ ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > RN09/RN23: a las 23:00 y con deuda alta igual puede devolver 1007ms
+ ✓ tests/viajes.test.ts > T15 — Devolver (HU07) > no puede devolver un viaje ajeno ni uno ya terminado 1007ms
+ ✓ tests/viajes.test.ts > T16 — Mi actividad e historial (HU08) > con reserva activa muestra el vehículo, la estación y cuánto falta para que venza 1002ms
+ ✓ tests/viajes.test.ts > T16 — Mi actividad e historial (HU08) > con viaje en curso muestra el costo hasta el momento y si pasó los 120 minutos 1066ms
+ ✓ tests/viajes.test.ts > T16 — Mi actividad e historial (HU08) > RN31: deuda e historial de viajes y pagos 1057ms
+ ✓ tests/operador.test.ts > T17 — Estado del sistema y estaciones (HU09, HU10) > HU09: el operador ve cada estación con su ocupación y cada vehículo con su estado 1465ms
+ ✓ tests/operador.test.ts > T17 — Estado del sistema y estaciones (HU09, HU10) > RN13: crea la estación Biblioteca con 5 anclajes libres; nombre repetido da 409 1137ms
+ ✓ tests/operador.test.ts > T17 — Estado del sistema y estaciones (HU09, HU10) > RN12: no puede bajar la capacidad por debajo de los ocupados; sí al número exacto 1117ms
+ ✓ tests/operador.test.ts > T18 — Alta de vehículos y mantenimiento (HU11, HU12) > RN14: da de alta B-010 disponible en la Escuela Técnica 1090ms
+ ✓ tests/operador.test.ts > T18 — Alta de vehículos y mantenimiento (HU11, HU12) > RN14: un monopatín con código B-011 se rechaza; un código repetido da 409; una estación llena también 1100ms
+ ✓ tests/operador.test.ts > T18 — Alta de vehículos y mantenimiento (HU11, HU12) > RN33: un vehículo reservado pasa a mantenimiento, la reserva se cancela y no cuenta como vencida 1040ms
+ ✓ tests/operador.test.ts > T18 — Alta de vehículos y mantenimiento (HU11, HU12) > RN33: un vehículo en uso no se puede mandar a mantenimiento 1022ms
+ ✓ tests/operador.test.ts > T18 — Alta de vehículos y mantenimiento (HU11, HU12) > RN34: reactivar deja el vehículo disponible; reactivar uno disponible da 409 1079ms
+ ✓ tests/operador.test.ts > T19 — Deudores y pagos (HU13) > RN32: con deuda de $1800, un pago de $1000 la deja en $800 1062ms
+ ✓ tests/operador.test.ts > T19 — Deudores y pagos (HU13) > RN32: un pago mayor a la deuda o de $0 se rechaza; igual a la deuda se acepta 1078ms
+ ✓ tests/operador.test.ts > T19 — Deudores y pagos (HU13) > RN32: dos pagos simultáneos que juntos superan la deuda: solo uno pasa 1059ms
+ ✓ tests/operador.test.ts > T19 — Deudores y pagos (HU13) > RN31: la lista de deudores muestra solo deudas mayores a 0, de mayor a menor 1070ms
+ ✓ tests/operador.test.ts > T19 — Deudores y pagos (HU13) > RN23: cada deudor indica si está bloqueado (el frontend no repite el límite) 1000ms
+ ✓ tests/operador.test.ts > T20 — Tarifas (HU14) > RN26/RN30: cambia la tarifa de bicicleta a $350 y los viajes nuevos se cobran así 1044ms
+ ✓ tests/operador.test.ts > T20 — Tarifas (HU14) > RN26: $0, $150 000 o un tipo inexistente se rechazan 1066ms
+ ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > RN15: a las 10:00 reserva B-001 hasta las 10:10 y el vehículo queda reservado 1467ms
+ ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > RN07: a las 21:20 se puede reservar y a las 21:21 no 1141ms
+ ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > RN16: dos vecinos reservan el mismo vehículo al mismo tiempo y solo uno lo consigue 1109ms
+ ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > RN17: con una reserva activa no puede reservar otro; dos pedidos juntos del mismo vecino: solo uno 1040ms
+ ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > RN17: con un viaje en curso no puede reservar 1073ms
+ ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > RN02: con 15 años no puede reservar un monopatín; con 16 cumplidos hoy sí 1081ms
+ ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > RN23: con deuda de $2999 puede reservar; con $3000 no 1083ms
+ ✓ tests/reservas.test.ts > T11 — Reservar (HU04) > vehículo en mantenimiento o inexistente 1068ms
+ ✓ tests/reservas.test.ts > T12 — Bloqueo por reservas vencidas (HU04) > RN19: con 3 vencidas en 7 días no puede reservar por 24 horas desde la última; sí puede retirar 1030ms
+ ✓ tests/reservas.test.ts > T12 — Bloqueo por reservas vencidas (HU04) > RN19: 24 horas después de la última vencida vuelve a poder reservar 1078ms
+ ✓ tests/reservas.test.ts > T12 — Bloqueo por reservas vencidas (HU04) > RN19/RN20: las canceladas no cuentan; vencidas de hace más de 7 días tampoco 1075ms
+ ✓ tests/reservas.test.ts > T13 — Cancelar (HU05) > RN20: cancela su reserva activa y el vehículo vuelve a estar disponible 1077ms
+ ✓ tests/reservas.test.ts > T13 — Cancelar (HU05) > RN18/RN20: una reserva vencida ya no se puede cancelar 1019ms
+ ✓ tests/reservas.test.ts > T13 — Cancelar (HU05) > no puede cancelar la reserva de otro vecino 1071ms
+ ✓ tests/seguridad.test.ts > H01 — Límite de intentos de ingreso (RN35) > después de 5 contraseñas equivocadas el email queda bloqueado 15 minutos, aunque después pongan la correcta 59ms
+ ✓ tests/seguridad.test.ts > H01 — Límite de intentos de ingreso (RN35) > un ingreso correcto reinicia la cuenta de intentos 39ms
+ ✓ tests/seguridad.test.ts > H01 — Límite de intentos de ingreso (RN35) > los intentos fallidos de hace más de 15 minutos no cuentan 25ms
+ ✓ tests/seguridad.test.ts > H01 — Límite de intentos de ingreso (RN35) > el bloqueo de una cuenta no afecta a las demás 30ms
+ ✓ tests/seguridad.test.ts > H01 — Límite de intentos de ingreso (RN35) > también se bloquean los intentos contra un email que no existe, con la misma respuesta 18ms
  ✓ tests/seguridad.test.ts > H03 — Contraseñas de más de 72 bytes (RN01) > rechaza en el registro una contraseña de más de 72 bytes, aunque tenga menos de 72 caracteres 2ms
- ✓ tests/seguridad.test.ts > H03 — Contraseñas de más de 72 bytes (RN01) > acepta justo 72 bytes, con letras comunes o con ñ 10ms
- ✓ tests/seguridad.test.ts > H03 — Contraseñas de más de 72 bytes (RN01) > una contraseña más larga que empieza igual que la verdadera no deja entrar 5ms
- ✓ tests/seguridad.test.ts > H03 — Contraseñas de más de 72 bytes (RN01) > el operador inicial no se crea con una contraseña de más de 72 bytes 7ms
- ✓ tests/estaciones.test.ts > T01 — Proyecto y salud de la API > GET /api/salud responde 200 { ok: true }; una ruta inexistente responde 404 con el formato de error 21ms
- ✓ tests/estaciones.test.ts > T09 — Estaciones y disponibilidad (HU03) > RN04: se pueden ver sin sesión 6ms
- ✓ tests/estaciones.test.ts > T09 — Estaciones y disponibilidad (HU03) > RN10/RN11: ejemplo de HU03 — 3 bicicletas disponibles, 0 monopatines y 5 anclajes libres 35ms
- ✓ tests/estaciones.test.ts > T09 — Estaciones y disponibilidad (HU03) > T10 — RN18: cuando la reserva vence, el vehículo vuelve a aparecer disponible 6ms
- ✓ tests/estaciones.test.ts > T09 — Estaciones y disponibilidad (HU03) > estación inexistente da 404 e identificador inválido 400 8ms
- ✓ tests/auth.test.ts > T07 — Registro (HU01) > RN01: con 15 años se registra como vecino y la respuesta no incluye la contraseña 32ms
- ✓ tests/auth.test.ts > T07 — Registro (HU01) > RN01: con 13 años se rechaza; el día que cumple 14 se acepta 9ms
+ ✓ tests/seguridad.test.ts > H03 — Contraseñas de más de 72 bytes (RN01) > acepta justo 72 bytes, con letras comunes o con ñ 11ms
+ ✓ tests/seguridad.test.ts > H03 — Contraseñas de más de 72 bytes (RN01) > una contraseña más larga que empieza igual que la verdadera no deja entrar 7ms
+ ✓ tests/seguridad.test.ts > H03 — Contraseñas de más de 72 bytes (RN01) > el operador inicial no se crea con una contraseña de más de 72 bytes 6ms
+ ✓ tests/seguridad.test.ts > H05 — Cabeceras de seguridad de la API > las manda en una respuesta normal, en una ruta inexistente y en un error 7ms
+ ✓ tests/seguridad.test.ts > H06 — Límite de cuentas nuevas por conexión (RN36) > desde una misma conexión se crean hasta 20 cuentas por hora; la siguiente espera, y otra conexión sigue pudiendo 77ms
+ ✓ tests/seguridad.test.ts > H06 — Límite de cuentas nuevas por conexión (RN36) > los intentos con un email que ya tiene cuenta también cuentan (así no se pueden probar emails sin límite) 73ms
+ ✓ tests/seguridad.test.ts > H06 — Límite de cuentas nuevas por conexión (RN36) > los datos inválidos no cuentan 41ms
+ ✓ tests/seguridad.test.ts > H07 — El tiempo de respuesta no revela qué emails tienen cuenta > compara la contraseña con bcrypt una vez, exista o no el email 13ms
+ ✓ tests/esquema.test.ts > T02 — Restricciones de la base > migrar dos veces no vuelve a aplicar nada 3ms
+ ✓ tests/esquema.test.ts > T02 — Restricciones de la base > RN16: dos reservas activas del mismo vehículo fallan; dos canceladas no 44ms
+ ✓ tests/esquema.test.ts > T02 — Restricciones de la base > RN10: un vehículo en uso no puede tener estación y uno disponible tiene que tenerla 1ms
+ ✓ tests/esquema.test.ts > T02 — Restricciones de la base > RN14: el código tiene que coincidir con el tipo 1ms
+ ✓ tests/esquema.test.ts > T02 — Restricciones de la base > RN12: la capacidad va de 1 a 50 1ms
+ ✓ tests/esquema.test.ts > T02 — Restricciones de la base > RN26 y RN32: tarifa de 0 y pago de 0 fallan 6ms
+ ✓ tests/esquema.test.ts > T06 — Datos iniciales y operador inicial > hay 4 estaciones, 12 vehículos disponibles y las tarifas de $300 y $500 5ms
+ ✓ tests/esquema.test.ts > T06 — Datos iniciales y operador inicial > RN03: el operador inicial se crea una sola vez aunque el servidor arranque de nuevo 1ms
+ ✓ tests/auth.test.ts > T07 — Registro (HU01) > RN01: con 15 años se registra como vecino y la respuesta no incluye la contraseña 33ms
+ ✓ tests/auth.test.ts > T07 — Registro (HU01) > RN01: con 13 años se rechaza; el día que cumple 14 se acepta 8ms
  ✓ tests/auth.test.ts > T07 — Registro (HU01) > RN01: email repetido (sin importar mayúsculas) da 409 6ms
  ✓ tests/auth.test.ts > T07 — Registro (HU01) > RN01: contraseña de 7 caracteres, email inválido y fecha imposible dan 400 con un error por campo 3ms
  ✓ tests/auth.test.ts > T07 — Entrada (HU02) > RN04: con email y contraseña correctos entra y recibe su rol 5ms
- ✓ tests/auth.test.ts > T07 — Entrada (HU02) > RN05: contraseña mal o email inexistente dan el mismo mensaje 6ms
+ ✓ tests/auth.test.ts > T07 — Entrada (HU02) > RN05: contraseña mal o email inexistente dan el mismo mensaje 9ms
  ✓ tests/auth.test.ts > T07 — Entrada (HU02) > RN05: la contraseña se guarda con hash 1ms
  ✓ tests/auth.test.ts > T08 — Sesión y roles > RN04: sin token o con token inválido da 401 5ms
  ✓ tests/auth.test.ts > T08 — Sesión y roles > RN04: un vecino en una ruta de operador da 403, y un operador no puede reservar 11ms
  ✓ tests/auth.test.ts > T08 — Sesión y roles > JSON mal formado da 400 sin detalles internos 3ms
- ✓ tests/esquema.test.ts > T02 — Restricciones de la base > migrar dos veces no vuelve a aplicar nada 3ms
- ✓ tests/esquema.test.ts > T02 — Restricciones de la base > RN16: dos reservas activas del mismo vehículo fallan; dos canceladas no 42ms
- ✓ tests/esquema.test.ts > T02 — Restricciones de la base > RN10: un vehículo en uso no puede tener estación y uno disponible tiene que tenerla 1ms
- ✓ tests/esquema.test.ts > T02 — Restricciones de la base > RN14: el código tiene que coincidir con el tipo 1ms
- ✓ tests/esquema.test.ts > T02 — Restricciones de la base > RN12: la capacidad va de 1 a 50 1ms
- ✓ tests/esquema.test.ts > T02 — Restricciones de la base > RN26 y RN32: tarifa de 0 y pago de 0 fallan 7ms
- ✓ tests/esquema.test.ts > T06 — Datos iniciales y operador inicial > hay 4 estaciones, 12 vehículos disponibles y las tarifas de $300 y $500 4ms
- ✓ tests/esquema.test.ts > T06 — Datos iniciales y operador inicial > RN03: el operador inicial se crea una sola vez aunque el servidor arranque de nuevo 1ms
+ ✓ tests/estaciones.test.ts > T01 — Proyecto y salud de la API > GET /api/salud responde 200 { ok: true }; una ruta inexistente responde 404 con el formato de error 21ms
+ ✓ tests/estaciones.test.ts > T09 — Estaciones y disponibilidad (HU03) > RN04: se pueden ver sin sesión 6ms
+ ✓ tests/estaciones.test.ts > T09 — Estaciones y disponibilidad (HU03) > RN10/RN11: ejemplo de HU03 — 3 bicicletas disponibles, 0 monopatines y 5 anclajes libres 34ms
+ ✓ tests/estaciones.test.ts > T09 — Estaciones y disponibilidad (HU03) > T10 — RN18: cuando la reserva vence, el vehículo vuelve a aparecer disponible 6ms
+ ✓ tests/estaciones.test.ts > T09 — Estaciones y disponibilidad (HU03) > estación inexistente da 404 e identificador inválido 400 9ms
  ✓ tests/dominio.test.ts > T03 — Hora de Argentina y horarios > RN06: las 23:30 de Argentina son otro día en UTC, pero se usa el día de Argentina 2ms
  ✓ tests/dominio.test.ts > T03 — Hora de Argentina y horarios > RN07: se reserva de 7:00 a 21:20 inclusive 0ms
  ✓ tests/dominio.test.ts > T03 — Hora de Argentina y horarios > RN08: se retira de 7:00 a 21:30 inclusive 0ms
@@ -99,6 +104,6 @@ Corrida completa de los tests del backend después de las mejoras (docs/mejoras.
  ✓ tests/dominio.test.ts > Configuración en producción > sin JWT_SECRET o sin DATABASE_URL la API no arranca (no usa una base temporal sin avisar) 1ms
 
  Test Files  8 passed (8)
-      Tests  94 passed (94)
-   Duration  63.12s (transform 215ms, setup 0ms, import 2.85s, tests 58.83s, environment 1ms)
+      Tests  99 passed (99)
+   Duration  62.88s (transform 224ms, setup 0ms, import 2.90s, tests 58.59s, environment 1ms)
 

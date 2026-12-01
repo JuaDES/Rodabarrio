@@ -16,7 +16,7 @@
 | Servicios | `backend/src/services/` | Todas las reglas de negocio (RN). Abren transacciones cuando tocan varias tablas. Piden la hora al reloj. |
 | Repositorios | `backend/src/repositories/` | Único lugar con SQL. Consultas parametrizadas. Traducen filas a objetos del dominio. |
 
-Además: `src/domain/` con funciones puras (precio, horario, edad) que no dependen de la base ni de Express; `src/http/` con autenticación y manejo de errores; `src/db/` con la conexión (pool de `pg` para Neon o PGlite local) y las migraciones; CORS se configura en `src/app.ts`.
+Además: `src/domain/` con funciones puras (precio, horario, edad) que no dependen de la base ni de Express; `src/http/` con autenticación, manejo de errores y cabeceras de seguridad; `src/db/` con la conexión (pool de `pg` para Neon o PGlite local) y las migraciones; CORS se configura en `src/app.ts`.
 
 **Frontend:** React + TypeScript + Vite con React Router. Toda llamada a la API pasa por `frontend/src/api/`; las pantallas están en `src/paginas/` (las del operador en `src/paginas/operador/`), los componentes comunes en `src/componentes/` y el formato de pesos y fechas en `src/utils/`. Las pantallas muestran lo que responde el backend y no recalculan reglas.
 
@@ -124,7 +124,7 @@ Formato: JSON. Errores: `{ "error": { "codigo": "TEXTO_CORTO", "mensaje": "Mensa
 
 | Método y ruta | Rol | Body | Éxito | Errores | HU |
 |---|---|---|---|---|---|
-| `POST /api/auth/registro` | público | nombre, email, password, fechaNacimiento | 201 usuario + token | 400, 409 email repetido | HU01 |
+| `POST /api/auth/registro` | público | nombre, email, password, fechaNacimiento | 201 usuario + token | 400, 409 email repetido, 429 demasiados registros desde la conexión (RN36) | HU01 |
 | `POST /api/auth/entrada` | público | email, password | 200 usuario + token | 400, 401, 429 demasiados intentos (RN35) | HU02 |
 | `GET /api/estaciones` | público | — | 200 estaciones con disponibles por tipo y anclajes libres | — | HU03 |
 | `GET /api/estaciones/:id` | público | — | 200 estación con sus vehículos disponibles | 404 | HU03 |
@@ -156,7 +156,8 @@ Formato: JSON. Errores: `{ "error": { "codigo": "TEXTO_CORTO", "mensaje": "Mensa
 | RN03 operador inicial | `services/auth.service.ts` (`asegurarOperadorInicial`), llamado al iniciar el servidor (`server.ts`) |
 | RN04 sesión y roles | `http/auth.ts` (middlewares `requiereSesion` y `requiereRol`) |
 | RN05 hash de contraseñas | `services/auth.service.ts` (bcrypt, con la librería `bcryptjs`); las respuestas nunca incluyen `password_hash` |
-| RN35 límite de intentos de ingreso | `domain/limitador.ts` (`LimitadorDeIntentos`, en memoria) usado por `services/auth.service.ts` (`entrar`); responde 429 `DEMASIADOS_INTENTOS` |
+| RN35 límite de intentos de ingreso | `domain/limitador.ts` (`LimitadorDeIntentos`, en memoria) usado por `services/auth.service.ts` (`entrar`); responde 429 `DEMASIADOS_INTENTOS`. Para que el tiempo de respuesta no revele qué emails existen, siempre se compara una contraseña con bcrypt (con un hash de relleno si el email no existe) |
+| RN36 límite de cuentas nuevas por conexión | `services/auth.service.ts` (`registrar`, con otro `LimitadorDeIntentos` por dirección de red); la dirección sale de `req.ip`, con `trust proxy` = 1 en producción (`app.ts`, variable `TRUST_PROXY`); responde 429 `DEMASIADOS_REGISTROS` |
 | RN06 hora de Argentina | `domain/horario.ts` (`horaLocal`, que devuelve la fecha y la hora de Argentina) |
 | RN07, RN08 horarios | `domain/horario.ts` (`puedeReservar`, `puedeRetirar`), usados por los servicios |
 | RN09 devolver a toda hora | `services/viajes.service.ts` (`devolver` no consulta horario) |
@@ -194,6 +195,8 @@ Formato: JSON. Errores: `{ "error": { "codigo": "TEXTO_CORTO", "mensaje": "Mensa
 | **Precio en una función pura** `calcularCosto(segundos, precioFraccion, mismaEstacion)`. | Las reglas de precio tienen muchos casos borde; como función pura se prueban todos sin base. | Calcular en SQL. | Difícil de probar y de leer. |
 | **Tests sobre PostgreSQL real:** si existe `DATABASE_URL_TEST` se usa esa base (por ejemplo, Neon); si no, los tests levantan **PGlite** (PostgreSQL compilado a WebAssembly) en memoria. | Los tests corren en cualquier computadora sin instalar PostgreSQL, y en la base de prueba de Neon cuando está configurada. | `pg-mem` o mocks. | No es PostgreSQL real: no prueba índices parciales ni CHECK. |
 | **Sin pago online ni notificaciones.** | Fuera de alcance (spec, sección 3). | — | — |
+| **Cabeceras de seguridad** (mejora H05): la API manda `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Content-Security-Policy` y `Cache-Control: no-store` en todas sus respuestas (`http/cabeceras.ts`); Netlify las manda para el frontend desde `frontend/public/_headers`, con una política que solo permite scripts y estilos propios y pedidos a la API publicada. | Evitan que otra página muestre la aplicación en un marco (clickjacking), que se ejecute código de otro origen y que los datos personales queden en la caché. | La librería `helmet`. | Son cinco cabeceras fijas: escribirlas a mano no suma una dependencia y deja claro qué hace cada una. |
+| **Dirección de quien pide detrás de un proxy** (mejora H06): `app.set('trust proxy', 1)` en producción. | En Render la API está detrás de un proxy: sin esto, todos los pedidos parecen venir de la misma dirección y el límite de RN36 sería uno solo para todos. Con 1, Express toma la dirección que agregó el proxy y no le cree a lo que mande el cliente. | `trust proxy` = `true`. | Con `true`, Express toma la primera dirección de `X-Forwarded-For`, que la puede inventar el cliente para saltear el límite. |
 
 ## 6. Preguntas para el analista
 

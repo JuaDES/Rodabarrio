@@ -15,7 +15,7 @@ async function iniciar() {
   const ctx: Contexto = { db, reloj: relojDelSistema, jwtSecret: config.jwtSecret, bcryptRounds: config.bcryptRounds };
   if (await asegurarOperadorInicial(ctx, config.operadorInicial)) console.log('[inicio] operador inicial creado.');
 
-  crearApp(ctx, config.frontendUrls).listen(config.port, () => {
+  crearApp(ctx, config.frontendUrls, config.proxiesDeConfianza).listen(config.port, () => {
     console.log(`[inicio] API de RodaBarrio en http://localhost:${config.port}/api`);
   });
 }
