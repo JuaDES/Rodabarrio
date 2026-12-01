@@ -31,6 +31,7 @@ El detalle completo de cada corrección (decisiones, mensajes exactos, efectos s
 | H15 | Defecto | La aplicación no tiene ícono de pestaña | Frontend | Baja | 5 | 01/12/2026 | 01/12/2026 | 17/12/2026 (planificada) | Corregido |
 | H16 | Pedido del profesor | Vocabulario técnico en el Proyecto de mejora | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 (planificada) | Corregido |
 | H17 | Pedido del profesor | Registro de antes y después de cada hallazgo | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 (planificada) | Corregido |
+| H18 | Pedido del profesor | Links a la versión original y a la mejorada, funcionando | Despliegue y documentación | — | 11 | 01/12/2026 | 02/12/2026 (planificada) | 10/12/2026 (planificada) | En corrección |
 
 ## Avance por fecha
 
@@ -39,9 +40,10 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 | Fecha | Detectados | Corregidos | Mostrados en clase | Acumulado: detectados / corregidos / verificados |
 |---|---|---|---|---|
 | 30/11/2026 | H01 a H14 (auditoría) | — | — | 14 / 0 / 0 |
-| 01/12/2026 | H15 (al corregir H02); H16 y H17 (pedidos del profesor) | H01 a H17 | Ninguno: la parte 1 no se pudo mostrar | 17 / 17 / 0 |
+| 01/12/2026 | H15 (al corregir H02); H16, H17 y H18 (pedidos del profesor) | H01 a H17 | Ninguno: la parte 1 no se pudo mostrar | 18 / 17 / 0 |
+| 02/12/2026 (planificada) | — | H18 (publicar las dos versiones) | — | — |
 | 08/12/2026 (planificada) | — | — | Revisión previa de las partes 1 y 2 | — |
-| 10/12/2026 (planificada) | — | — | H01 a H04, H16 y H17 | — |
+| 10/12/2026 (planificada) | — | — | H01 a H04, H16, H17 y H18 | — |
 | 12/12/2026 (planificada) | — | — | Revisión previa de la parte 3 | — |
 | 13/12/2026 (planificada) | — | — | Revisión previa de la parte 4 | — |
 | 14/12/2026 (planificada) | — | — | H05 a H07 | — |
@@ -608,6 +610,39 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Test que lo cubre:** no corresponde (documentación).
 - **Resultado obtenido después de corregir:** los 17 hallazgos con su antes, su después y sus fechas.
 - **Evidencia:** este archivo y el commit indicado.
+
+### SEGUIMIENTO
+- **Revisión previa a la muestra:** 08/12/2026 (planificada)
+- **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
+
+## H18 — Links a la versión original y a la mejorada, funcionando
+
+- **Tipo:** Pedido del profesor · **Estado:** En corrección
+- **Rama y commit:** `avances-dia-1` · "H18: registro del pedido de publicar la versión original y la mejorada"; `avances-dia-2-3` · "H18: permitir la API de la versión mejorada en las cabeceras de seguridad"
+
+### ANTES
+- **Fecha de detección:** 01/12/2026 · **Detectado en:** clase (pedido del profesor)
+- **Mejorar en:** el documento "RodaBarrio - Proyecto de mejora (Guía de Proyectos de PP)" y la publicación de la aplicación.
+- **Componente afectado:** Despliegue (Netlify, Render y Neon) y documentación
+- **Área:** documentación
+- **Porque (descripción):** el documento no tiene links para ver la aplicación, y solo existe una publicación (https://rodabarrio.netlify.app). Hoy es la versión original, pero al unir las mejoras a `main` pasa a ser la mejorada, así que no hay forma de ver las dos al mismo tiempo.
+- **Impacto:** el profesor no puede ver en la página el error que había y comparar que ya no ocurre en la versión mejorada.
+- **Severidad:** — (no es un defecto) · **Prioridad:** Parte 11, primera en la cola
+- **Pasos para reproducir:** no corresponde.
+- **Resultado esperado:** dos links en el documento: la versión original (con los errores) y la mejorada (sin los errores), las dos funcionando al mismo tiempo, cada una con su propia base de datos de demostración.
+- **Resultado obtenido:** un solo link, que cambia de versión con cada merge.
+- **Evidencia:** las versiones "Avances día 1" a "Avances día 5-6" del documento, sin links a la aplicación.
+
+### DESPUÉS
+- **Fecha de corrección:** 02/12/2026 (planificada)
+- **Cambio aplicado:**
+  - Ramas nuevas: `version-original` (fija en el commit "Plan de testing: plan de trabajo, hallazgos y comandos", antes de cualquier mejora) y `version-mejorada` (se mueve a la parte que se muestra en cada clase).
+  - `frontend/public/_headers` (desde `avances-dia-2-3`): la política de seguridad permite también la API de la versión mejorada (`https://rodabarrio-api-mejorada.onrender.com`); `frontend/src/cabeceras.test.ts` actualizado.
+  - Links agregados en la Introducción y en el Paso 7 del documento "Avances día 5-6".
+  - Falta: crear en Neon, Render y Netlify las dos publicaciones nuevas (lo hace Juan desde sus cuentas, con la guía `Mejoras/Guia - Publicar version original y mejorada.pdf`).
+- **Test que lo cubre:** `frontend/src/cabeceras.test.ts` (la política permite solo la API publicada y la de la versión mejorada). [COMPLETAR: comprobación de los dos links publicados, cuando estén creados]
+- **Resultado obtenido después de corregir:** [COMPLETAR: cuando las dos publicaciones estén creadas]
+- **Evidencia:** [COMPLETAR: respuesta de `/api/salud` de las dos APIs y un error reproducido en la original que no ocurre en la mejorada]
 
 ### SEGUIMIENTO
 - **Revisión previa a la muestra:** 08/12/2026 (planificada)
