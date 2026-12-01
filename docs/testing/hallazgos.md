@@ -21,17 +21,17 @@ El detalle completo de cada corrección (decisiones, mensajes exactos, efectos s
 | H05 | Defecto | Faltan las cabeceras de seguridad | Despliegue y backend | Media | 3 | 30/11/2026 | 01/12/2026 | 14/12/2026 (planificada) | Corregido |
 | H06 | Defecto | Se pueden crear cuentas sin límite | Backend | Media | 3 | 30/11/2026 | 01/12/2026 | 14/12/2026 (planificada) | Corregido |
 | H07 | Defecto | El tiempo de respuesta revela qué emails tienen cuenta | Backend | Media | 3 | 30/11/2026 | 01/12/2026 | 14/12/2026 (planificada) | Corregido |
-| H08 | Defecto | "Salir" no cierra la sesión en el servidor | Backend, base de datos y frontend | Media | 4 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
-| H09 | Defecto | Con la sesión vencida, la pantalla sigue mostrando al usuario | Frontend | Media | 4 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
-| H10 | Defecto | Con el servidor dormido, solo dice "Cargando…" | Frontend | Media | 4 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
-| H11 | Defecto | Se acepta una fecha de nacimiento imposible | Backend | Baja | 5 | 30/11/2026 | 01/12/2026 | 17/12/2026 (planificada) | Corregido |
-| H12 | Defecto | Cancelar una reserva no pide confirmación | Frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | 17/12/2026 (planificada) | Corregido |
-| H13 | Defecto | El título de la pestaña es siempre el mismo | Frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | 17/12/2026 (planificada) | Corregido |
-| H14 | Defecto | El historial corta en 100 viajes sin avisar | Backend y frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | 17/12/2026 (planificada) | Corregido |
-| H15 | Defecto | La aplicación no tiene ícono de pestaña | Frontend | Baja | 5 | 01/12/2026 | 01/12/2026 | 17/12/2026 (planificada) | Corregido |
+| H08 | Defecto | "Salir" no cierra la sesión en el servidor | Backend, base de datos y frontend | Media | 4 | 30/11/2026 | 01/12/2026 | 14/12/2026 (planificada) | Corregido |
+| H09 | Defecto | Con la sesión vencida, la pantalla sigue mostrando al usuario | Frontend | Media | 4 | 30/11/2026 | 01/12/2026 | 14/12/2026 (planificada) | Corregido |
+| H10 | Defecto | Con el servidor dormido, solo dice "Cargando…" | Frontend | Media | 4 | 30/11/2026 | 01/12/2026 | 14/12/2026 (planificada) | Corregido |
+| H11 | Defecto | Se acepta una fecha de nacimiento imposible | Backend | Baja | 5 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
+| H12 | Defecto | Cancelar una reserva no pide confirmación | Frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
+| H13 | Defecto | El título de la pestaña es siempre el mismo | Frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
+| H14 | Defecto | El historial corta en 100 viajes sin avisar | Backend y frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
+| H15 | Defecto | La aplicación no tiene ícono de pestaña | Frontend | Baja | 5 | 01/12/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
 | H16 | Pedido del profesor | Vocabulario técnico en el Proyecto de mejora | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 (planificada) | Corregido |
 | H17 | Pedido del profesor | Registro de antes y después de cada hallazgo | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 (planificada) | Corregido |
-| H18 | Pedido del profesor | Links a la versión original y a la mejorada, funcionando | Despliegue y documentación | — | 11 | 01/12/2026 | 02/12/2026 (planificada) | 10/12/2026 (planificada) | En corrección |
+| H18 | Pedido del profesor | Links a la versión original y a la mejorada, funcionando | Despliegue y documentación | — | 11 | 01/12/2026 | 10/12/2026 (planificada) | 10/12/2026 (planificada) | En corrección |
 
 ## Avance por fecha
 
@@ -41,17 +41,31 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 |---|---|---|---|---|
 | 30/11/2026 | H01 a H14 (auditoría) | — | — | 14 / 0 / 0 |
 | 01/12/2026 | H15 (al corregir H02); H16, H17 y H18 (pedidos del profesor) | H01 a H17 | Ninguno: la parte 1 no se pudo mostrar | 18 / 17 / 0 |
-| 02/12/2026 (planificada) | — | H18 (publicar las dos versiones) | — | — |
-| 08/12/2026 (planificada) | — | — | Revisión previa de las partes 1 y 2 | — |
-| 10/12/2026 (planificada) | — | — | H01 a H04, H16, H17 y H18 | — |
-| 12/12/2026 (planificada) | — | — | Revisión previa de la parte 3 | — |
-| 13/12/2026 (planificada) | — | — | Revisión previa de la parte 4 | — |
-| 14/12/2026 (planificada) | — | — | H05 a H07 | — |
-| 15/12/2026 (planificada) | — | — | H08 a H10 | — |
-| 16/12/2026 (planificada) | — | — | Revisión previa de la parte 5 | — |
-| 17/12/2026 (planificada) | — | — | H11 a H15 | — |
+| 10/12/2026 (planificada) | — | H18 (publicar las dos versiones, antes de la clase) | H01 a H04 (partes 1 y 2), H16, H17 y H18 | — |
+| 14/12/2026 (planificada) | — | Pedidos nuevos del 10/12, si los hay (1 o 2, con test primero) | H05 a H10 (partes 3 y 4) | — |
+| 15/12/2026 (planificada) | — | Pedidos nuevos del 14/12, si los hay (1 o 2, con test primero) | H11 a H15 (parte 5) | — |
+| 17/12/2026 (planificada) | — | Nada nuevo, salvo que no quede otra | Resumen del avance | **Entrega final**: todo lo aprobado unido a `main` y publicado, informe y documentación final |
 
-**Revisión previa a la muestra:** repasar la parte, correr todos los tests y preparar la demostración, un par de días antes de cada clase y según los horarios de `plan-de-trabajo.md`.
+**Revisión previa a la muestra:** repasar la parte, correr todos los tests y preparar la demostración, el mismo día de cada clase, antes de que empiece.
+
+## Cambios de cronograma
+
+Registro de los cambios de fechas que informa el profesor (con `/profe`). No son hallazgos: no cambian la aplicación, solo cuándo se muestra y se entrega cada parte.
+
+### 01/12/2026 — Fechas reducidas por feriados y una Jornada EMI
+
+- **Qué dijo el profesor:** por los feriados y una Jornada EMI (sin clases), las fechas del proyecto se reducen. Quedan solo el lunes 30/11, el martes 01/12, el jueves 10/12, el lunes 14/12, el martes 15/12 y el jueves 17/12, que es la última fecha: ese día tiene que estar todo entregado y terminado.
+- **Cómo queda el plan:**
+
+  | Fecha | Qué se corrige | Qué se muestra | Qué se entrega |
+  |---|---|---|---|
+  | Jue 10/12/2026 | H18: publicar las dos versiones, antes de la clase | H01 a H04 (partes 1 y 2) y los pedidos H16 a H18 | Proyecto de mejora con el cronograma nuevo |
+  | Lun 14/12/2026 | Reserva para 1 o 2 pedidos nuevos del 10/12 | H05 a H10 (partes 3 y 4, severidad media) | Lo aprobado el 10/12, unido a `main` |
+  | Mar 15/12/2026 | Reserva para 1 o 2 pedidos nuevos del 14/12 | H11 a H15 (parte 5, severidad baja) | Lo aprobado el 14/12, unido a `main` |
+  | Jue 17/12/2026 | Nada nuevo, salvo que no quede otra | Resumen del avance | Entrega final: todo en `main` y publicado, informe de pruebas, documentos finales y marcas `[COMPLETAR]` resueltas |
+
+- **Qué cambió en los hallazgos:** la muestra de H08 a H10 pasó del 15/12 al 14/12 y la de H11 a H15, del 17/12 al 15/12. La corrección planificada de H18 pasó del 02/12 al 10/12. La revisión previa de cada parte pasó al mismo día de su clase. Las fechas de detección y las de corrección reales no cambiaron.
+- **Alcance:** los 15 defectos ya estaban corregidos (01/12/2026), así que ninguno queda fuera de alcance. Si un pedido nuevo del profesor no entra antes del 17/12, se registra como "no corregido por alcance", con su ANTES completo.
 
 ---
 
@@ -120,7 +134,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** salida de los tests registrada en `docs/mejoras.md` (90 de 90). La salida completa de la suite está en `docs/pruebas/tests-backend-mejoras.txt` desde la rama `avances-dia-1-2`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 08/12/2026 (planificada)
+- **Revisión previa a la muestra:** 10/12/2026 (planificada, antes de la clase)
 - **Mostrado en clase el:** no se pudo mostrar el 01/12/2026; 10/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H02 — Dependencias con vulnerabilidades conocidas
@@ -151,7 +165,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** `docs/pruebas/npm-audit.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 08/12/2026 (planificada)
+- **Revisión previa a la muestra:** 10/12/2026 (planificada, antes de la clase)
 - **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H03 — Con contraseñas de más de 72 bytes, otra contraseña también entra
@@ -182,7 +196,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-backend-mejoras.txt`; respuestas de la API registradas en `docs/mejoras.md`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 08/12/2026 (planificada)
+- **Revisión previa a la muestra:** 10/12/2026 (planificada, antes de la clase)
 - **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H04 — Registrar un pago no pide confirmación y no se puede deshacer
@@ -214,7 +228,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`; mensajes de la pantalla registrados en `docs/mejoras.md`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 08/12/2026 (planificada)
+- **Revisión previa a la muestra:** 10/12/2026 (planificada, antes de la clase)
 - **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H05 — Faltan las cabeceras de seguridad (frontend y API)
@@ -245,7 +259,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** salida de los tests en `docs/pruebas/`. [COMPLETAR: comprobación de las cabeceras en la versión publicada, que solo se puede hacer después de publicar]
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 12/12/2026 (planificada)
+- **Revisión previa a la muestra:** 14/12/2026 (planificada, antes de la clase)
 - **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H06 — Se pueden crear cuentas sin límite
@@ -275,7 +289,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-backend-mejoras.txt`. [COMPLETAR: comprobación de que en Render el límite se aplica por conexión, que solo se puede hacer después de publicar]
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 12/12/2026 (planificada)
+- **Revisión previa a la muestra:** 14/12/2026 (planificada, antes de la clase)
 - **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H07 — El tiempo de respuesta revela qué emails tienen cuenta
@@ -306,7 +320,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-backend-mejoras.txt`; medición registrada en `docs/mejoras.md`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 12/12/2026 (planificada)
+- **Revisión previa a la muestra:** 14/12/2026 (planificada, antes de la clase)
 - **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H08 — "Salir" no cierra la sesión en el servidor
@@ -338,8 +352,8 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** salida de los tests en `docs/pruebas/`; respuestas de la API registradas en `docs/mejoras.md`. [COMPLETAR: comprobación de que la migración 003 se aplicó en la base publicada, que solo se puede hacer después de publicar]
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 13/12/2026 (planificada)
-- **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 14/12/2026 (planificada, antes de la clase)
+- **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H09 — Con la sesión vencida, la pantalla sigue mostrando al usuario adentro
 
@@ -370,8 +384,8 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 13/12/2026 (planificada)
-- **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 14/12/2026 (planificada, antes de la clase)
+- **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H10 — Con el servidor dormido, solo dice "Cargando…" sin explicar
 
@@ -401,8 +415,8 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 13/12/2026 (planificada)
-- **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 14/12/2026 (planificada, antes de la clase)
+- **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H11 — Se acepta una fecha de nacimiento imposible (1800)
 
@@ -431,8 +445,8 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-backend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 16/12/2026 (planificada)
-- **Mostrado en clase el:** 17/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 15/12/2026 (planificada, antes de la clase)
+- **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H12 — Cancelar una reserva no pide confirmación
 
@@ -462,8 +476,8 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 16/12/2026 (planificada)
-- **Mostrado en clase el:** 17/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 15/12/2026 (planificada, antes de la clase)
+- **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H13 — El título de la pestaña es siempre el mismo
 
@@ -493,8 +507,8 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 16/12/2026 (planificada)
-- **Mostrado en clase el:** 17/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 15/12/2026 (planificada, antes de la clase)
+- **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H14 — El historial muestra 100 viajes como máximo y no avisa
 
@@ -524,8 +538,8 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** salida de los tests en `docs/pruebas/`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 16/12/2026 (planificada)
-- **Mostrado en clase el:** 17/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 15/12/2026 (planificada, antes de la clase)
+- **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H15 — La aplicación no tiene ícono de pestaña
 
@@ -554,8 +568,8 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 16/12/2026 (planificada)
-- **Mostrado en clase el:** 17/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 15/12/2026 (planificada, antes de la clase)
+- **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H16 — Vocabulario técnico en el Proyecto de mejora
 
@@ -583,7 +597,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** el PDF nuevo y la salida de la verificación del índice.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 08/12/2026 (planificada)
+- **Revisión previa a la muestra:** 10/12/2026 (planificada, antes de la clase)
 - **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H17 — Registro de antes y después de cada hallazgo
@@ -612,7 +626,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** este archivo y el commit indicado.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 08/12/2026 (planificada)
+- **Revisión previa a la muestra:** 10/12/2026 (planificada, antes de la clase)
 - **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H18 — Links a la versión original y a la mejorada, funcionando
@@ -634,7 +648,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** las versiones "Avances día 1" a "Avances día 5-6" del documento, sin links a la aplicación.
 
 ### DESPUÉS
-- **Fecha de corrección:** 02/12/2026 (planificada)
+- **Fecha de corrección:** 10/12/2026 (planificada)
 - **Cambio aplicado:**
   - Ramas nuevas: `version-original` (fija en el commit "Plan de testing: plan de trabajo, hallazgos y comandos", antes de cualquier mejora) y `version-mejorada` (se mueve a la parte que se muestra en cada clase).
   - `frontend/public/_headers` (desde `avances-dia-2-3`): la política de seguridad permite también la API de la versión mejorada (`https://rodabarrio-api-mejorada.onrender.com`); `frontend/src/cabeceras.test.ts` actualizado.
@@ -645,7 +659,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 - **Evidencia:** [COMPLETAR: respuesta de `/api/salud` de las dos APIs y un error reproducido en la original que no ocurre en la mejorada]
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 08/12/2026 (planificada)
+- **Revisión previa a la muestra:** 10/12/2026 (planificada, antes de la clase)
 - **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ---

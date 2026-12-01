@@ -128,23 +128,20 @@ Total: unas **19 horas por semana** fuera de clase, más las clases, donde tambi
 
 Si el profesor pide otra mejora en clase, ese pedido entra primero en la cola (Parte 11) y las demás se corren.
 
-### Calendario tentativo
+### Calendario
 
-Es una referencia: lo que pase en cada clase lo puede cambiar. El 8 de diciembre es feriado nacional, así que ese martes no hay clase.
+Cronograma informado por el profesor el 01/12/2026 (registrado en "Cambios de cronograma" de `docs/testing/hallazgos.md`): por los feriados y una Jornada EMI (sin clases), solo quedan estas fechas. El jueves 17/12 es la última: ese día tiene que estar todo entregado y terminado.
 
-| Clase | Qué se muestra | Qué se prepara para la clase siguiente |
-|---|---|---|
-| Lun 30/11 | (hoy) Se arranca la preparación | Parte 0: auditoría y lista de hallazgos |
-| Mar 1/12 | Lista de hallazgos con gravedad (Parte 0) | Parte 1 (permisos) |
-| Jue 3/12 | Parte 1 | Partes 2 y 3 (validación e inyección) |
-| Lun 7/12 | Partes 2 y 3 | Parte 4 (fuerza bruta) |
-| Mar 8/12 | — (feriado) | — |
-| Jue 10/12 | Parte 4 | Partes 5 y 6 (concurrencia y casos borde) |
-| Lun 14/12 | Partes 5 y 6 | Parte 9 (celular y accesibilidad, chica) |
-| Mar 15/12 | Parte 9 | Partes 7 y 8 (errores y experiencia de uso) |
-| Jue 17/12 | Partes 7 y 8 | Parte 10 e informe final |
+| Fecha | Qué se corrige | Qué se muestra | Qué se entrega |
+|---|---|---|---|
+| Lun 30/11 | Auditoría (Parte 0) y corrección de los defectos encontrados | — | — |
+| Mar 1/12 | — | No se pudo mostrar la parte 1; el profesor hizo los pedidos H16 a H18 | — |
+| Jue 10/12 | H18 (publicar las dos versiones), antes de la clase | Partes 1 y 2 (H01 a H04) y los pedidos H16 a H18 | Proyecto de mejora con el cronograma nuevo |
+| Lun 14/12 | Reserva para 1 o 2 pedidos nuevos del 10/12 | Partes 3 y 4 (H05 a H10) | Lo aprobado el 10/12, unido a `main` |
+| Mar 15/12 | Reserva para 1 o 2 pedidos nuevos del 14/12 | Parte 5 (H11 a H15) | Lo aprobado el 14/12, unido a `main` |
+| Jue 17/12 | Nada nuevo, salvo que no quede otra | Resumen del avance | Entrega final: todo en `main` y publicado, informe y documentos finales |
 
-Del jueves 3 en adelante, cada fila supone que el profesor sigue pidiendo mejoras. Si da el trabajo por terminado antes, se actualiza el informe con lo hecho hasta ese momento. Recordá que la entrega del proyecto final en el Módulo 5 es hasta el 31/12.
+Si el profesor da el trabajo por terminado antes, se actualiza el informe con lo hecho hasta ese momento. Un pedido nuevo que no entre antes del 17/12 se registra como "no corregido por alcance", con su ANTES completo.
 
 ## Qué llevar a cada clase
 
