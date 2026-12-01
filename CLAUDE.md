@@ -12,7 +12,7 @@ El profesor pidió hacerle testing al proyecto: intentar romperlo para encontrar
 ## Reglas de esta etapa
 
 1. **Una o dos mejoras por parte, nunca más.** Si durante una corrección aparece otra falla, se anota en `hallazgos.md` como nuevo hallazgo y no se toca.
-2. **Detectar antes de corregir.** Todo hallazgo se anota primero, con cómo reproducirlo, resultado obtenido y resultado esperado.
+2. **Detectar antes de corregir.** Todo hallazgo se anota primero, con cómo reproducirlo, resultado obtenido y resultado esperado, en el formato ANTES / DESPUÉS de `docs/testing/hallazgos.md`: el ANTES al detectarlo y el DESPUÉS, con la fecha real, al corregirlo.
 3. **Test primero.** Para cada corrección: escribir un test que reproduzca la falla y verificar que falla; después corregir el código hasta que pase. Al final, `npm test` completo tiene que pasar.
 4. **Resultados reales.** En `hallazgos.md` y en el informe va solo lo que realmente se reprodujo y se ejecutó.
 5. **No cambiar reglas de negocio** de `docs/spec.md` sin preguntarme. Si una corrección necesita una regla nueva, primero se propone y se agrega a la spec.
