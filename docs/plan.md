@@ -151,6 +151,7 @@ Formato: JSON. Errores: `{ "error": { "codigo": "TEXTO_CORTO", "mensaje": "Mensa
 | Regla | Dónde se programa |
 |---|---|
 | RN01 registro y edad 14 | `services/auth.service.ts` (`registrar`) + `domain/edad.ts` |
+| RN01 contraseña de hasta 72 bytes | `domain/tipos.ts` (`passwordDemasiadoLarga`, cuenta bytes UTF-8) usado en `services/auth.service.ts` (`registrar`, `entrar` y `asegurarOperadorInicial`) |
 | RN02 edad 16 para monopatín | `services/reservas.service.ts` y `services/viajes.service.ts` con `domain/edad.ts` |
 | RN03 operador inicial | `services/auth.service.ts` (`asegurarOperadorInicial`), llamado al iniciar el servidor (`server.ts`) |
 | RN04 sesión y roles | `http/auth.ts` (middlewares `requiereSesion` y `requiereRol`) |

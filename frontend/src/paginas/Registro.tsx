@@ -47,7 +47,7 @@ export default function Registro() {
           <input type="email" value={datos.email} onChange={cambiar('email')} autoComplete="email" aria-invalid={!!errores.email} aria-describedby="error-email" />
           {ayuda('email')}
         </label>
-        <label>Contraseña (8 caracteres o más)
+        <label>Contraseña (de 8 a 72 caracteres)
           <input type="password" value={datos.password} onChange={cambiar('password')} autoComplete="new-password" aria-invalid={!!errores.password} aria-describedby="error-password" />
           {ayuda('password')}
         </label>

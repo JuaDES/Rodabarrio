@@ -27,7 +27,7 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 |---|---|---|---|---|---|
 | H01 | Se pueden probar contraseñas sin límite (fuerza bruta) | Ingreso | Crítica | Día 1 | **Corregido** |
 | H02 | Dependencias con vulnerabilidades conocidas | Dependencias | Alta | Día 1-2 | **Corregido** |
-| H03 | Con contraseñas de más de 72 bytes, otra contraseña también entra | Ingreso | Alta | — | Pendiente |
+| H03 | Con contraseñas de más de 72 bytes, otra contraseña también entra | Ingreso | Alta | Día 1-2 | **Corregido** |
 | H04 | Registrar un pago no pide confirmación y no se puede deshacer | Experiencia de uso | Alta | — | Pendiente |
 | H05 | Faltan las cabeceras de seguridad (frontend y API) | Seguridad | Media | — | Pendiente |
 | H06 | Se pueden crear cuentas sin límite | Ingreso | Media | — | Pendiente |
@@ -90,7 +90,15 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 - **Cómo reproducirlo:** registrarse con 36 "ñ" seguidas de "AAAA" (40 caracteres, 76 bytes) y entrar con 36 "ñ" seguidas de "ZZZZ".
   - Resultado obtenido: el registro se acepta (`201`) y **la otra contraseña entra** (`200`).
   - Resultado esperado: solo entra la contraseña exacta.
-- **Gravedad:** Alta. **Estado:** Pendiente.
+- **Gravedad:** Alta. **Entrega:** Día 1-2. **Estado:** Corregido.
+- **Corrección:** se amplió **RN01**: la contraseña puede ocupar **hasta 72 bytes** (se cuentan bytes, no caracteres).
+  - En el registro, una contraseña de más de 72 bytes se rechaza con el mensaje "La contraseña es demasiado larga: puede tener hasta 72 caracteres comunes (las letras con tilde, la ñ y los emojis ocupan 2 o más)." El formulario ahora dice "Contraseña (de 8 a 72 caracteres)".
+  - En el ingreso, una contraseña de más de 72 bytes nunca se compara: responde "Email o contraseña incorrectos." y cuenta como intento fallido (RN35).
+  - El operador inicial tampoco se crea con una contraseña así: el servidor avisa que `INITIAL_OPERADOR_PASSWORD` puede tener hasta 72 bytes.
+  - Archivos: `backend/src/domain/tipos.ts` (`passwordDemasiadoLarga`), `backend/src/services/auth.service.ts`, `frontend/src/paginas/Registro.tsx` (texto del campo); `docs/spec.md` (RN01 y criterios en HU01 y HU02), `docs/plan.md`.
+  - Efecto sobre cuentas anteriores: una cuenta creada antes con una contraseña de más de 72 bytes ya no puede entrar con ella. Para llegar a eso hacía falta una contraseña de más de 72 bytes con letras de 2 bytes (antes se cortaba en 72 caracteres), así que en la práctica no debería haber ninguna.
+- **Test que lo prueba:** `backend/tests/seguridad.test.ts`, bloque "H03 — Contraseñas de más de 72 bytes (RN01)" (4 tests). Antes de la corrección, 3 de esos 4 fallaron (el registro dio `201` en vez de `400`, la contraseña más larga entró con `200` y el operador se creó igual); después pasaron todos. Suite completa: 94 de 94.
+- **Comprobado a mano** con la misma prueba de la auditoría, en la API local: registrarse con 36 "ñ" + "AAAA" ahora da `400` con el mensaje; con 36 "ñ" (72 bytes justos) da `201`; entrar con 36 "ñ" + "ZZZZ" da `401` y con la exacta, `200`.
 
 ### H04 — Registrar un pago no pide confirmación y no se puede deshacer
 

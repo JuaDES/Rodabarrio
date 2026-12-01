@@ -24,7 +24,7 @@ La Asociación Vecinal Los Aromos presta bicicletas y monopatines desde cuatro e
 
 ### Usuarios y acceso
 
-- **RN01** — Para registrarse se pide nombre (1 a 60 caracteres), email válido y único, contraseña de al menos 8 caracteres y fecha de nacimiento. La persona tiene que tener **14 años cumplidos** a la fecha de hoy (hora de Argentina). (D11)
+- **RN01** — Para registrarse se pide nombre (1 a 60 caracteres), email válido y único, contraseña de al menos 8 caracteres y de **hasta 72 bytes** (72 letras comunes; las letras con tilde, la ñ y los emojis ocupan 2 o más) y fecha de nacimiento. Una contraseña de más de 72 bytes nunca deja entrar. *(El límite en bytes se agregó en las mejoras: hallazgo H03, `docs/mejoras.md`.)* La persona tiene que tener **14 años cumplidos** a la fecha de hoy (hora de Argentina). (D11)
 - **RN02** — Para **reservar o retirar un monopatín** el vecino tiene que tener **16 años cumplidos**. (D11)
 - **RN03** — No hay registro de operadores desde la web. Si al iniciar el sistema no existe ningún operador, se crea uno con el email y la contraseña configurados por quien lo instala. (D17)
 - **RN04** — Ver estaciones, disponibilidad y tarifas no requiere sesión. Todo lo demás requiere sesión. Las acciones de operador solo las puede hacer un operador, y reservar, retirar y devolver solo un vecino.
@@ -88,6 +88,7 @@ La Asociación Vecinal Los Aromos presta bicicletas y monopatines desde cuatro e
 - Dado que tengo 13 años, cuando intento registrarme, entonces el sistema lo rechaza indicando que la edad mínima es 14. (RN01)
 - Dado que ya existe una cuenta con mi email, cuando intento registrarme con el mismo email, entonces el sistema lo rechaza. (RN01)
 - Dado que intento registrarme con una contraseña de 7 caracteres, entonces el sistema la rechaza. (RN01)
+- Dado que intento registrarme con una contraseña de 40 caracteres que ocupa más de 72 bytes (por ejemplo, con muchas ñ), entonces el sistema la rechaza explicando que es demasiado larga. (RN01)
 
 ### HU02 — Entrar al sistema
 
@@ -96,6 +97,7 @@ La Asociación Vecinal Los Aromos presta bicicletas y monopatines desde cuatro e
 - Dado que tengo cuenta, cuando entro con el email y la contraseña correctos, entonces recibo una sesión con mi rol. (RN04)
 - Dado que escribo mal la contraseña, cuando intento entrar, entonces no entro y el mensaje no dice cuál de los dos datos estaba mal. (RN05)
 - Dado que alguien escribió 5 contraseñas equivocadas para mi email en los últimos 15 minutos, cuando intento entrar, entonces el sistema me avisa que espere 15 minutos, aunque la contraseña sea la correcta. (RN35)
+- Dado que mi contraseña tiene 72 bytes, cuando alguien intenta entrar con una más larga que empieza igual, entonces no entra. (RN01)
 
 ### HU03 — Ver la disponibilidad de las estaciones
 

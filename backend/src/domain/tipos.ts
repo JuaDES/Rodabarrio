@@ -14,3 +14,10 @@ export const DURACION_BLOQUEO_HORAS = 24; // RN19
 export const INTENTOS_INGRESO_MAXIMOS = 5; // RN35: contraseñas equivocadas seguidas para un mismo email
 export const VENTANA_INTENTOS_MINUTOS = 15; // RN35: en este lapso
 export const BLOQUEO_INGRESO_MINUTOS = 15; // RN35: duración del bloqueo
+export const PASSWORD_MINIMO_CARACTERES = 8; // RN01
+export const PASSWORD_MAXIMO_BYTES = 72; // RN01: bcrypt solo usa los primeros 72 bytes (la ñ y las tildes ocupan 2)
+
+/** RN01: lo que cuenta para el límite de la contraseña son los bytes, no los caracteres. */
+export function passwordDemasiadoLarga(password: string): boolean {
+  return Buffer.byteLength(password, 'utf8') > PASSWORD_MAXIMO_BYTES;
+}

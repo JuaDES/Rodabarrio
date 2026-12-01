@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { crearEntorno, type Entorno } from './entorno.js';
+import { asegurarOperadorInicial } from '../src/services/auth.service.js';
 
 // Mejoras de seguridad encontradas al intentar romper la aplicación (docs/mejoras.md).
 let e: Entorno;
@@ -56,5 +57,37 @@ describe('H01 — Límite de intentos de ingreso (RN35)', () => {
   it('también se bloquean los intentos contra un email que no existe, con la misma respuesta', async () => {
     for (let i = 0; i < 5; i++) expect((await entrar('nadie@rodabarrio.test', `x-${i}`)).status).toBe(401);
     expect((await entrar('nadie@rodabarrio.test', 'x')).status).toBe(429);
+  });
+});
+
+describe('H03 — Contraseñas de más de 72 bytes (RN01)', () => {
+  // bcrypt solo usa los primeros 72 bytes. La ñ y las letras con tilde ocupan 2 bytes cada una.
+  const registrar = (email: string, password: string) =>
+    e.api().post('/api/auth/registro').send({ nombre: 'Vecina Larga', email, password, fechaNacimiento: '2000-01-01' });
+
+  it('rechaza en el registro una contraseña de más de 72 bytes, aunque tenga menos de 72 caracteres', async () => {
+    const password = 'ñ'.repeat(36) + 'AAAA'; // 40 caracteres, 76 bytes
+    const res = await registrar('larga1@rodabarrio.test', password);
+    expect(res.status).toBe(400);
+    expect(res.body.error.detalle.errores.password).toMatch(/demasiado larga/);
+  });
+
+  it('acepta justo 72 bytes, con letras comunes o con ñ', async () => {
+    expect((await registrar('larga2@rodabarrio.test', 'a'.repeat(72))).status).toBe(201);
+    expect((await registrar('larga3@rodabarrio.test', 'ñ'.repeat(36))).status).toBe(201);
+    expect((await entrar('larga3@rodabarrio.test', 'ñ'.repeat(36))).status).toBe(200);
+  });
+
+  it('una contraseña más larga que empieza igual que la verdadera no deja entrar', async () => {
+    await registrar('larga4@rodabarrio.test', 'b'.repeat(72));
+    const res = await entrar('larga4@rodabarrio.test', 'b'.repeat(72) + 'otra-cosa');
+    expect(res.status).toBe(401);
+    expect(res.body.error.codigo).toBe('CREDENCIALES_INVALIDAS');
+  });
+
+  it('el operador inicial no se crea con una contraseña de más de 72 bytes', async () => {
+    await e.db.query(`DELETE FROM usuarios WHERE rol = 'operador'`);
+    await expect(asegurarOperadorInicial(e.ctx, { email: 'operador2@rodabarrio.test', password: 'ñ'.repeat(40) })).rejects.toThrow(/72/);
+    expect(await asegurarOperadorInicial(e.ctx, { email: 'operador2@rodabarrio.test', password: 'operador-corto-1' })).toBe(true);
   });
 });

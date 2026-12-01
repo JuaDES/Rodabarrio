@@ -4,7 +4,15 @@ import { EDAD_MINIMA_REGISTRO, edadEn } from '../domain/edad.js';
 import { ErrorNegocio, conflicto } from '../domain/errores.js';
 import { horaLocal } from '../domain/horario.js';
 import { LimitadorDeIntentos, minutosHasta } from '../domain/limitador.js';
-import { BLOQUEO_INGRESO_MINUTOS, INTENTOS_INGRESO_MAXIMOS, VENTANA_INTENTOS_MINUTOS, type Rol } from '../domain/tipos.js';
+import {
+  BLOQUEO_INGRESO_MINUTOS,
+  INTENTOS_INGRESO_MAXIMOS,
+  PASSWORD_MAXIMO_BYTES,
+  PASSWORD_MINIMO_CARACTERES,
+  VENTANA_INTENTOS_MINUTOS,
+  passwordDemasiadoLarga,
+  type Rol,
+} from '../domain/tipos.js';
 import { Validador } from '../domain/validaciones.js';
 import { usuariosRepo, type Usuario } from '../repositories/usuarios.repository.js';
 import { esViolacionUnica, type Contexto } from './contexto.js';
@@ -44,7 +52,12 @@ export async function registrar(ctx: Contexto, cuerpo: Record<string, unknown>):
   const nombre = v.texto('nombre', 1, 60, 'El nombre');
   const email = v.email();
   const password = typeof cuerpo.password === 'string' ? cuerpo.password : '';
-  if (password.length < 8 || password.length > 72) v.error('password', 'La contraseña tiene que tener entre 8 y 72 caracteres.');
+  if (password.length < PASSWORD_MINIMO_CARACTERES) {
+    v.error('password', `La contraseña tiene que tener entre ${PASSWORD_MINIMO_CARACTERES} y ${PASSWORD_MAXIMO_BYTES} caracteres.`);
+  } else if (passwordDemasiadoLarga(password)) {
+    // H03: se cuentan bytes, porque bcrypt ignora todo lo que pasa de 72 bytes.
+    v.error('password', `La contraseña es demasiado larga: puede tener hasta ${PASSWORD_MAXIMO_BYTES} caracteres comunes (las letras con tilde, la ñ y los emojis ocupan 2 o más).`);
+  }
   const fechaNacimiento = v.fecha('fechaNacimiento');
   v.verificar();
 
@@ -85,7 +98,9 @@ export async function entrar(ctx: Contexto, cuerpo: Record<string, unknown>): Pr
   }
 
   const encontrado = await usuariosRepo.porEmailConHash(ctx.db, email);
-  const correcta = encontrado ? await bcrypt.compare(password, encontrado.passwordHash) : false;
+  // H03 (RN01): una contraseña de más de 72 bytes nunca es la correcta; si se comparara,
+  // bcrypt miraría solo el principio y dejaría entrar con otra que empiece igual.
+  const correcta = encontrado && !passwordDemasiadoLarga(password) ? await bcrypt.compare(password, encontrado.passwordHash) : false;
   if (!encontrado || !correcta) {
     limitador.registrar(email, ahora);
     throw new ErrorNegocio(401, 'CREDENCIALES_INVALIDAS', 'Email o contraseña incorrectos.');
@@ -102,6 +117,9 @@ export async function asegurarOperadorInicial(ctx: Contexto, datos: { email: str
   if (!datos) {
     console.warn('[inicio] No hay operador y faltan INITIAL_OPERADOR_EMAIL / INITIAL_OPERADOR_PASSWORD.');
     return false;
+  }
+  if (passwordDemasiadoLarga(datos.password)) {
+    throw new Error(`INITIAL_OPERADOR_PASSWORD puede tener hasta ${PASSWORD_MAXIMO_BYTES} bytes (72 letras comunes; la ñ y las tildes ocupan 2).`);
   }
   const passwordHash = await bcrypt.hash(datos.password, ctx.bcryptRounds);
   await usuariosRepo.crear(ctx.db, {
