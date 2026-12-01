@@ -74,7 +74,7 @@ cd frontend
 npm test
 ```
 
-Resultado de la última corrida: backend **85 tests en 7 archivos, todos pasan**; frontend **5 tests, todos pasan** (detalle en `docs/informe.md`).
+Resultado de la última corrida: backend **90 tests en 8 archivos, todos pasan**; frontend **5 tests, todos pasan** (detalle en `docs/informe.md`).
 
 ## Postman
 
@@ -109,3 +109,4 @@ Los archivos `.env` no se suben al repositorio (están en `.gitignore`); solo se
 | `docs/tasks.md` | Tareas en orden de dependencias. |
 | `docs/informe.md` | Cómo se trabajó y resultados reales de las pruebas. |
 | `docs/pruebas/` | Salidas de las corridas de tests y de Postman. |
+| `docs/mejoras.md` | Hallazgos encontrados al intentar romper la aplicación y sus correcciones. |

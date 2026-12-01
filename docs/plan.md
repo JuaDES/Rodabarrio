@@ -125,7 +125,7 @@ Formato: JSON. Errores: `{ "error": { "codigo": "TEXTO_CORTO", "mensaje": "Mensa
 | Método y ruta | Rol | Body | Éxito | Errores | HU |
 |---|---|---|---|---|---|
 | `POST /api/auth/registro` | público | nombre, email, password, fechaNacimiento | 201 usuario + token | 400, 409 email repetido | HU01 |
-| `POST /api/auth/entrada` | público | email, password | 200 usuario + token | 400, 401 | HU02 |
+| `POST /api/auth/entrada` | público | email, password | 200 usuario + token | 400, 401, 429 demasiados intentos (RN35) | HU02 |
 | `GET /api/estaciones` | público | — | 200 estaciones con disponibles por tipo y anclajes libres | — | HU03 |
 | `GET /api/estaciones/:id` | público | — | 200 estación con sus vehículos disponibles | 404 | HU03 |
 | `GET /api/tarifas` | público | — | 200 tarifas | — | HU03 |
@@ -155,6 +155,7 @@ Formato: JSON. Errores: `{ "error": { "codigo": "TEXTO_CORTO", "mensaje": "Mensa
 | RN03 operador inicial | `services/auth.service.ts` (`asegurarOperadorInicial`), llamado al iniciar el servidor (`server.ts`) |
 | RN04 sesión y roles | `http/auth.ts` (middlewares `requiereSesion` y `requiereRol`) |
 | RN05 hash de contraseñas | `services/auth.service.ts` (bcrypt, con la librería `bcryptjs`); las respuestas nunca incluyen `password_hash` |
+| RN35 límite de intentos de ingreso | `domain/limitador.ts` (`LimitadorDeIntentos`, en memoria) usado por `services/auth.service.ts` (`entrar`); responde 429 `DEMASIADOS_INTENTOS` |
 | RN06 hora de Argentina | `domain/horario.ts` (`horaLocal`, que devuelve la fecha y la hora de Argentina) |
 | RN07, RN08 horarios | `domain/horario.ts` (`puedeReservar`, `puedeRetirar`), usados por los servicios |
 | RN09 devolver a toda hora | `services/viajes.service.ts` (`devolver` no consulta horario) |

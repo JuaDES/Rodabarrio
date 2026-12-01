@@ -11,3 +11,6 @@ export const LIMITE_DEUDA = 3000; // RN23
 export const RESERVAS_VENCIDAS_PARA_BLOQUEO = 3; // RN19
 export const VENTANA_VENCIDAS_HORAS = 168; // RN19: últimos 7 días
 export const DURACION_BLOQUEO_HORAS = 24; // RN19
+export const INTENTOS_INGRESO_MAXIMOS = 5; // RN35: contraseñas equivocadas seguidas para un mismo email
+export const VENTANA_INTENTOS_MINUTOS = 15; // RN35: en este lapso
+export const BLOQUEO_INGRESO_MINUTOS = 15; // RN35: duración del bloqueo

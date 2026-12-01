@@ -29,6 +29,7 @@ La Asociación Vecinal Los Aromos presta bicicletas y monopatines desde cuatro e
 - **RN03** — No hay registro de operadores desde la web. Si al iniciar el sistema no existe ningún operador, se crea uno con el email y la contraseña configurados por quien lo instala. (D17)
 - **RN04** — Ver estaciones, disponibilidad y tarifas no requiere sesión. Todo lo demás requiere sesión. Las acciones de operador solo las puede hacer un operador, y reservar, retirar y devolver solo un vecino.
 - **RN05** — Las contraseñas se guardan con hash; nunca se guardan ni se devuelven en texto.
+- **RN35** — Si se ingresa **5 veces** una contraseña equivocada para un mismo email dentro de **15 minutos**, ese email queda **bloqueado 15 minutos**: no se puede entrar aunque después se escriba la contraseña correcta. Un ingreso correcto reinicia la cuenta de intentos. Vale también para emails sin cuenta, para no revelar cuáles existen. *(Regla agregada en las mejoras: hallazgo H01, `docs/mejoras.md`.)*
 
 ### Horario y tiempo
 
@@ -94,6 +95,7 @@ La Asociación Vecinal Los Aromos presta bicicletas y monopatines desde cuatro e
 
 - Dado que tengo cuenta, cuando entro con el email y la contraseña correctos, entonces recibo una sesión con mi rol. (RN04)
 - Dado que escribo mal la contraseña, cuando intento entrar, entonces no entro y el mensaje no dice cuál de los dos datos estaba mal. (RN05)
+- Dado que alguien escribió 5 contraseñas equivocadas para mi email en los últimos 15 minutos, cuando intento entrar, entonces el sistema me avisa que espere 15 minutos, aunque la contraseña sea la correcta. (RN35)
 
 ### HU03 — Ver la disponibilidad de las estaciones
 

@@ -3,10 +3,22 @@ import jwt from 'jsonwebtoken';
 import { EDAD_MINIMA_REGISTRO, edadEn } from '../domain/edad.js';
 import { ErrorNegocio, conflicto } from '../domain/errores.js';
 import { horaLocal } from '../domain/horario.js';
-import type { Rol } from '../domain/tipos.js';
+import { LimitadorDeIntentos, minutosHasta } from '../domain/limitador.js';
+import { BLOQUEO_INGRESO_MINUTOS, INTENTOS_INGRESO_MAXIMOS, VENTANA_INTENTOS_MINUTOS, type Rol } from '../domain/tipos.js';
 import { Validador } from '../domain/validaciones.js';
 import { usuariosRepo, type Usuario } from '../repositories/usuarios.repository.js';
 import { esViolacionUnica, type Contexto } from './contexto.js';
+
+// Un limitador por instancia de la aplicación (en los tests, uno por entorno).
+const limitadores = new WeakMap<Contexto, LimitadorDeIntentos>();
+function limitadorDeIngreso(ctx: Contexto): LimitadorDeIntentos {
+  let l = limitadores.get(ctx);
+  if (!l) {
+    l = new LimitadorDeIntentos(INTENTOS_INGRESO_MAXIMOS, VENTANA_INTENTOS_MINUTOS, BLOQUEO_INGRESO_MINUTOS);
+    limitadores.set(ctx, l);
+  }
+  return l;
+}
 
 export interface Sesion {
   usuario: Usuario;
@@ -58,9 +70,27 @@ export async function entrar(ctx: Contexto, cuerpo: Record<string, unknown>): Pr
   const password = typeof cuerpo.password === 'string' ? cuerpo.password : '';
   if (!email || !password) throw new ErrorNegocio(400, 'DATOS_INVALIDOS', 'Ingresá tu email y tu contraseña.');
 
+  // RN35: con 5 contraseñas equivocadas en 15 minutos, ese email queda bloqueado 15 minutos.
+  // Vale también para emails que no existen, así la respuesta no revela cuáles tienen cuenta.
+  const limitador = limitadorDeIngreso(ctx);
+  const ahora = ctx.reloj.ahora();
+  const bloqueo = limitador.bloqueadoHasta(email, ahora);
+  if (bloqueo) {
+    throw new ErrorNegocio(
+      429,
+      'DEMASIADOS_INTENTOS',
+      `Demasiados intentos fallidos. Por seguridad, esperá ${minutosHasta(bloqueo, ahora)} minutos antes de volver a intentar.`,
+      { hasta: bloqueo.toISOString() },
+    );
+  }
+
   const encontrado = await usuariosRepo.porEmailConHash(ctx.db, email);
   const correcta = encontrado ? await bcrypt.compare(password, encontrado.passwordHash) : false;
-  if (!encontrado || !correcta) throw new ErrorNegocio(401, 'CREDENCIALES_INVALIDAS', 'Email o contraseña incorrectos.');
+  if (!encontrado || !correcta) {
+    limitador.registrar(email, ahora);
+    throw new ErrorNegocio(401, 'CREDENCIALES_INVALIDAS', 'Email o contraseña incorrectos.');
+  }
+  limitador.olvidar(email);
 
   const { passwordHash: _omitido, ...usuario } = encontrado;
   return { usuario, token: firmarToken(ctx, usuario) };
