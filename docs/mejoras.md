@@ -32,9 +32,9 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 | H05 | Faltan las cabeceras de seguridad (frontend y API) | Seguridad | Media | Día 2-3 | **Corregido** |
 | H06 | Se pueden crear cuentas sin límite | Ingreso | Media | Día 2-3 | **Corregido** |
 | H07 | El tiempo de respuesta revela qué emails tienen cuenta | Ingreso | Media | Día 2-3 | **Corregido** |
-| H08 | "Salir" no cierra la sesión en el servidor | Ingreso | Media | — | Pendiente |
-| H09 | Con la sesión vencida, la pantalla sigue mostrando al usuario adentro | Experiencia de uso | Media | — | Pendiente |
-| H10 | Con el servidor dormido, solo dice "Cargando…" sin explicar | Errores | Media | — | Pendiente |
+| H08 | "Salir" no cierra la sesión en el servidor | Ingreso | Media | Día 3-4 | **Corregido** |
+| H09 | Con la sesión vencida, la pantalla sigue mostrando al usuario adentro | Experiencia de uso | Media | Día 3-4 | **Corregido** |
+| H10 | Con el servidor dormido, solo dice "Cargando…" sin explicar | Errores | Media | Día 3-4 | **Corregido** |
 | H11 | Se acepta una fecha de nacimiento imposible (1800) | Validación | Baja | — | Pendiente |
 | H12 | Cancelar una reserva no pide confirmación | Experiencia de uso | Baja | — | Pendiente |
 | H13 | El título de la pestaña es siempre el mismo | Accesibilidad | Baja | — | Pendiente |
@@ -171,7 +171,17 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 - **Cómo reproducirlo:** entrar, guardar el token, "salir" y usar el token guardado.
   - Resultado obtenido: `GET /api/yo` con ese token responde `200`.
   - Resultado esperado: después de salir, ese token deja de servir (`401`).
-- **Gravedad:** Media. **Estado:** Pendiente.
+- **Gravedad:** Media. **Entrega:** Día 3-4. **Estado:** Corregido.
+- **Corrección:** regla nueva **RN37**: "Salir" cierra la sesión también en el servidor, en todos los dispositivos de esa cuenta.
+  - Cada usuario tiene ahora un número de **versión de sesión** (columna nueva `usuarios.sesion_version`, migración `003_sesion_version.sql`, que se aplica sola al iniciar el servidor). El token lleva ese número. Ruta nueva `POST /api/auth/salida`: aumenta el número, y desde ahí todos los tokens anteriores de la cuenta responden `401`. En cada pedido con sesión, la API compara el número del token con el de la base (una consulta corta).
+  - Se eligió cerrar la sesión en todos los dispositivos porque es más simple y más seguro (sirve, por ejemplo, si alguien se olvidó la sesión abierta en una computadora compartida). La otra opción, una lista de tokens revocados, necesitaba una tabla más y limpiarla.
+  - Los tokens que ya existían antes del cambio (sin número) valen como versión 0: siguen sirviendo hasta que la persona sale o hasta que vencen solos, a las 8 horas. Nadie tiene que volver a entrar al publicar.
+  - En el frontend, "Salir" ahora avisa al servidor. No espera la respuesta: si no hay conexión, igual sale en ese navegador.
+  - Archivos: `backend/migrations/003_sesion_version.sql` (nuevo), `backend/src/repositories/usuarios.repository.ts`, `backend/src/services/auth.service.ts` (`firmarToken`, `leerToken`, `salir`, `entrar`), `backend/src/http/auth.ts` (`requiereSesion`), `backend/src/routes/rutas.ts`; `frontend/src/App.tsx`, `frontend/src/api/endpoints.ts`, `frontend/src/api/cliente.ts`; `docs/spec.md` (RN37 y criterio en HU02), `docs/plan.md` (tabla `usuarios`, API, decisiones).
+- **Tests que lo prueban:**
+  - `backend/tests/seguridad.test.ts`, "H08 — 'Salir' cierra la sesión en el servidor (RN37)" (4 tests): el token deja de servir después de salir; salir cierra las sesiones de todos los dispositivos y se puede volver a entrar; salir de una cuenta no afecta a otra; salir sin sesión da 401. Antes de la corrección fallaron 3 (el de "no afecta a otra" ya pasaba, porque salir no hacía nada en el servidor); después pasaron los 4.
+  - `frontend/src/sesionVencida.test.tsx`, "H08 — 'Salir' avisa al servidor (RN37)": al tocar "Salir" se manda `POST /api/auth/salida` con el token, y no aparece el aviso de sesión vencida. Sin el cambio, falló; con el cambio, pasó.
+- **Comprobado a mano** con la misma prueba de la auditoría en la API local: `GET /api/yo` con el token antes de salir, `200`; salir, `204`; el mismo token después de salir, `401`. Al iniciar, la API aplicó la migración 003 sobre la base local que ya tenía datos, sin problemas.
 
 ### H09 — Con la sesión vencida, la pantalla sigue mostrando al usuario adentro
 
@@ -180,7 +190,16 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 - **Cómo reproducirlo:** con una sesión iniciada, cambiar el token guardado en el navegador por uno inválido (o esperar las 8 horas) y abrir "Mi actividad".
   - Resultado obtenido: mensaje de error, pero el encabezado muestra "Prueba Interfaz · Salir".
   - Resultado esperado: se cierra la sesión sola y se va a "Entrar" con un aviso de que venció.
-- **Gravedad:** Media. **Estado:** Pendiente.
+- **Gravedad:** Media. **Entrega:** Día 3-4. **Estado:** Corregido.
+- **Corrección:**
+  - Si la API responde `401 SIN_SESION` a un pedido que llevaba el token de la sesión actual, la sesión se cierra sola en el navegador: el encabezado deja de mostrar al usuario y las pantallas protegidas llevan a "Entrar", que muestra el aviso "Tu sesión venció o se cerró. Entrá de nuevo para seguir."
+  - Al abrir la aplicación, una sesión guardada cuyo token ya venció (el navegador lee la fecha de vencimiento del token) no se usa: se descarta y se muestra el mismo aviso, sin pedir datos con un token vencido.
+  - Después de entrar de nuevo, la aplicación vuelve a la pantalla donde estaba la persona (por ejemplo, "Historial"), en lugar de mandarla siempre a "Estaciones".
+  - Una contraseña equivocada al entrar (`401 CREDENCIALES_INVALIDAS`) no se confunde con esto, y salir a propósito tampoco muestra el aviso.
+  - Archivos: `frontend/src/api/cliente.ts`, `frontend/src/sesion.tsx`, `frontend/src/componentes/Comunes.tsx` (`RutaProtegida` recuerda la pantalla), `frontend/src/paginas/Entrar.tsx`; criterio nuevo en HU02 (`docs/spec.md`).
+  - Para los tests de pantallas se agregó `frontend/src/pruebas/preparar.ts` (configurado en `vite.config.ts`): Node 25 o más nuevo trae su propio `localStorage`, que queda vacío y tapa el del navegador simulado; ese archivo usa el del navegador simulado.
+- **Test que lo prueba:** `frontend/src/sesionVencida.test.tsx`, "H09 — Sesión vencida" (4 tests): con un 401 de la API la sesión se cierra y aparece el aviso en "Entrar"; una sesión guardada vencida no se usa ni se piden datos con ella; una contraseña equivocada no muestra el aviso; después de entrar de nuevo vuelve a la pantalla anterior. Antes de la corrección fallaron 3 (el de la contraseña equivocada ya pasaba); después pasaron los 4.
+- **Comprobado a mano** en el navegador con la API local: se entró como vecina, se cerró la sesión desde afuera (con su token), y al tocar "Mi actividad" la aplicación fue a "Entrar" con el aviso; al entrar de nuevo volvió a "Mi actividad"; después, "Salir" llevó a "Entrar" sin aviso.
 
 ### H10 — Con el servidor dormido, solo dice "Cargando…" sin explicar
 
@@ -189,7 +208,11 @@ Se probaron diez áreas, con pedidos reales a la API (en una base local descarta
 - **Cómo reproducirlo:** demorar 25 segundos las respuestas de la API y abrir "Estaciones".
   - Resultado obtenido: a los 12 segundos la pantalla sigue diciendo solo "Cargando…".
   - Resultado esperado: después de unos segundos, un aviso de que el servidor se está despertando y puede tardar hasta un minuto.
-- **Gravedad:** Media. **Estado:** Pendiente.
+- **Gravedad:** Media. **Entrega:** Día 3-4. **Estado:** Corregido.
+- **Corrección:** si una respuesta tarda más de **5 segundos**, debajo de "Cargando…" aparece: "El servidor se está despertando: cuando nadie lo usa por un rato se duerme, y la primera respuesta puede tardar hasta un minuto. No hace falta recargar la página." El mismo aviso aparece en "Entrar" y en "Crear cuenta" mientras el botón dice "Entrando…" o "Creando…", porque muchas veces lo primero que se hace en la versión publicada es entrar.
+  - Archivos: `frontend/src/componentes/Comunes.tsx` (`useDemora`, `Cargando`), `frontend/src/paginas/Entrar.tsx`, `frontend/src/paginas/Registro.tsx`.
+- **Test que lo prueba:** `frontend/src/servidorLento.test.tsx` (2 tests, con un reloj simulado): "Cargando…" no muestra el aviso a los 4,9 segundos y sí a los 5,1; al entrar, con una API que no contesta, el aviso aparece a los 5 segundos. Antes de la corrección fallaron los dos; después pasaron.
+- **Comprobado a mano** en el navegador, demorando 25 segundos cada respuesta de la API local: a los 2 segundos "Estaciones" decía solo "Cargando…"; a los 6,5 segundos ya mostraba el aviso. En "Entrar", a los 6,5 segundos también.
 
 ### H11 — Se acepta una fecha de nacimiento imposible (1800)
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import { api } from './api/endpoints';
 import { RutaProtegida } from './componentes/Comunes';
 import { useSesion } from './sesion';
 import Entrar from './paginas/Entrar';
@@ -17,6 +18,9 @@ function Encabezado() {
   const rol = sesion?.usuario.rol;
 
   function salir() {
+    // RN37: avisa al servidor para que el token deje de servir. No hace falta esperar la respuesta:
+    // el pedido ya salió con el token, y si falla (sin conexión), igual se sale en este navegador.
+    api.salir().catch(() => undefined);
     cerrar();
     setAbierto(false);
     navegar('/entrar');

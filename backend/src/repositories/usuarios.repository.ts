@@ -21,9 +21,9 @@ export const usuariosRepo = {
     return rows[0];
   },
 
-  async porEmailConHash(q: Consultable, email: string): Promise<(Usuario & { passwordHash: string }) | undefined> {
-    const { rows } = await q.query<Usuario & { passwordHash: string }>(
-      `SELECT ${COLUMNAS}, password_hash AS "passwordHash" FROM usuarios WHERE email = $1`,
+  async porEmailConHash(q: Consultable, email: string): Promise<(Usuario & { passwordHash: string; sesionVersion: number }) | undefined> {
+    const { rows } = await q.query<Usuario & { passwordHash: string; sesionVersion: number }>(
+      `SELECT ${COLUMNAS}, password_hash AS "passwordHash", sesion_version AS "sesionVersion" FROM usuarios WHERE email = $1`,
       [email],
     );
     return rows[0];
@@ -38,6 +38,17 @@ export const usuariosRepo = {
   async bloquear(q: Consultable, id: number): Promise<Usuario | undefined> {
     const { rows } = await q.query<Usuario>(`SELECT ${COLUMNAS} FROM usuarios WHERE id = $1 FOR UPDATE`, [id]);
     return rows[0];
+  },
+
+  /** RN37: número de versión de sesión vigente (undefined si el usuario no existe). */
+  async versionDeSesion(q: Consultable, id: number): Promise<number | undefined> {
+    const { rows } = await q.query<{ v: number }>('SELECT sesion_version AS v FROM usuarios WHERE id = $1', [id]);
+    return rows[0]?.v;
+  },
+
+  /** RN37: invalida todos los tokens de la cuenta. */
+  async cerrarSesiones(q: Consultable, id: number): Promise<void> {
+    await q.query('UPDATE usuarios SET sesion_version = sesion_version + 1 WHERE id = $1', [id]);
   },
 
   async hayOperador(q: Consultable): Promise<boolean> {

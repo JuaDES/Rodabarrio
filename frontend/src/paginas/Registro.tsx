@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api/endpoints';
 import { ErrorApi } from '../api/cliente';
-import { Aviso, mensajeDe } from '../componentes/Comunes';
+import { AVISO_SERVIDOR_DESPERTANDO, Aviso, mensajeDe, useDemora } from '../componentes/Comunes';
 import { useSesion } from '../sesion';
 
 export default function Registro() {
@@ -12,6 +12,7 @@ export default function Registro() {
   const [error, setError] = useState<string | null>(null);
   const [errores, setErrores] = useState<Record<string, string>>({});
   const [enviando, setEnviando] = useState(false);
+  const demorado = useDemora(enviando); // H10
 
   const cambiar = (campo: keyof typeof datos) => (e: { target: { value: string } }) => setDatos({ ...datos, [campo]: e.target.value });
 
@@ -56,6 +57,7 @@ export default function Registro() {
           {ayuda('fechaNacimiento')}
         </label>
         <button type="submit" disabled={enviando}>{enviando ? 'Creando…' : 'Crear cuenta'}</button>
+        {demorado && <Aviso tipo="info">{AVISO_SERVIDOR_DESPERTANDO}</Aviso>}
       </form>
       <p className="nota">¿Ya tenés cuenta? <Link to="/entrar">Entrá</Link>.</p>
     </section>

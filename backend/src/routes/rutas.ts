@@ -23,6 +23,7 @@ export function rutas(ctx: Contexto): Router {
   // Público (RN04)
   r.post('/auth/registro', h(async (req, res) => res.status(201).json(await auth.registrar(ctx, cuerpo(req.body), req.ip ?? ''))));
   r.post('/auth/entrada', h(async (req, res) => res.json(await auth.entrar(ctx, cuerpo(req.body)))));
+  r.post('/auth/salida', sesion, h(async (req, res) => { await auth.salir(ctx, req.sesion!.id); res.status(204).end(); })); // RN37
   r.get('/estaciones', h(async (_req, res) => res.json(await estaciones.listarEstaciones(ctx))));
   r.get('/estaciones/:id', h(async (req, res) => res.json(await estaciones.detalleEstacion(ctx, idDeRuta(req.params.id)))));
   r.get('/tarifas', h(async (_req, res) => res.json(await estaciones.listarTarifas(ctx))));

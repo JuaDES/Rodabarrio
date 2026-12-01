@@ -1,11 +1,33 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { ErrorApi } from '../api/cliente';
 import type { Rol } from '../api/tipos';
 import { useSesion } from '../sesion';
 
+// H10: el plan gratuito de Render duerme la API cuando nadie la usa, y la primera respuesta tarda.
+export const AVISO_SERVIDOR_DESPERTANDO =
+  'El servidor se está despertando: cuando nadie lo usa por un rato se duerme, y la primera respuesta puede tardar hasta un minuto. No hace falta recargar la página.';
+
+/** H10: devuelve true cuando `activo` lleva encendido más de `ms` milisegundos. */
+export function useDemora(activo: boolean, ms = 5000): boolean {
+  const [demorado, setDemorado] = useState(false);
+  useEffect(() => {
+    setDemorado(false);
+    if (!activo) return;
+    const temporizador = setTimeout(() => setDemorado(true), ms);
+    return () => clearTimeout(temporizador);
+  }, [activo, ms]);
+  return demorado;
+}
+
 export function Cargando({ texto = 'Cargando…' }: { texto?: string }) {
-  return <p className="cargando" role="status">{texto}</p>;
+  const demorado = useDemora(true);
+  return (
+    <div role="status">
+      <p className="cargando">{texto}</p>
+      {demorado && <p className="nota">{AVISO_SERVIDOR_DESPERTANDO}</p>}
+    </div>
+  );
 }
 
 export function Aviso({ tipo, children }: { tipo: 'error' | 'exito' | 'info'; children: ReactNode }) {
@@ -19,7 +41,9 @@ export function mensajeDe(error: unknown): string {
 /** Solo deja pasar si hay sesión y, si se pide, con el rol indicado (RN04). */
 export function RutaProtegida({ rol, children }: { rol?: Rol; children: ReactNode }) {
   const { sesion } = useSesion();
-  if (!sesion) return <Navigate to="/entrar" replace />;
+  const { pathname } = useLocation();
+  // H09: se recuerda la pantalla para volver a ella después de entrar.
+  if (!sesion) return <Navigate to="/entrar" replace state={{ desde: pathname }} />;
   if (rol && sesion.usuario.rol !== rol) return <Navigate to={sesion.usuario.rol === 'operador' ? '/operador' : '/estaciones'} replace />;
   return <>{children}</>;
 }

@@ -11,6 +11,7 @@ export const api = {
   estacion: (id: number) => pedir<EstacionDetalle>('GET', `/estaciones/${id}`),
   tarifas: () => pedir<Tarifa[]>('GET', '/tarifas'),
 
+  salir: () => pedir<null>('POST', '/auth/salida'), // RN37: cierra la sesión también en el servidor
   miActividad: () => pedir<MiActividad>('GET', '/yo'),
   miHistorial: () => pedir<{ viajes: Viaje[]; pagos: Pago[]; deuda: number }>('GET', '/yo/historial'),
   reservar: (vehiculoId: number) => pedir<Reserva>('POST', '/reservas', { vehiculoId }),

@@ -31,6 +31,7 @@ La Asociación Vecinal Los Aromos presta bicicletas y monopatines desde cuatro e
 - **RN05** — Las contraseñas se guardan con hash; nunca se guardan ni se devuelven en texto.
 - **RN35** — Si se ingresa **5 veces** una contraseña equivocada para un mismo email dentro de **15 minutos**, ese email queda **bloqueado 15 minutos**: no se puede entrar aunque después se escriba la contraseña correcta. Un ingreso correcto reinicia la cuenta de intentos. Vale también para emails sin cuenta, para no revelar cuáles existen. *(Regla agregada en las mejoras: hallazgo H01, `docs/mejoras.md`.)*
 - **RN36** — Desde una misma conexión (dirección de red) se pueden hacer como máximo **20 intentos de crear cuenta por hora**. Cuentan los que crean la cuenta y los que chocan con un email ya registrado; los datos inválidos no cuentan. Al llegar a 20, esa conexión espera **60 minutos**. Otras conexiones no se ven afectadas. *(Regla agregada en las mejoras: hallazgo H06, `docs/mejoras.md`.)*
+- **RN37** — **Salir** cierra la sesión también en el servidor: desde ese momento, ninguna sesión abierta con esa cuenta sirve, **en ningún dispositivo**, hasta que se vuelva a entrar. *(Regla agregada en las mejoras: hallazgo H08, `docs/mejoras.md`.)*
 
 ### Horario y tiempo
 
@@ -100,6 +101,8 @@ La Asociación Vecinal Los Aromos presta bicicletas y monopatines desde cuatro e
 - Dado que escribo mal la contraseña, cuando intento entrar, entonces no entro y el mensaje no dice cuál de los dos datos estaba mal. (RN05)
 - Dado que alguien escribió 5 contraseñas equivocadas para mi email en los últimos 15 minutos, cuando intento entrar, entonces el sistema me avisa que espere 15 minutos, aunque la contraseña sea la correcta. (RN35)
 - Dado que mi contraseña tiene 72 bytes, cuando alguien intenta entrar con una más larga que empieza igual, entonces no entra. (RN01)
+- Dado que toqué "Salir", cuando alguien usa la sesión que yo tenía abierta (en este u otro dispositivo), entonces el sistema la rechaza. (RN37)
+- Dado que mi sesión venció o se cerró, cuando uso una pantalla que la necesita, entonces la aplicación me lleva a "Entrar" con el aviso "Tu sesión venció o se cerró" y, cuando entro, me devuelve a la pantalla donde estaba. (RN04) *(Criterio agregado en las mejoras: hallazgo H09.)*
 
 ### HU03 — Ver la disponibilidad de las estaciones
 

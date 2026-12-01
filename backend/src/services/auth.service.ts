@@ -51,17 +51,24 @@ export interface Sesion {
   token: string;
 }
 
-export function firmarToken(ctx: Contexto, usuario: Pick<Usuario, 'id' | 'rol'>): string {
-  return jwt.sign({ sub: String(usuario.id), rol: usuario.rol }, ctx.jwtSecret, { expiresIn: '8h' });
+/** RN04. "ver" es la versión de sesión del usuario (RN37): si sale, los tokens con la versión vieja dejan de servir. */
+export function firmarToken(ctx: Contexto, usuario: Pick<Usuario, 'id' | 'rol'>, version = 0): string {
+  return jwt.sign({ sub: String(usuario.id), rol: usuario.rol, ver: version }, ctx.jwtSecret, { expiresIn: '8h' });
 }
 
-export function leerToken(ctx: Contexto, token: string): { id: number; rol: Rol } | undefined {
+export function leerToken(ctx: Contexto, token: string): { id: number; rol: Rol; version: number } | undefined {
   try {
-    const datos = jwt.verify(token, ctx.jwtSecret) as { sub: string; rol: Rol };
-    return { id: Number(datos.sub), rol: datos.rol };
+    const datos = jwt.verify(token, ctx.jwtSecret) as { sub: string; rol: Rol; ver?: unknown };
+    // Los tokens creados antes de RN37 no tienen versión: valen como versión 0 (vencen solos en 8 horas).
+    return { id: Number(datos.sub), rol: datos.rol, version: typeof datos.ver === 'number' ? datos.ver : 0 };
   } catch {
     return undefined;
   }
+}
+
+/** HU02 — RN37: "Salir" cierra la sesión en el servidor, en todos los dispositivos de la cuenta. */
+export async function salir(ctx: Contexto, usuarioId: number): Promise<void> {
+  await usuariosRepo.cerrarSesiones(ctx.db, usuarioId);
 }
 
 /** HU01 — RN01, RN05, RN36. `conexion` es la dirección de red de quien pide. */
@@ -145,8 +152,8 @@ export async function entrar(ctx: Contexto, cuerpo: Record<string, unknown>): Pr
   }
   limitador.olvidar(email);
 
-  const { passwordHash: _omitido, ...usuario } = encontrado;
-  return { usuario, token: firmarToken(ctx, usuario) };
+  const { passwordHash: _omitido, sesionVersion, ...usuario } = encontrado;
+  return { usuario, token: firmarToken(ctx, usuario, sesionVersion) };
 }
 
 /** RN03: crea el operador inicial si todavía no existe ninguno. */

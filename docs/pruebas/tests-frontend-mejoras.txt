@@ -1,4 +1,4 @@
-Corrida completa de los tests del frontend después de las mejoras (docs/mejoras.md). Entrega: Día 2-3.
+Corrida completa de los tests del frontend después de las mejoras (docs/mejoras.md). Entrega: Día 3-4.
 
 
  RUN  v4.1.12 rodabarrio/frontend
@@ -11,11 +11,24 @@ Corrida completa de los tests del frontend después de las mejoras (docs/mejoras
  ✓ src/utils/formato.test.ts > formato > duración y cuenta regresiva 0ms
  ✓ src/utils/formato.test.ts > errores de la API > toma el mensaje y los errores por campo de la respuesta 1ms
  ✓ src/utils/formato.test.ts > errores de la API > si la respuesta no trae formato conocido usa un mensaje genérico 0ms
- ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > al tocar "Registrar pago" muestra el vecino, el monto y la deuda que queda, y todavía no registra nada 145ms
- ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > con "Sí, registrar pago" el pago se registra una sola vez 25ms
- ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > con "Volver" no se registra nada y el monto escrito queda como estaba 27ms
+(node:27840) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2076) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27032) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/servidorLento.test.tsx > H10 — Aviso cuando el servidor tarda en responder > "Cargando…" suma el aviso recién a los 5 segundos 27ms
+ ✓ src/servidorLento.test.tsx > H10 — Aviso cuando el servidor tarda en responder > al entrar, si la respuesta tarda, también avisa 115ms
+ ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > al tocar "Registrar pago" muestra el vecino, el monto y la deuda que queda, y todavía no registra nada 173ms
+ ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > con "Sí, registrar pago" el pago se registra una sola vez 29ms
+ ✓ src/paginas/operador/Deudores.test.tsx > H04 — Registrar un pago pide confirmación (HU13) > con "Volver" no se registra nada y el monto escrito queda como estaba 32ms
+ ✓ src/sesionVencida.test.tsx > H09 — Sesión vencida > si la API responde que la sesión no sirve, se cierra sola y lleva a "Entrar" con un aviso 150ms
+ ✓ src/sesionVencida.test.tsx > H09 — Sesión vencida > una sesión guardada que ya venció no se usa al abrir la aplicación 23ms
+ ✓ src/sesionVencida.test.tsx > H09 — Sesión vencida > una contraseña equivocada al entrar no se confunde con una sesión vencida 27ms
+ ✓ src/sesionVencida.test.tsx > H09 — Sesión vencida > después de entrar de nuevo, vuelve a la pantalla donde estaba 56ms
+ ✓ src/sesionVencida.test.tsx > H08 — "Salir" avisa al servidor (RN37) > manda la salida con el token de la sesión y vuelve a "Entrar" sin aviso de sesión vencida 25ms
 
- Test Files  3 passed (3)
-      Tests  11 passed (11)
-   Duration  1.87s (transform 123ms, setup 0ms, import 416ms, tests 226ms, environment 1.16s)
+ Test Files  5 passed (5)
+      Tests  18 passed (18)
+   Duration  2.11s (transform 339ms, setup 90ms, import 1.14s, tests 688ms, environment 3.68s)
 

@@ -12,7 +12,8 @@ let n = 0;
 async function cuenta(password = 'clave-correcta-1') {
   n += 1;
   const email = `seguridad${n}@rodabarrio.test`;
-  const res = await e.api().post('/api/auth/registro').send({ nombre: `Vecino ${n}`, email, password, fechaNacimiento: '2000-01-01' });
+  // Cada cuenta llega desde una conexión distinta, para no chocar con el límite de RN36.
+  const res = await e.api().post('/api/auth/registro').set('X-Forwarded-For', `198.51.100.${n}`).send({ nombre: `Vecino ${n}`, email, password, fechaNacimiento: '2000-01-01' });
   expect(res.status).toBe(201);
   return { email, password };
 }
@@ -160,5 +161,42 @@ describe('H07 — El tiempo de respuesta no revela qué emails tienen cuenta', (
     } finally {
       comparar.mockRestore();
     }
+  });
+});
+
+describe('H08 — "Salir" cierra la sesión en el servidor (RN37)', () => {
+  const conToken = (token: string) => ({ Authorization: `Bearer ${token}` });
+
+  it('después de salir, el token que se usaba deja de servir', async () => {
+    const c = await cuenta();
+    const { token } = (await entrar(c.email, c.password)).body;
+    expect((await e.api().get('/api/yo').set(conToken(token))).status).toBe(200);
+    expect((await e.api().post('/api/auth/salida').set(conToken(token))).status).toBe(204);
+    const despues = await e.api().get('/api/yo').set(conToken(token));
+    expect(despues.status).toBe(401);
+    expect(despues.body.error.codigo).toBe('SIN_SESION');
+  });
+
+  it('salir cierra la sesión en todos los dispositivos de esa cuenta, y se puede volver a entrar', async () => {
+    const c = await cuenta();
+    const celular = (await entrar(c.email, c.password)).body.token;
+    const compu = (await entrar(c.email, c.password)).body.token;
+    await e.api().post('/api/auth/salida').set(conToken(celular));
+    expect((await e.api().get('/api/yo').set(conToken(compu))).status).toBe(401);
+    const nuevo = (await entrar(c.email, c.password)).body.token;
+    expect((await e.api().get('/api/yo').set(conToken(nuevo))).status).toBe(200);
+  });
+
+  it('salir de una cuenta no afecta a otra', async () => {
+    const a = await cuenta();
+    const b = await cuenta();
+    const tokenA = (await entrar(a.email, a.password)).body.token;
+    const tokenB = (await entrar(b.email, b.password)).body.token;
+    await e.api().post('/api/auth/salida').set(conToken(tokenA));
+    expect((await e.api().get('/api/yo').set(conToken(tokenB))).status).toBe(200);
+  });
+
+  it('salir sin sesión da 401', async () => {
+    expect((await e.api().post('/api/auth/salida')).status).toBe(401);
   });
 });

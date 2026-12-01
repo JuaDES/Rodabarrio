@@ -16,7 +16,7 @@ Proyecto final del bootcamp Generación T (Módulo 5), hecho con desarrollo guia
 | Vecino | Reservar (10 minutos), cancelar, retirar, devolver (informando una falla si hay), ver su actividad, su deuda y su historial. Monopatines desde los 16 años. |
 | Operador | Ver el estado de todo el sistema, crear estaciones y cambiar su capacidad, dar de alta vehículos, mandarlos a mantenimiento y reactivarlos, ver deudores y registrar pagos, cambiar tarifas. |
 
-Reglas principales: se reserva de 7:00 a 21:20 y se retira de 7:00 a 21:30 (hora de Argentina); se devuelve a cualquier hora. Se cobra por fracción de 15 minutos (bicicleta $300, monopatín $500); desde las 2 horas cada fracción cuesta el doble; menos de 2 minutos y en la misma estación es sin cargo. Con $3.000 de deuda o más no se puede reservar ni retirar. Todas las reglas están en `docs/spec.md` (RN01 a RN36; RN35 y RN36 se agregaron en las mejoras).
+Reglas principales: se reserva de 7:00 a 21:20 y se retira de 7:00 a 21:30 (hora de Argentina); se devuelve a cualquier hora. Se cobra por fracción de 15 minutos (bicicleta $300, monopatín $500); desde las 2 horas cada fracción cuesta el doble; menos de 2 minutos y en la misma estación es sin cargo. Con $3.000 de deuda o más no se puede reservar ni retirar. Todas las reglas están en `docs/spec.md` (RN01 a RN37; RN35 a RN37 se agregaron en las mejoras).
 
 ## Tecnologías
 
@@ -75,7 +75,7 @@ cd frontend
 npm test
 ```
 
-Resultado de la última corrida: backend **99 tests en 8 archivos, todos pasan**; frontend **11 tests en 3 archivos, todos pasan** (detalle en `docs/informe.md`).
+Resultado de la última corrida: backend **103 tests en 8 archivos, todos pasan**; frontend **18 tests en 5 archivos, todos pasan** (detalle en `docs/informe.md`).
 
 ## Postman
 

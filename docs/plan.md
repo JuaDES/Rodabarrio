@@ -43,6 +43,7 @@ Los montos se guardan como `integer` (pesos enteros, D23). Las fechas y horas co
 | fecha_nacimiento | date | NOT NULL |
 | rol | text | NOT NULL, `vecino` u `operador` |
 | creado_en | timestamptz | NOT NULL |
+| sesion_version | integer | NOT NULL, por defecto 0. Aumenta al salir (RN37). Migración `003_sesion_version.sql` |
 
 **estaciones**
 
@@ -126,6 +127,7 @@ Formato: JSON. Errores: `{ "error": { "codigo": "TEXTO_CORTO", "mensaje": "Mensa
 |---|---|---|---|---|---|
 | `POST /api/auth/registro` | público | nombre, email, password, fechaNacimiento | 201 usuario + token | 400, 409 email repetido, 429 demasiados registros desde la conexión (RN36) | HU01 |
 | `POST /api/auth/entrada` | público | email, password | 200 usuario + token | 400, 401, 429 demasiados intentos (RN35) | HU02 |
+| `POST /api/auth/salida` | con sesión | — | 204 (la sesión se cierra en todos los dispositivos) | 401 | HU02 (RN37) |
 | `GET /api/estaciones` | público | — | 200 estaciones con disponibles por tipo y anclajes libres | — | HU03 |
 | `GET /api/estaciones/:id` | público | — | 200 estación con sus vehículos disponibles | 404 | HU03 |
 | `GET /api/tarifas` | público | — | 200 tarifas | — | HU03 |
@@ -155,6 +157,7 @@ Formato: JSON. Errores: `{ "error": { "codigo": "TEXTO_CORTO", "mensaje": "Mensa
 | RN02 edad 16 para monopatín | `services/reservas.service.ts` y `services/viajes.service.ts` con `domain/edad.ts` |
 | RN03 operador inicial | `services/auth.service.ts` (`asegurarOperadorInicial`), llamado al iniciar el servidor (`server.ts`) |
 | RN04 sesión y roles | `http/auth.ts` (middlewares `requiereSesion` y `requiereRol`) |
+| RN37 salir cierra la sesión en el servidor | `services/auth.service.ts` (`salir`, que aumenta `usuarios.sesion_version`); el token lleva la versión (`ver`) y `requiereSesion` la compara con la de la base en cada pedido |
 | RN05 hash de contraseñas | `services/auth.service.ts` (bcrypt, con la librería `bcryptjs`); las respuestas nunca incluyen `password_hash` |
 | RN35 límite de intentos de ingreso | `domain/limitador.ts` (`LimitadorDeIntentos`, en memoria) usado por `services/auth.service.ts` (`entrar`); responde 429 `DEMASIADOS_INTENTOS`. Para que el tiempo de respuesta no revele qué emails existen, siempre se compara una contraseña con bcrypt (con un hash de relleno si el email no existe) |
 | RN36 límite de cuentas nuevas por conexión | `services/auth.service.ts` (`registrar`, con otro `LimitadorDeIntentos` por dirección de red); la dirección sale de `req.ip`, con `trust proxy` = 1 en producción (`app.ts`, variable `TRUST_PROXY`); responde 429 `DEMASIADOS_REGISTROS` |
@@ -191,7 +194,7 @@ Formato: JSON. Errores: `{ "error": { "codigo": "TEXTO_CORTO", "mensaje": "Mensa
 | **Reloj inyectable:** los servicios reciben un objeto `reloj` con `ahora()`. | Las reglas dependen de la hora (10 minutos, 120 minutos, horarios, 7 días). En los tests se fija y se avanza el reloj; un test de 24 horas dura milisegundos. | Usar `new Date()` en cada servicio. | Los tests dependerían del día y la hora en que se corren. |
 | **Hora de Argentina con `Intl.DateTimeFormat`** y zona `America/Argentina/Buenos_Aires`. | El servidor (Render) usa UTC: las 23:30 de Argentina ya son otro día en UTC. | Restar 3 horas a mano. | Frágil y mala práctica (se vio en la clase 8 del Módulo 4). |
 | **Vencimiento perezoso:** las reservas vencidas se marcan al empezar cada operación o consulta, no con un proceso programado. | Render gratuito "duerme" el servidor: un proceso programado no correría. El resultado es el mismo porque nadie ve el estado sin hacer un pedido. | Tarea programada cada minuto. | Más infraestructura y no funciona con el servidor dormido. |
-| **Sesión con JWT** (8 horas) firmado con `JWT_SECRET`. | Sin estado en el servidor, simple de desplegar. | Sesiones en base de datos. | Más tablas y limpieza para un proyecto chico. |
+| **Sesión con JWT** (8 horas) firmado con `JWT_SECRET`. Desde la mejora H08, el token lleva un número de versión de sesión del usuario: "Salir" aumenta ese número y los tokens viejos dejan de servir (RN37). | Casi sin estado en el servidor y simple de desplegar; con la versión, salir de verdad cierra la sesión. Cuesta una consulta corta por pedido con sesión. | Sesiones en base de datos, o una lista de tokens revocados. | Más tablas y limpieza para un proyecto chico; la versión resuelve lo mismo con una sola columna. |
 | **Precio en una función pura** `calcularCosto(segundos, precioFraccion, mismaEstacion)`. | Las reglas de precio tienen muchos casos borde; como función pura se prueban todos sin base. | Calcular en SQL. | Difícil de probar y de leer. |
 | **Tests sobre PostgreSQL real:** si existe `DATABASE_URL_TEST` se usa esa base (por ejemplo, Neon); si no, los tests levantan **PGlite** (PostgreSQL compilado a WebAssembly) en memoria. | Los tests corren en cualquier computadora sin instalar PostgreSQL, y en la base de prueba de Neon cuando está configurada. | `pg-mem` o mocks. | No es PostgreSQL real: no prueba índices parciales ni CHECK. |
 | **Sin pago online ni notificaciones.** | Fuera de alcance (spec, sección 3). | — | — |
