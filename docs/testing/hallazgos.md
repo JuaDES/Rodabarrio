@@ -31,7 +31,7 @@ El detalle completo de cada corrección (decisiones, mensajes exactos, efectos s
 | H15 | Defecto | La aplicación no tiene ícono de pestaña | Frontend | Baja | 5 | 01/12/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
 | H16 | Pedido del profesor | Vocabulario técnico en el Proyecto de mejora | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 (planificada) | Corregido |
 | H17 | Pedido del profesor | Registro de antes y después de cada hallazgo | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 (planificada) | Corregido |
-| H18 | Pedido del profesor | Links a la versión original y a la mejorada, funcionando | Despliegue y documentación | — | 11 | 01/12/2026 | 10/12/2026 (planificada) | 10/12/2026 (planificada) | En corrección |
+| H18 | Pedido del profesor | Links a la versión original y a la mejorada, funcionando | Despliegue y documentación | — | 11 | 01/12/2026 | 09/12/2026 | 10/12/2026 (planificada) | Corregido |
 
 ## Avance por fecha
 
@@ -41,7 +41,8 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 |---|---|---|---|---|
 | 30/11/2026 | H01 a H14 (auditoría) | — | — | 14 / 0 / 0 |
 | 01/12/2026 | H15 (al corregir H02); H16, H17 y H18 (pedidos del profesor) | H01 a H17 | Ninguno: la parte 1 no se pudo mostrar | 18 / 17 / 0 |
-| 10/12/2026 (planificada) | — | H18 (publicar las dos versiones, antes de la clase) | H01 a H04 (partes 1 y 2), H16, H17 y H18 | — |
+| 09/12/2026 | — | H18 (las dos versiones publicadas y comprobadas) | — | 18 / 18 / 0 |
+| 10/12/2026 (planificada) | — | — | H01 a H04 (partes 1 y 2), H16, H17 y H18 | — |
 | 14/12/2026 (planificada) | — | Pedidos nuevos del 10/12, si los hay (1 o 2, con test primero) | H05 a H10 (partes 3 y 4) | — |
 | 15/12/2026 (planificada) | — | Pedidos nuevos del 14/12, si los hay (1 o 2, con test primero) | H11 a H15 (parte 5) | — |
 | 17/12/2026 (planificada) | — | Nada nuevo, salvo que no quede otra | Resumen del avance | **Entrega final**: todo lo aprobado unido a `main` y publicado, informe y documentación final |
@@ -466,7 +467,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
   2. Tocar "Cancelar reserva".
 - **Resultado esperado:** pide confirmar antes de cancelar.
 - **Resultado obtenido:** se cancela en el acto.
-- **Evidencia:** [COMPLETAR: captura o mensaje de la pantalla al cancelar sin confirmación; en la auditoría solo quedó anotado que se cancela en el acto]
+- **Evidencia:** captura del 09/12/2026 en la versión original publicada (https://rodabarrio-original.netlify.app/mi-actividad), tomada por Juan: después de tocar "Cancelar reserva" la pantalla muestra directamente "Cancelaste la reserva.", sin ningún recuadro de confirmación antes. Archivo: `docs/pruebas/evidencias/H12-antes-cancelar-sin-confirmacion.png`.
 
 ### DESPUÉS
 - **Fecha de corrección:** 01/12/2026 (real, del commit)
@@ -631,7 +632,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 
 ## H18 — Links a la versión original y a la mejorada, funcionando
 
-- **Tipo:** Pedido del profesor · **Estado:** En corrección
+- **Tipo:** Pedido del profesor · **Estado:** Corregido
 - **Rama y commit:** `avances-dia-1` · "H18: registro del pedido de publicar la versión original y la mejorada"; `avances-dia-2-3` · "H18: permitir la API de la versión mejorada en las cabeceras de seguridad"
 
 ### ANTES
@@ -648,15 +649,22 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** las versiones "Avances día 1" a "Avances día 5-6" del documento, sin links a la aplicación.
 
 ### DESPUÉS
-- **Fecha de corrección:** 10/12/2026 (planificada)
+- **Fecha de corrección:** 09/12/2026 (real: publicación terminada y comprobada)
 - **Cambio aplicado:**
-  - Ramas nuevas: `version-original` (fija en el commit "Plan de testing: plan de trabajo, hallazgos y comandos", antes de cualquier mejora) y `version-mejorada` (se mueve a la parte que se muestra en cada clase).
+  - Ramas nuevas: `version-original` (fija en el commit "Plan de testing: plan de trabajo, hallazgos y comandos", antes de cualquier mejora) y `version-mejorada` (se mueve a la parte que se muestra en cada clase; hoy tiene las partes 1 y 2).
   - `frontend/public/_headers` (desde `avances-dia-2-3`): la política de seguridad permite también la API de la versión mejorada (`https://rodabarrio-api-mejorada.onrender.com`); `frontend/src/cabeceras.test.ts` actualizado.
-  - Links agregados en la Introducción y en el Paso 7 del documento "Avances día 5-6".
-  - Falta: crear en Neon, Render y Netlify las dos publicaciones nuevas (lo hace Juan desde sus cuentas, con la guía `Mejoras/Guia - Publicar version original y mejorada.pdf`).
-- **Test que lo cubre:** `frontend/src/cabeceras.test.ts` (la política permite solo la API publicada y la de la versión mejorada). [COMPLETAR: comprobación de los dos links publicados, cuando estén creados]
-- **Resultado obtenido después de corregir:** [COMPLETAR: cuando las dos publicaciones estén creadas]
-- **Evidencia:** [COMPLETAR: respuesta de `/api/salud` de las dos APIs y un error reproducido en la original que no ocurre en la mejorada]
+  - Links agregados en la Introducción y en el Paso 7 del documento "Avances día 5-6" (y en las versiones siguientes).
+  - Publicaciones nuevas, creadas por Juan desde sus cuentas con la guía `Mejoras/Guia - Publicar version original y mejorada.pdf`, cada una con su propia base de demostración en Neon:
+    - Versión original: https://rodabarrio-original.netlify.app (API https://rodabarrio-api-original.onrender.com).
+    - Versión mejorada: https://rodabarrio-mejorada.netlify.app (API https://rodabarrio-api-mejorada.onrender.com).
+- **Test que lo cubre:** `frontend/src/cabeceras.test.ts` (la política permite solo la API publicada y la de la versión mejorada), más la comprobación de los cuatro links publicados (abajo).
+- **Resultado obtenido después de corregir:** las dos versiones funcionan al mismo tiempo. Comprobado el 09/12/2026 con pedidos de solo lectura:
+  - `/api/salud` de las dos APIs responde `200` con `{"ok":true}`, y las dos páginas responden `200`.
+  - Cada página usa su propia API: el código publicado de la original apunta a `rodabarrio-api-original` y el de la mejorada, a `rodabarrio-api-mejorada`.
+  - Cada API solo da permiso (CORS) a su propia página: a un pedido desde otro sitio no le responde `Access-Control-Allow-Origin`.
+  - La versión mejorada tiene las correcciones de las partes 1 y 2 (por ejemplo, el texto "de 8 a 72 caracteres" de H03 y el botón "Sí, registrar pago" de H04) y la original no tiene ninguna.
+  - Prueba de H01 hecha por Juan en las dos páginas: en la original, las 6 contraseñas equivocadas siguen respondiendo "Email o contraseña incorrectos."; en la mejorada, el sexto intento queda bloqueado con "Demasiados intentos fallidos…".
+- **Evidencia:** las respuestas anteriores de las dos APIs y las dos páginas, y la captura de H12 tomada en la versión original (`docs/pruebas/evidencias/H12-antes-cancelar-sin-confirmacion.png`).
 
 ### SEGUIMIENTO
 - **Revisión previa a la muestra:** 10/12/2026 (planificada, antes de la clase)
