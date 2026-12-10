@@ -47,7 +47,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 | 15/12/2026 (planificada) | — | Pedidos nuevos del 14/12, si los hay (1 o 2, con test primero) | H11 a H15 (parte 5) | — |
 | 17/12/2026 (planificada) | — | Nada nuevo, salvo que no quede otra | Resumen del avance | **Entrega final**: todo lo aprobado unido a `main` y publicado, informe y documentación final |
 
-**Revisión previa a la muestra:** repasar la parte, correr todos los tests y preparar la demostración, el mismo día de cada clase, antes de que empiece.
+**Revisión previa a la muestra:** repasar la parte, correr todos los tests, probarla en las dos versiones y preparar la demostración, durante la clase y antes de mostrarla.
 
 ## Cambios de cronograma
 
@@ -67,6 +67,11 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 
 - **Qué cambió en los hallazgos:** la muestra de H08 a H10 pasó del 15/12 al 14/12 y la de H11 a H15, del 17/12 al 15/12. La corrección planificada de H18 pasó del 02/12 al 10/12. La revisión previa de cada parte pasó al mismo día de su clase. Las fechas de detección y las de corrección reales no cambiaron.
 - **Alcance:** los 15 defectos ya estaban corregidos (01/12/2026), así que ninguno queda fuera de alcance. Si un pedido nuevo del profesor no entra antes del 17/12, se registra como "no corregido por alcance", con su ANTES completo.
+
+### 10/12/2026 — El trabajo de cada parte se hace en la clase
+
+- **Qué se decidió:** desde el 10/12, la revisión de cada parte (leer el ANTES y el DESPUÉS, correr los tests y probar las dos versiones) se hace durante la clase, antes de la muestra, para que el trabajo se vea en clase. Lo que se haga desde casa se anota igual, con su fecha real.
+- **Qué cambió en los hallazgos:** el campo «Revisión previa a la muestra» de cada defecto pasó de "antes de la clase" a "en la clase". Las fechas no cambiaron.
 
 ---
 
@@ -135,7 +140,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests registrada en `docs/mejoras.md` (90 de 90). La salida completa de la suite está en `docs/pruebas/tests-backend-mejoras.txt` desde la rama `avances-dia-1-2`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 10/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 10/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** no se pudo mostrar el 01/12/2026; 10/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H02 — Dependencias con vulnerabilidades conocidas
@@ -166,7 +171,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** `docs/pruebas/npm-audit.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 10/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 10/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H03 — Con contraseñas de más de 72 bytes, otra contraseña también entra
@@ -197,7 +202,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-backend-mejoras.txt`; respuestas de la API registradas en `docs/mejoras.md`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 10/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 10/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H04 — Registrar un pago no pide confirmación y no se puede deshacer
@@ -229,7 +234,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`; mensajes de la pantalla registrados en `docs/mejoras.md`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 10/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 10/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H05 — Faltan las cabeceras de seguridad (frontend y API)
@@ -260,7 +265,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/`. [COMPLETAR: comprobación de las cabeceras en la versión publicada, que solo se puede hacer después de publicar]
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 14/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 14/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H06 — Se pueden crear cuentas sin límite
@@ -290,7 +295,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-backend-mejoras.txt`. [COMPLETAR: comprobación de que en Render el límite se aplica por conexión, que solo se puede hacer después de publicar]
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 14/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 14/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H07 — El tiempo de respuesta revela qué emails tienen cuenta
@@ -321,7 +326,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-backend-mejoras.txt`; medición registrada en `docs/mejoras.md`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 14/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 14/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H08 — "Salir" no cierra la sesión en el servidor
@@ -353,7 +358,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/`; respuestas de la API registradas en `docs/mejoras.md`. [COMPLETAR: comprobación de que la migración 003 se aplicó en la base publicada, que solo se puede hacer después de publicar]
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 14/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 14/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H09 — Con la sesión vencida, la pantalla sigue mostrando al usuario adentro
@@ -385,7 +390,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 14/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 14/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H10 — Con el servidor dormido, solo dice "Cargando…" sin explicar
@@ -416,7 +421,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 14/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 14/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H11 — Se acepta una fecha de nacimiento imposible (1800)
@@ -446,7 +451,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-backend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 15/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 15/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H12 — Cancelar una reserva no pide confirmación
@@ -477,7 +482,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 15/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 15/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H13 — El título de la pestaña es siempre el mismo
@@ -508,7 +513,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 15/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 15/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H14 — El historial muestra 100 viajes como máximo y no avisa
@@ -539,7 +544,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 15/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 15/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H15 — La aplicación no tiene ícono de pestaña
@@ -569,7 +574,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 15/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 15/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H16 — Vocabulario técnico en el Proyecto de mejora
@@ -598,7 +603,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** el PDF nuevo y la salida de la verificación del índice.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 10/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 10/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H17 — Registro de antes y después de cada hallazgo
@@ -627,7 +632,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** este archivo y el commit indicado.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 10/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 10/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ## H18 — Links a la versión original y a la mejorada, funcionando
@@ -667,7 +672,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** las respuestas anteriores de las dos APIs y las dos páginas, y la captura de H12 tomada en la versión original (`docs/pruebas/evidencias/H12-antes-cancelar-sin-confirmacion.png`).
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 10/12/2026 (planificada, antes de la clase)
+- **Revisión previa a la muestra:** 10/12/2026 (planificada, en la clase)
 - **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
 
 ---
