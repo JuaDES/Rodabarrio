@@ -1,0 +1,28 @@
+﻿H06 - version mejorada - https://rodabarrio-api-mejorada.onrender.com/api
+Fecha y hora: 14/12/2026 18:41:22
+Con un X-Forwarded-For falso distinto en cada intento (203.0.113.N), para intentar parecer muchas conexiones.
+Servidor despierto.
+Intento  1: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento  2: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento  3: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento  4: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento  5: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento  6: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento  7: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento  8: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento  9: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento 10: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento 11: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento 12: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento 13: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento 14: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento 15: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento 16: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento 17: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento 18: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento 19: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento 20: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento 21: 429  DEMASIADOS_REGISTROS - Se crearon demasiadas cuentas desde esta conexión. Probá de nuevo en 60 minutos.
+Intento 22: 429  DEMASIADOS_REGISTROS - Se crearon demasiadas cuentas desde esta conexión. Probá de nuevo en 60 minutos.
+
+Resumen: 20 x 409, 2 x 429
