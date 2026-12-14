@@ -1,0 +1,8 @@
+Verificación antes de unir todo a main (14/12/2026, rama mejora/H19-limite-cuentas-render, que incluye la parte 5 y H19)
+
+Backend (npx vitest run):   Test Files 9 passed (9)  ·  Tests 109 passed (109)
+Backend (npm run build):    sin errores
+Backend (npm audit):        found 0 vulnerabilities
+Frontend (npx vitest run):  Test Files 6 passed (6)  ·  Tests 29 passed (29)
+Frontend (npm run build):   ✓ built (dist/assets/index-C0Chq_fN.css 6.35 kB, dist/assets/index-6CGH4lv1.js 215.75 kB)
+Frontend (npm audit):       found 0 vulnerabilities

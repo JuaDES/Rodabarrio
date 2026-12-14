@@ -44,7 +44,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 | 01/12/2026 | H15 (al corregir H02); H16, H17 y H18 (pedidos del profesor) | H01 a H17 | Ninguno: la parte 1 no se pudo mostrar | 18 / 17 / 0 |
 | 09/12/2026 | — | H18 (las dos versiones publicadas y comprobadas) | — | 18 / 18 / 0 |
 | 10/12/2026 | — | — | H01 a H04 (partes 1 y 2), H16, H17 y H18: el profesor los aprobó, sin pedidos nuevos | 18 / 18 / 0 |
-| 14/12/2026 | H19 (al comprobar H06 en la versión mejorada publicada) | H19 (en la rama `mejora/H19-limite-cuentas-render`, sin unir); no hubo pedidos nuevos el 10/12 | H05 a H10 (partes 3 y 4): el profesor los aprobó, sin pedidos nuevos. Partes 1 a 4 unidas a `main` y publicadas. Al terminar la clase, el profesor avisó que fue la última | 19 / 19 / 13 |
+| 14/12/2026 | H19 (al comprobar H06 en la versión mejorada publicada) | H19 (en la rama `mejora/H19-limite-cuentas-render`); no hubo pedidos nuevos el 10/12 | H05 a H10 (partes 3 y 4): el profesor los aprobó, sin pedidos nuevos. Partes 1 a 4 unidas a `main` y publicadas. Al terminar la clase, el profesor avisó que fue la última. Después, por decisión de Juan, se unió todo a `main` (H11 a H15 y H19, sin muestra) | 19 / 19 / 13 |
 | [PENDIENTE: según consigna de Classroom] | — | — | Sin clase: H11 a H15 y H19 no se mostraron en clase | **Entrega final por Classroom**, con lo que pida la consigna |
 
 **Revisión previa a la muestra:** repasar la parte, correr todos los tests, probarla en las dos versiones y preparar la demostración, durante la clase y antes de mostrarla.
@@ -83,8 +83,9 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
   | ~~Mar 15/12/2026~~ | — | **Clase suspendida.** H11 a H15 (parte 5) y H19 quedan sin muestra en clase | — |
   | [PENDIENTE: según consigna de Classroom] | Nada nuevo | — | Entrega final por Classroom, con lo que pida la consigna |
 
-- **Qué cambió en los hallazgos:** H11 a H15 y H19 pasan de "muestra 15/12 (planificada)" a "sin muestra en clase". No se cambian a 14/12 porque ese día no se mostraron. Su unión a `main` sigue necesitando la aprobación del profesor (regla 7 de `CLAUDE.md`). Las fechas de detección y las de corrección reales no cambiaron. No quedan fechas de corrección planificadas: todas las correcciones ya tienen su fecha real.
+- **Qué cambió en los hallazgos:** H11 a H15 y H19 pasan de "muestra 15/12 (planificada)" a "sin muestra en clase". No se cambian a 14/12 porque ese día no se mostraron. Ver abajo la decisión sobre su unión a `main`. Las fechas de detección y las de corrección reales no cambiaron. No quedan fechas de corrección planificadas: todas las correcciones ya tienen su fecha real.
 - **Alcance:** los 19 hallazgos están corregidos, así que ninguno queda "no corregido por alcance". La fecha de entrega queda como `[PENDIENTE: según consigna de Classroom]` hasta que se conozca.
+- **Decisión de Juan (14/12/2026, después de la clase):** como el profesor ya no va a aprobar más partes y el proyecto se entrega una sola vez por Classroom, se unió todo a `main` y a `version-mejorada` para que lo publicado esté completo: H11 a H15 (parte 5) y H19. Es una excepción a la regla 7 de `CLAUDE.md` (unir a `main` solo con la aprobación del profesor). Antes de unir se corrieron todas las pruebas: backend 109 de 109, frontend 29 de 29, las dos compilaciones sin errores y `npm audit` en 0 en los dos (`docs/pruebas/cierre-14-12-verificacion.txt`). Esos hallazgos quedan en estado "Corregido" y no "Verificado", porque el profesor no los vio.
 
 ---
 
@@ -470,7 +471,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 
 ### SEGUIMIENTO
 - **Revisión previa a la muestra:** — (la clase del 15/12/2026 se suspendió)
-- **Mostrado en clase el:** sin muestra en clase: la clase del 15/12/2026 se suspendió y el proyecto se entrega por Classroom · **Respuesta del profesor:** — (sin unir a `main` hasta que el profesor lo apruebe)
+- **Mostrado en clase el:** sin muestra en clase: la clase del 15/12/2026 se suspendió y el proyecto se entrega por Classroom · **Respuesta del profesor:** — · Unido a `main` el 14/12/2026 sin aprobación del profesor, por decisión de Juan (ver «Cambios de cronograma»).
 
 ## H12 — Cancelar una reserva no pide confirmación
 
@@ -501,7 +502,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 
 ### SEGUIMIENTO
 - **Revisión previa a la muestra:** — (la clase del 15/12/2026 se suspendió)
-- **Mostrado en clase el:** sin muestra en clase: la clase del 15/12/2026 se suspendió y el proyecto se entrega por Classroom · **Respuesta del profesor:** — (sin unir a `main` hasta que el profesor lo apruebe)
+- **Mostrado en clase el:** sin muestra en clase: la clase del 15/12/2026 se suspendió y el proyecto se entrega por Classroom · **Respuesta del profesor:** — · Unido a `main` el 14/12/2026 sin aprobación del profesor, por decisión de Juan (ver «Cambios de cronograma»).
 
 ## H13 — El título de la pestaña es siempre el mismo
 
@@ -532,7 +533,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 
 ### SEGUIMIENTO
 - **Revisión previa a la muestra:** — (la clase del 15/12/2026 se suspendió)
-- **Mostrado en clase el:** sin muestra en clase: la clase del 15/12/2026 se suspendió y el proyecto se entrega por Classroom · **Respuesta del profesor:** — (sin unir a `main` hasta que el profesor lo apruebe)
+- **Mostrado en clase el:** sin muestra en clase: la clase del 15/12/2026 se suspendió y el proyecto se entrega por Classroom · **Respuesta del profesor:** — · Unido a `main` el 14/12/2026 sin aprobación del profesor, por decisión de Juan (ver «Cambios de cronograma»).
 
 ## H14 — El historial muestra 100 viajes como máximo y no avisa
 
@@ -563,7 +564,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 
 ### SEGUIMIENTO
 - **Revisión previa a la muestra:** — (la clase del 15/12/2026 se suspendió)
-- **Mostrado en clase el:** sin muestra en clase: la clase del 15/12/2026 se suspendió y el proyecto se entrega por Classroom · **Respuesta del profesor:** — (sin unir a `main` hasta que el profesor lo apruebe)
+- **Mostrado en clase el:** sin muestra en clase: la clase del 15/12/2026 se suspendió y el proyecto se entrega por Classroom · **Respuesta del profesor:** — · Unido a `main` el 14/12/2026 sin aprobación del profesor, por decisión de Juan (ver «Cambios de cronograma»).
 
 ## H15 — La aplicación no tiene ícono de pestaña
 
@@ -593,7 +594,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 
 ### SEGUIMIENTO
 - **Revisión previa a la muestra:** — (la clase del 15/12/2026 se suspendió)
-- **Mostrado en clase el:** sin muestra en clase: la clase del 15/12/2026 se suspendió y el proyecto se entrega por Classroom · **Respuesta del profesor:** — (sin unir a `main` hasta que el profesor lo apruebe)
+- **Mostrado en clase el:** sin muestra en clase: la clase del 15/12/2026 se suspendió y el proyecto se entrega por Classroom · **Respuesta del profesor:** — · Unido a `main` el 14/12/2026 sin aprobación del profesor, por decisión de Juan (ver «Cambios de cronograma»).
 
 ## H16 — Vocabulario técnico en el Proyecto de mejora
 
@@ -725,7 +726,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 
 ### SEGUIMIENTO
 - **Revisión previa a la muestra:** —
-- **Mostrado en clase el:** sin muestra en clase: se detectó y se corrigió después de la última clase (14/12/2026) · **Respuesta del profesor:** — (sin unir a `main` hasta que el profesor lo apruebe; en la versión principal publicada el límite de RN36 sigue sin aplicarse)
+- **Mostrado en clase el:** sin muestra en clase: se detectó y se corrigió después de la última clase (14/12/2026) · **Respuesta del profesor:** — · Unido a `main` el 14/12/2026 sin aprobación del profesor, por decisión de Juan (ver «Cambios de cronograma»).
 
 ---
 
