@@ -411,14 +411,14 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
   2. Abrir "Estaciones".
 - **Resultado esperado:** después de unos segundos, un aviso de que el servidor se está despertando y puede tardar hasta un minuto.
 - **Resultado obtenido:** a los 12 segundos la pantalla sigue diciendo solo "Cargando…".
-- **Evidencia:** texto de la pantalla a los 12 segundos, registrado en la reproducción: "Cargando…".
+- **Evidencia:** texto de la pantalla a los 12 segundos, registrado en la reproducción: "Cargando…". Además, captura del 14/12/2026 a las 16:45 en la versión original publicada (https://rodabarrio-original.netlify.app/estaciones), tomada por Juan en la clase con el servidor en reposo: la pantalla solo muestra "Cargando…", sin ningún aviso. Archivo: `docs/pruebas/evidencias/H10-antes-original-solo-cargando.png`.
 
 ### DESPUÉS
 - **Fecha de corrección:** 01/12/2026 (real, del commit)
 - **Cambio aplicado:** si una respuesta tarda más de 5 segundos, aparece el aviso "El servidor se está despertando…", también en "Entrar" y "Crear cuenta". Archivos: `frontend/src/componentes/Comunes.tsx`, `frontend/src/paginas/Entrar.tsx`, `frontend/src/paginas/Registro.tsx`.
 - **Test que lo cubre:** `frontend/src/servidorLento.test.tsx` (2 tests, con un reloj simulado).
 - **Resultado obtenido después de corregir:** antes de la corrección fallaron los dos; después pasaron. Comprobado a mano con 25 segundos de demora: a los 2 segundos solo "Cargando…"; a los 6,5 segundos, el aviso.
-- **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
+- **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`. Además, captura del 14/12/2026 a las 17:01 en la versión mejorada publicada (https://rodabarrio-mejorada.netlify.app/estaciones), tomada por Juan en la clase con el servidor en reposo: debajo de "Cargando…" aparece "El servidor se está despertando: cuando nadie lo usa por un rato se duerme, y la primera respuesta puede tardar hasta un minuto. No hace falta recargar la página." Archivo: `docs/pruebas/evidencias/H10-despues-mejorada-aviso-servidor.png`.
 
 ### SEGUIMIENTO
 - **Revisión previa a la muestra:** 14/12/2026 (real, en la clase)
