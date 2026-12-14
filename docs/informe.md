@@ -186,5 +186,6 @@ Después de la entrega, el proyecto se sometió a una auditoría para "destruirl
 | Día 2-3 | H05 (cabeceras de seguridad en la API y en Netlify), H06 (límite de cuentas nuevas por conexión, regla nueva RN36), H07 (el tiempo de respuesta ya no revela qué emails tienen cuenta) | 99 de 99 | 11 de 11 |
 | Día 3-4 | H08 ("Salir" cierra la sesión en el servidor, regla nueva RN37), H09 (sesión vencida: se cierra sola, avisa y vuelve a la pantalla), H10 (aviso cuando el servidor está despertando) | 103 de 103 | 18 de 18 |
 | Día 4-5 | H11 (fecha de nacimiento de hasta 120 años), H12 (confirmación antes de cancelar una reserva), H13 (título de pestaña por pantalla), H14 (el historial avisa si muestra solo los últimos 100), H15 (ícono propio) | 106 de 106 | 29 de 29 |
+| Rama de H19 (14/12) | H19 (el límite de cuentas nuevas de RN36 se aplica en Render: delante de la API hay tres intermediarios, así que `trust proxy` = 3 en producción) | 109 de 109 | Sin cambios en el frontend |
 
 El detalle de cada hallazgo, lo que se probó y resistió, y lo que queda pendiente está en `docs/mejoras.md`. Las salidas de la última corrida están en `docs/pruebas/tests-backend-mejoras.txt`, `docs/pruebas/tests-frontend-mejoras.txt` y `docs/pruebas/npm-audit.txt`.
