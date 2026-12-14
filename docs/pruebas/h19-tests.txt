@@ -1,0 +1,15 @@
+H19 - backend/tests/h19-render.test.ts (14/12/2026, rama mejora/H19-limite-cuentas-render)
+
+ANTES de corregir (valor de producción = 1):
+  × en producción, sin TRUST_PROXY, la API confía en los tres intermediarios de Render
+      AssertionError: expected 1 to be 3
+  × con la configuración de producción, el intento 21 desde la misma conexión espera, aunque Cloudflare y Render cambien en cada pedido
+      AssertionError: expected 409 to be 429
+  × inventar una dirección distinta en cada intento no saltea el límite
+      AssertionError: expected 409 to be 429
+  Tests  3 failed (3)
+
+DESPUÉS de corregir (valor de producción = 3):
+  h19-render.test.ts, seguridad.test.ts y dominio.test.ts: Test Files 3 passed (3), Tests 35 passed (35)
+  Backend completo (npx vitest run): Test Files 9 passed (9), Tests 109 passed (109)
+  npm run build y tsc --noEmit: sin errores

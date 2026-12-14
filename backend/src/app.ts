@@ -6,7 +6,8 @@ import { rutas } from './routes/rutas.js';
 import type { Contexto } from './services/contexto.js';
 
 /**
- * proxiesDeConfianza: cuántos proxies hay entre internet y la API (en Render, 1). Con eso Express
+ * proxiesDeConfianza: cuántos proxies hay entre internet y la API (en Render, 3: Cloudflare, un balanceador
+ * y un proxy interno; comprobado en H19). Con eso Express
  * toma la dirección real de quien pide desde X-Forwarded-For sin creerle a lo que mande el cliente (RN36).
  */
 export function crearApp(ctx: Contexto, frontendUrls: string[], proxiesDeConfianza = 0) {

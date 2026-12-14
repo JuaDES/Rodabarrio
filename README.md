@@ -93,7 +93,7 @@ Reservar y retirar solo funcionan dentro del horario del servicio: fuera de hora
 | `JWT_SECRET` | backend | Clave para firmar las sesiones. Obligatoria en producción. |
 | `FRONTEND_URL` | backend | Dirección del frontend permitida por CORS (varias, separadas por coma). |
 | `INITIAL_OPERADOR_EMAIL`, `INITIAL_OPERADOR_PASSWORD` | backend | Operador que se crea al iniciar si no hay ninguno (contraseña de hasta 72 bytes). |
-| `TRUST_PROXY` | backend | Opcional. Cuántos proxies hay delante de la API (en producción vale 1 si se deja vacía, que es lo que usa Render). Sirve para saber desde qué conexión llega cada pedido (RN36). |
+| `TRUST_PROXY` | backend | Opcional. Cuántos proxies hay delante de la API (en producción vale 3 si se deja vacía, que es lo que hay en Render: Cloudflare, un balanceador y un proxy interno). Sirve para saber desde qué conexión llega cada pedido (RN36). |
 | `VITE_API_URL` | frontend | Dirección del backend. |
 
 Los archivos `.env` no se suben al repositorio (están en `.gitignore`); solo se suben los `.env.example`, sin valores reales.
