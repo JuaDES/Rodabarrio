@@ -1,0 +1,16 @@
+H19 - Ruta temporal de diagnóstico (rama diagnostico-h19, commit e18a2c8) en https://rodabarrio-api-mejorada.onrender.com/api/diagnostico/conexion
+Fecha: 14/12/2026, cerca de las 18:40. Consultada por Claude desde la PC de Juan, con TRUST_PROXY = 2 cargado en Render.
+La dirección pública de la PC se reemplazó por 186.22.x.x (es un dato personal).
+
+Pedido 1: trustProxy 2 · ip 104.22.72.93  · socket ::1 · X-Forwarded-For "186.22.x.x, 104.22.72.93, 10.24.225.248"  · CF-Connecting-IP 186.22.x.x
+Pedido 2: trustProxy 2 · ip 104.22.72.12  · socket ::1 · X-Forwarded-For "186.22.x.x, 104.22.72.12, 10.24.225.248"  · CF-Connecting-IP 186.22.x.x
+Pedido 3: trustProxy 2 · ip 104.22.72.32  · socket ::1 · X-Forwarded-For "186.22.x.x, 104.22.72.32, 10.24.225.248"  · CF-Connecting-IP 186.22.x.x
+Pedido 4: trustProxy 2 · ip 104.22.72.119 · socket ::1 · X-Forwarded-For "186.22.x.x, 104.22.72.119, 10.26.17.133" · CF-Connecting-IP 186.22.x.x
+Pedido 5 (con X-Forwarded-For falso "198.51.100.9" mandado por el cliente):
+          trustProxy 2 · ip 104.22.72.65  · socket ::1 · X-Forwarded-For "198.51.100.9,186.22.x.x, 104.22.72.65, 10.26.17.133" · CF-Connecting-IP 186.22.x.x
+
+Lectura:
+- Entre internet y la API hay tres intermediarios: Cloudflare (104.22.72.x, cambia en cada pedido), un balanceador interno de Render (10.x.x.x, también cambia) y un proxy dentro del mismo servidor (::1).
+- Cada uno agrega una dirección al final de X-Forwarded-For y no borra lo que mandó el cliente (pedido 5).
+- Con trust proxy 1 la API tomaba la dirección interna de Render (10.x); con 2, la de Cloudflare (104.22.72.x). Las dos cambian de un pedido a otro, por eso el límite de RN36 nunca llegaba a 20.
+- Con trust proxy 3 la API tomaría la dirección real (186.22.x.x), y lo que agregue el cliente a la izquierda queda afuera.

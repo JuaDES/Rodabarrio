@@ -32,7 +32,7 @@ El detalle completo de cada corrección (decisiones, mensajes exactos, efectos s
 | H16 | Pedido del profesor | Vocabulario técnico en el Proyecto de mejora | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 | Verificado |
 | H17 | Pedido del profesor | Registro de antes y después de cada hallazgo | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 | Verificado |
 | H18 | Pedido del profesor | Links a la versión original y a la mejorada, funcionando | Despliegue y documentación | — | 11 | 01/12/2026 | 09/12/2026 | 10/12/2026 | Verificado |
-| H19 | Defecto | En Render no se aplica el límite de cuentas nuevas (RN36) | Despliegue (Render) y backend | Media | — | 14/12/2026 | — | — | Abierto |
+| H19 | Defecto | En Render no se aplica el límite de cuentas nuevas (RN36) | Despliegue (Render) y backend | Media | — | 14/12/2026 | 14/12/2026 | A decidir con el profesor | Corregido |
 
 ## Avance por fecha
 
@@ -44,7 +44,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 | 01/12/2026 | H15 (al corregir H02); H16, H17 y H18 (pedidos del profesor) | H01 a H17 | Ninguno: la parte 1 no se pudo mostrar | 18 / 17 / 0 |
 | 09/12/2026 | — | H18 (las dos versiones publicadas y comprobadas) | — | 18 / 18 / 0 |
 | 10/12/2026 | — | — | H01 a H04 (partes 1 y 2), H16, H17 y H18: el profesor los aprobó, sin pedidos nuevos | 18 / 18 / 0 |
-| 14/12/2026 | H19 (al comprobar H06 en la versión mejorada publicada) | Ninguno: no hubo pedidos nuevos el 10/12 | H05 a H10 (partes 3 y 4): el profesor los aprobó, sin pedidos nuevos. Partes 1 a 4 unidas a `main` y publicadas | 19 / 18 / 13 |
+| 14/12/2026 | H19 (al comprobar H06 en la versión mejorada publicada) | H19 (en la rama `mejora/H19-limite-cuentas-render`, sin unir); no hubo pedidos nuevos el 10/12 | H05 a H10 (partes 3 y 4): el profesor los aprobó, sin pedidos nuevos. Partes 1 a 4 unidas a `main` y publicadas | 19 / 19 / 13 |
 | 15/12/2026 (planificada) | — | Ninguno: no hubo pedidos nuevos el 14/12 | H11 a H15 (parte 5) | — |
 | 17/12/2026 (planificada) | — | Nada nuevo, salvo que no quede otra | Resumen del avance | **Entrega final**: todo lo aprobado unido a `main` y publicado, informe y documentación final |
 
@@ -298,6 +298,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
   - Original (17:50): 1 × `201` y 21 × `409`, sin límite, como se esperaba. Salida: `docs/pruebas/h06-original-2026-12-14-1750.txt`.
   - Mejorada (17:51): 1 × `201` y 21 × `409`, **sin ningún `429`**: en Render el límite **no se aplicó**. Salida: `docs/pruebas/h06-mejorada-2026-12-14-1751.txt`. La API mejorada sí tenía publicada esta parte (responde con las cabeceras de H05, que están en el mismo commit). Se anotó como hallazgo nuevo, **H19**, sin corregirlo.
   - La prueba con un `X-Forwarded-For` falso (`docs/pruebas/h06-mejorada-encabezado-falso-2026-12-14-1751.txt`, 3 × `409`) no sirve como comprobación mientras el límite no se aplique.
+  - Con `TRUST_PROXY` = 3 cargado en Render (corrección de H19), el mismo día a las 18:41 el límite sí se aplicó: 20 × `409` y en el intento 21 `429`, aunque cada intento llevaba una dirección falsa distinta.
 
 ### SEGUIMIENTO
 - **Revisión previa a la muestra:** 14/12/2026 (real, en la clase)
@@ -682,8 +683,8 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 
 ## H19 — En Render no se aplica el límite de cuentas nuevas (RN36)
 
-- **Tipo:** Defecto · **Estado:** Abierto
-- **Rama y commit:** —
+- **Tipo:** Defecto · **Estado:** Corregido
+- **Rama y commit:** `mejora/H19-limite-cuentas-render` · "H19: en Render hay tres intermediarios; trust proxy = 3 en producción para que RN36 cuente por conexión"
 
 ### ANTES
 - **Fecha de detección:** 14/12/2026 · **Detectado en:** al comprobar H06 en la versión mejorada publicada. Se anotó como hallazgo nuevo sin corregirlo.
@@ -693,6 +694,8 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Porque (descripción del defecto):** el límite de RN36 funciona en los tests y en la API local, pero en Render 22 intentos seguidos desde la misma PC no llegaron al `429`. Causa probable, **sin confirmar**: delante de Render hay otro intermediario, Cloudflare (las respuestas llegan con `Server: cloudflare` y `CF-RAY`). Cada intermediario agrega una dirección al final de `X-Forwarded-For` sin borrar las anteriores: Cloudflare agrega la de quien pide y el proxy de Render agrega la del servidor de Cloudflare que le pasó el pedido. Con `trust proxy` = 1, Express toma la última, que sería la de Cloudflare y cambia de un pedido a otro, así que cada intento se cuenta como de una conexión distinta. Los tests de H06 no lo detectaron porque simulan un solo intermediario.
 - **Cómo confirmarlo:** cargar `TRUST_PROXY` = 2 en el servicio de la API mejorada en Render (sin cambiar código) y repetir la prueba: si la causa es esta, el intento 21 tiene que dar `429`, y un `X-Forwarded-For` falso distinto en cada intento (`-EncabezadoCambiante`) no tiene que poder saltear el límite.
 - **Intento de confirmación (14/12/2026):** Juan cargó `TRUST_PROXY` = 2 en la API mejorada de Render y avisó cerca de las 18:00. Claude repitió la prueba a las 18:01 y 18:02, y otra vez a las 18:10 y 18:11, con la dirección falsa cambiante y sin ella. En las cuatro, 22 × `409` y ningún `429` (`docs/pruebas/h06-mejorada-encabezado-cambiante-2026-12-14-1801.txt`, `h06-mejorada-2026-12-14-1802.txt`, `h06-mejorada-encabezado-cambiante-2026-12-14-1810.txt`, `h06-mejorada-2026-12-14-1811.txt`). **No se confirmó la causa:** o el cambio todavía no estaba publicado (no se comprobó en el panel de Render), o hay más de dos intermediarios. Para dejar de adivinar hace falta ver qué `X-Forwarded-For` le llega realmente a la API, con una ruta de diagnóstico temporal.
+- **Diagnóstico (14/12/2026, cerca de las 18:40):** Claude preparó la rama `diagnostico-h19` (lo publicado en la mejorada más una ruta temporal `GET /api/diagnostico/conexion` que muestra `req.ip` y los encabezados de los intermediarios). Juan la subió y la publicó un rato en la API mejorada de Render. El diagnóstico mostró que `TRUST_PROXY` = 2 sí estaba publicado y que hay **tres** intermediarios: Cloudflare (`104.22.72.x`, cambia en cada pedido), un balanceador de Render (`10.x.x.x`, también cambia) y un proxy dentro del mismo servidor (`::1`). `X-Forwarded-For` llega como "dirección real, Cloudflare, balanceador", con lo que haya inventado el cliente a la izquierda. Con 1 la API tomaba la del balanceador y con 2 la de Cloudflare; con 3, la real. Salida: `docs/pruebas/h19-diagnostico-2026-12-14-1840.txt` (la dirección pública de la PC está tapada).
+- **Causa confirmada:** el número de intermediarios. La suposición de H06 ("en Render hay un proxy") estaba mal.
 - **Impacto:** en la versión publicada se pueden crear cuentas sin límite, como antes de H06.
 - **Severidad:** Media · **Prioridad:** a decidir con el profesor
 - **Pasos para reproducir:**
@@ -702,11 +705,11 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** `docs/pruebas/h06-mejorada-2026-12-14-1751.txt` (14/12/2026, 17:51).
 
 ### DESPUÉS
-- **Fecha de corrección:** —
-- **Cambio aplicado:** —
-- **Test que lo cubre:** —
-- **Resultado obtenido después de corregir:** —
-- **Evidencia:** —
+- **Fecha de corrección:** 14/12/2026 (real, del commit)
+- **Cambio aplicado:** en producción, si no se carga `TRUST_PROXY`, la API confía en 3 intermediarios en vez de 1 (`backend/src/config.ts`). Se actualizaron los comentarios y la documentación del valor: `backend/src/app.ts`, `backend/.env.example`, `README.md`, `docs/plan.md` y `docs/mejoras.md`. No cambia ninguna regla: RN36 sigue igual. Está en una rama aparte, sin unir a las de avances ni a `main`, hasta que el profesor decida.
+- **Test que lo cubre:** `backend/tests/h19-render.test.ts` (3 tests): simulan los tres intermediarios de Render, con las direcciones de Cloudflare y del balanceador cambiando en cada pedido.
+- **Resultado obtenido después de corregir:** antes de la corrección fallaron los 3 (`expected 1 to be 3` y dos veces `expected 409 to be 429`); después pasaron, y el backend completo pasó 109 de 109. Comprobado también en la API mejorada de Render cargando `TRUST_PROXY` = 3 (sin cambiar código), el 14/12/2026: la ruta de diagnóstico mostró la dirección real en cada pedido, también con una dirección falsa agregada; con una dirección falsa distinta en cada intento dio 20 × `409` y en el intento 21 `429 DEMASIADOS_REGISTROS` (18:41), y la prueba normal, después, 3 × `429` (18:42).
+- **Evidencia:** `docs/pruebas/h19-tests.txt`, `docs/pruebas/h06-mejorada-encabezado-cambiante-2026-12-14-1842.txt` y `docs/pruebas/h06-mejorada-2026-12-14-1842.txt`.
 
 ### SEGUIMIENTO
 - **Revisión previa a la muestra:** —
