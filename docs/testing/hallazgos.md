@@ -18,12 +18,12 @@ El detalle completo de cada corrección (decisiones, mensajes exactos, efectos s
 | H02 | Defecto | Dependencias con vulnerabilidades conocidas | Backend y frontend | Alta | 2 | 30/11/2026 | 01/12/2026 | 10/12/2026 | Verificado |
 | H03 | Defecto | Con contraseñas de más de 72 bytes, otra contraseña también entra | Backend | Alta | 2 | 30/11/2026 | 01/12/2026 | 10/12/2026 | Verificado |
 | H04 | Defecto | Registrar un pago no pide confirmación | Frontend | Alta | 2 | 30/11/2026 | 01/12/2026 | 10/12/2026 | Verificado |
-| H05 | Defecto | Faltan las cabeceras de seguridad | Despliegue y backend | Media | 3 | 30/11/2026 | 01/12/2026 | 14/12/2026 (planificada) | Corregido |
-| H06 | Defecto | Se pueden crear cuentas sin límite | Backend | Media | 3 | 30/11/2026 | 01/12/2026 | 14/12/2026 (planificada) | Corregido |
-| H07 | Defecto | El tiempo de respuesta revela qué emails tienen cuenta | Backend | Media | 3 | 30/11/2026 | 01/12/2026 | 14/12/2026 (planificada) | Corregido |
-| H08 | Defecto | "Salir" no cierra la sesión en el servidor | Backend, base de datos y frontend | Media | 4 | 30/11/2026 | 01/12/2026 | 14/12/2026 (planificada) | Corregido |
-| H09 | Defecto | Con la sesión vencida, la pantalla sigue mostrando al usuario | Frontend | Media | 4 | 30/11/2026 | 01/12/2026 | 14/12/2026 (planificada) | Corregido |
-| H10 | Defecto | Con el servidor dormido, solo dice "Cargando…" | Frontend | Media | 4 | 30/11/2026 | 01/12/2026 | 14/12/2026 (planificada) | Corregido |
+| H05 | Defecto | Faltan las cabeceras de seguridad | Despliegue y backend | Media | 3 | 30/11/2026 | 01/12/2026 | 14/12/2026 | Verificado |
+| H06 | Defecto | Se pueden crear cuentas sin límite | Backend | Media | 3 | 30/11/2026 | 01/12/2026 | 14/12/2026 | Verificado |
+| H07 | Defecto | El tiempo de respuesta revela qué emails tienen cuenta | Backend | Media | 3 | 30/11/2026 | 01/12/2026 | 14/12/2026 | Verificado |
+| H08 | Defecto | "Salir" no cierra la sesión en el servidor | Backend, base de datos y frontend | Media | 4 | 30/11/2026 | 01/12/2026 | 14/12/2026 | Verificado |
+| H09 | Defecto | Con la sesión vencida, la pantalla sigue mostrando al usuario | Frontend | Media | 4 | 30/11/2026 | 01/12/2026 | 14/12/2026 | Verificado |
+| H10 | Defecto | Con el servidor dormido, solo dice "Cargando…" | Frontend | Media | 4 | 30/11/2026 | 01/12/2026 | 14/12/2026 | Verificado |
 | H11 | Defecto | Se acepta una fecha de nacimiento imposible | Backend | Baja | 5 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
 | H12 | Defecto | Cancelar una reserva no pide confirmación | Frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
 | H13 | Defecto | El título de la pestaña es siempre el mismo | Frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
@@ -43,8 +43,8 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 | 01/12/2026 | H15 (al corregir H02); H16, H17 y H18 (pedidos del profesor) | H01 a H17 | Ninguno: la parte 1 no se pudo mostrar | 18 / 17 / 0 |
 | 09/12/2026 | — | H18 (las dos versiones publicadas y comprobadas) | — | 18 / 18 / 0 |
 | 10/12/2026 | — | — | H01 a H04 (partes 1 y 2), H16, H17 y H18: el profesor los aprobó, sin pedidos nuevos | 18 / 18 / 0 |
-| 14/12/2026 (planificada) | — | Sin pedidos nuevos del 10/12 | H05 a H10 (partes 3 y 4). Partes 1 y 2 unidas a `main` (H01 a H04 y H16 a H18 verificados) | 18 / 18 / 7 |
-| 15/12/2026 (planificada) | — | Pedidos nuevos del 14/12, si los hay (1 o 2, con test primero) | H11 a H15 (parte 5) | — |
+| 14/12/2026 | — | Ninguno: no hubo pedidos nuevos el 10/12 | H05 a H10 (partes 3 y 4): el profesor los aprobó, sin pedidos nuevos. Partes 1 a 4 unidas a `main` y publicadas | 18 / 18 / 13 |
+| 15/12/2026 (planificada) | — | Ninguno: no hubo pedidos nuevos el 14/12 | H11 a H15 (parte 5) | — |
 | 17/12/2026 (planificada) | — | Nada nuevo, salvo que no quede otra | Resumen del avance | **Entrega final**: todo lo aprobado unido a `main` y publicado, informe y documentación final |
 
 **Revisión previa a la muestra:** repasar la parte, correr todos los tests, probarla en las dos versiones y preparar la demostración, durante la clase y antes de mostrarla.
@@ -239,7 +239,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 
 ## H05 — Faltan las cabeceras de seguridad (frontend y API)
 
-- **Tipo:** Defecto · **Estado:** Corregido
+- **Tipo:** Defecto · **Estado:** Verificado
 - **Rama y commit:** `avances-dia-2-3` · "H05, H06 y H07: cabeceras de seguridad, límite de cuentas nuevas (RN36) y tiempos parejos al entrar"
 
 ### ANTES
@@ -262,15 +262,15 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Cambio aplicado:** la API agrega a todas las respuestas `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Content-Security-Policy` y `Cache-Control` (`backend/src/http/cabeceras.ts`, nuevo). El frontend tiene el archivo `frontend/public/_headers`, que Netlify lee al publicar.
 - **Test que lo cubre:** `backend/tests/seguridad.test.ts`, "H05 — Cabeceras de seguridad de la API"; `frontend/src/cabeceras.test.ts` (3 tests).
 - **Resultado obtenido después de corregir:** antes de la corrección fallaron; después pasaron. La API local manda las cinco cabeceras y el frontend compilado, servido con las cabeceras de Netlify, funcionó en todas las pantallas sin errores en la consola. Una página ajena que intentó mostrarlo dentro de un marco quedó bloqueada.
-- **Evidencia:** salida de los tests en `docs/pruebas/`. [COMPLETAR: comprobación de las cabeceras en la versión publicada, que solo se puede hacer después de publicar]
+- **Evidencia:** salida de los tests en `docs/pruebas/`. Comprobado en la versión publicada el 14/12/2026: la API (`https://rodabarrio-api.onrender.com/api/salud`) responde con `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`, `X-Content-Type-Options: nosniff` y `X-Frame-Options: DENY`, y la página (`https://rodabarrio.netlify.app`) con `Content-Security-Policy` (su `connect-src` incluye la API publicada), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff` y `X-Frame-Options: DENY`. Desde la página publicada la API responde con `Access-Control-Allow-Origin: https://rodabarrio.netlify.app`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 14/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 14/12/2026 (real, en la clase)
+- **Mostrado en clase el:** 14/12/2026 · **Respuesta del profesor:** aprobó, sin pedidos nuevos. Unido a `main` el 14/12/2026.
 
 ## H06 — Se pueden crear cuentas sin límite
 
-- **Tipo:** Defecto · **Estado:** Corregido
+- **Tipo:** Defecto · **Estado:** Verificado
 - **Rama y commit:** `avances-dia-2-3` · "H05, H06 y H07: cabeceras de seguridad, límite de cuentas nuevas (RN36) y tiempos parejos al entrar"
 
 ### ANTES
@@ -295,12 +295,12 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-backend-mejoras.txt`. [COMPLETAR: comprobación de que en Render el límite se aplica por conexión, que solo se puede hacer después de publicar]
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 14/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 14/12/2026 (real, en la clase)
+- **Mostrado en clase el:** 14/12/2026 · **Respuesta del profesor:** aprobó, sin pedidos nuevos. Unido a `main` el 14/12/2026.
 
 ## H07 — El tiempo de respuesta revela qué emails tienen cuenta
 
-- **Tipo:** Defecto · **Estado:** Corregido
+- **Tipo:** Defecto · **Estado:** Verificado
 - **Rama y commit:** `avances-dia-2-3` · "H05, H06 y H07: cabeceras de seguridad, límite de cuentas nuevas (RN36) y tiempos parejos al entrar"
 
 ### ANTES
@@ -326,12 +326,12 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-backend-mejoras.txt`; medición registrada en `docs/mejoras.md`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 14/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 14/12/2026 (real, en la clase)
+- **Mostrado en clase el:** 14/12/2026 · **Respuesta del profesor:** aprobó, sin pedidos nuevos. Unido a `main` el 14/12/2026.
 
 ## H08 — "Salir" no cierra la sesión en el servidor
 
-- **Tipo:** Defecto · **Estado:** Corregido
+- **Tipo:** Defecto · **Estado:** Verificado
 - **Rama y commit:** `avances-dia-3-4` · "H08, H09 y H10: salir cierra la sesión (RN37), sesión vencida y servidor dormido"
 
 ### ANTES
@@ -358,12 +358,12 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/`; respuestas de la API registradas en `docs/mejoras.md`. [COMPLETAR: comprobación de que la migración 003 se aplicó en la base publicada, que solo se puede hacer después de publicar]
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 14/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 14/12/2026 (real, en la clase)
+- **Mostrado en clase el:** 14/12/2026 · **Respuesta del profesor:** aprobó, sin pedidos nuevos. Unido a `main` el 14/12/2026.
 
 ## H09 — Con la sesión vencida, la pantalla sigue mostrando al usuario adentro
 
-- **Tipo:** Defecto · **Estado:** Corregido
+- **Tipo:** Defecto · **Estado:** Verificado
 - **Rama y commit:** `avances-dia-3-4` · "H08, H09 y H10: salir cierra la sesión (RN37), sesión vencida y servidor dormido"
 
 ### ANTES
@@ -390,12 +390,12 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 14/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 14/12/2026 (real, en la clase)
+- **Mostrado en clase el:** 14/12/2026 · **Respuesta del profesor:** aprobó, sin pedidos nuevos. Unido a `main` el 14/12/2026.
 
 ## H10 — Con el servidor dormido, solo dice "Cargando…" sin explicar
 
-- **Tipo:** Defecto · **Estado:** Corregido
+- **Tipo:** Defecto · **Estado:** Verificado
 - **Rama y commit:** `avances-dia-3-4` · "H08, H09 y H10: salir cierra la sesión (RN37), sesión vencida y servidor dormido"
 
 ### ANTES
@@ -421,8 +421,8 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 14/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 14/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 14/12/2026 (real, en la clase)
+- **Mostrado en clase el:** 14/12/2026 · **Respuesta del profesor:** aprobó, sin pedidos nuevos. Unido a `main` el 14/12/2026.
 
 ## H11 — Se acepta una fecha de nacimiento imposible (1800)
 
