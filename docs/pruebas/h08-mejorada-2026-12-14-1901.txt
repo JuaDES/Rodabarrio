@@ -1,0 +1,9 @@
+H08 - versión mejorada - https://rodabarrio-api-mejorada.onrender.com/api
+Fecha y hora: 14/12/2026, 19:01:11
+Cuenta de prueba ya existente: h06.prueba@example.com (creada el 14/12/2026 para la prueba de H06). No se creó ninguna cuenta nueva.
+1. POST /api/auth/entrada -> 200 (entró; el token no se muestra)
+2. GET /api/yo con ese token -> 200
+3. POST /api/auth/salida -> 204
+4. GET /api/yo con el mismo token -> 401 SIN_SESION - Tenés que entrar para hacer esto.
+
+Resultado: después de salir, el token deja de servir. La migración 003 (usuarios.sesion_version) está aplicada en la base de la versión mejorada.
