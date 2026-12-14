@@ -1,0 +1,8 @@
+﻿H06 - version mejorada - https://rodabarrio-api-mejorada.onrender.com/api
+Fecha y hora: 14/12/2026 18:42:03
+Servidor despierto.
+Intento  1: 429  DEMASIADOS_REGISTROS - Se crearon demasiadas cuentas desde esta conexión. Probá de nuevo en 60 minutos.
+Intento  2: 429  DEMASIADOS_REGISTROS - Se crearon demasiadas cuentas desde esta conexión. Probá de nuevo en 60 minutos.
+Intento  3: 429  DEMASIADOS_REGISTROS - Se crearon demasiadas cuentas desde esta conexión. Probá de nuevo en 60 minutos.
+
+Resumen: 3 x 429
