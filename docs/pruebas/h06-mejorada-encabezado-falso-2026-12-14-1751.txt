@@ -1,0 +1,9 @@
+﻿H06 - version mejorada - https://rodabarrio-api-mejorada.onrender.com/api
+Fecha y hora: 14/12/2026 17:51:22
+Con encabezado X-Forwarded-For falso (203.0.113.7), para intentar hacerse pasar por otra conexion.
+Servidor despierto.
+Intento  1: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento  2: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+Intento  3: 409  EMAIL_REGISTRADO - Ya existe una cuenta con ese email.
+
+Resumen: 3 x 409

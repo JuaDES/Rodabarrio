@@ -32,6 +32,7 @@ El detalle completo de cada corrección (decisiones, mensajes exactos, efectos s
 | H16 | Pedido del profesor | Vocabulario técnico en el Proyecto de mejora | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 | Verificado |
 | H17 | Pedido del profesor | Registro de antes y después de cada hallazgo | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 | Verificado |
 | H18 | Pedido del profesor | Links a la versión original y a la mejorada, funcionando | Despliegue y documentación | — | 11 | 01/12/2026 | 09/12/2026 | 10/12/2026 | Verificado |
+| H19 | Defecto | En Render no se aplica el límite de cuentas nuevas (RN36) | Despliegue (Render) y backend | Media | — | 14/12/2026 | — | — | Abierto |
 
 ## Avance por fecha
 
@@ -43,7 +44,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 | 01/12/2026 | H15 (al corregir H02); H16, H17 y H18 (pedidos del profesor) | H01 a H17 | Ninguno: la parte 1 no se pudo mostrar | 18 / 17 / 0 |
 | 09/12/2026 | — | H18 (las dos versiones publicadas y comprobadas) | — | 18 / 18 / 0 |
 | 10/12/2026 | — | — | H01 a H04 (partes 1 y 2), H16, H17 y H18: el profesor los aprobó, sin pedidos nuevos | 18 / 18 / 0 |
-| 14/12/2026 | — | Ninguno: no hubo pedidos nuevos el 10/12 | H05 a H10 (partes 3 y 4): el profesor los aprobó, sin pedidos nuevos. Partes 1 a 4 unidas a `main` y publicadas | 18 / 18 / 13 |
+| 14/12/2026 | H19 (al comprobar H06 en la versión mejorada publicada) | Ninguno: no hubo pedidos nuevos el 10/12 | H05 a H10 (partes 3 y 4): el profesor los aprobó, sin pedidos nuevos. Partes 1 a 4 unidas a `main` y publicadas | 19 / 18 / 13 |
 | 15/12/2026 (planificada) | — | Ninguno: no hubo pedidos nuevos el 14/12 | H11 a H15 (parte 5) | — |
 | 17/12/2026 (planificada) | — | Nada nuevo, salvo que no quede otra | Resumen del avance | **Entrega final**: todo lo aprobado unido a `main` y publicado, informe y documentación final |
 
@@ -292,7 +293,11 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Cambio aplicado:** regla nueva **RN36**: desde una misma conexión, como máximo 20 intentos de crear cuenta por hora; al llegar a 20, `429 DEMASIADOS_REGISTROS` durante 60 minutos. La API usa `trust proxy` = 1 en producción (configurable con `TRUST_PROXY`). Archivos: `backend/src/services/auth.service.ts`, `backend/src/routes/rutas.ts`, `backend/src/app.ts`, `backend/src/config.ts`, `backend/src/server.ts`, `backend/src/domain/tipos.ts`, `backend/.env.example`, `backend/tests/entorno.ts`; `docs/spec.md`, `docs/plan.md`, `README.md`.
 - **Test que lo cubre:** `backend/tests/seguridad.test.ts`, "H06 — Límite de cuentas nuevas por conexión (RN36)" (3 tests).
 - **Resultado obtenido después de corregir:** antes de la corrección fallaron 2 de los 3; después pasaron los 3. Comprobado a mano: 30 registros seguidos desde una conexión que ya había creado 5 cuentas dieron 15 `201` y 15 `429`.
-- **Evidencia:** salida de los tests en `docs/pruebas/tests-backend-mejoras.txt`. [COMPLETAR: comprobación de que en Render el límite se aplica por conexión, que solo se puede hacer después de publicar]
+- **Evidencia:** salida de los tests en `docs/pruebas/tests-backend-mejoras.txt`.
+- **Comprobación en la versión publicada (14/12/2026, la corrió Claude a pedido de Juan, desde la PC de Juan):** con el script `docs/pruebas/h06-limite-cuentas.ps1`, 22 intentos seguidos de crear la cuenta `h06.prueba@example.com` (el primero la crea y los demás chocan con el email ya registrado, que también cuentan para RN36):
+  - Original (17:50): 1 × `201` y 21 × `409`, sin límite, como se esperaba. Salida: `docs/pruebas/h06-original-2026-12-14-1750.txt`.
+  - Mejorada (17:51): 1 × `201` y 21 × `409`, **sin ningún `429`**: en Render el límite **no se aplicó**. Salida: `docs/pruebas/h06-mejorada-2026-12-14-1751.txt`. La API mejorada sí tenía publicada esta parte (responde con las cabeceras de H05, que están en el mismo commit). Se anotó como hallazgo nuevo, **H19**, sin corregirlo.
+  - La prueba con un `X-Forwarded-For` falso (`docs/pruebas/h06-mejorada-encabezado-falso-2026-12-14-1751.txt`, 3 × `409`) no sirve como comprobación mientras el límite no se aplique.
 
 ### SEGUIMIENTO
 - **Revisión previa a la muestra:** 14/12/2026 (real, en la clase)
@@ -674,6 +679,36 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 ### SEGUIMIENTO
 - **Revisión previa a la muestra:** 10/12/2026 (real, en la clase)
 - **Mostrado en clase el:** 10/12/2026 · **Respuesta del profesor:** aprobó, sin pedidos nuevos. Unido a `main` el 14/12/2026.
+
+## H19 — En Render no se aplica el límite de cuentas nuevas (RN36)
+
+- **Tipo:** Defecto · **Estado:** Abierto
+- **Rama y commit:** —
+
+### ANTES
+- **Fecha de detección:** 14/12/2026 · **Detectado en:** al comprobar H06 en la versión mejorada publicada. Se anotó como hallazgo nuevo sin corregirlo.
+- **Mejorar en:** la forma en que la API toma la dirección de la conexión cuando está publicada en Render.
+- **Componente afectado:** Despliegue (Render) y backend
+- **Área:** ingreso
+- **Porque (descripción del defecto):** el límite de RN36 funciona en los tests y en la API local, pero en Render 22 intentos seguidos desde la misma PC no llegaron al `429`. Causa probable, **sin confirmar**: delante de Render hay otro intermediario (las respuestas llegan con `Server: cloudflare` y `CF-RAY`), así que con `trust proxy` = 1 la dirección que ve la API no sería la de quien pide sino la de un intermediario que cambia, y cada intento se cuenta como de una conexión distinta.
+- **Impacto:** en la versión publicada se pueden crear cuentas sin límite, como antes de H06.
+- **Severidad:** Media · **Prioridad:** a decidir con el profesor
+- **Pasos para reproducir:**
+  1. Correr `docs/pruebas/h06-limite-cuentas.ps1 -Version mejorada` (22 intentos de crear la misma cuenta).
+- **Resultado esperado:** a partir del intento 21, `429 DEMASIADOS_REGISTROS`.
+- **Resultado obtenido:** 1 × `201` y 21 × `409`, ningún `429`.
+- **Evidencia:** `docs/pruebas/h06-mejorada-2026-12-14-1751.txt` (14/12/2026, 17:51).
+
+### DESPUÉS
+- **Fecha de corrección:** —
+- **Cambio aplicado:** —
+- **Test que lo cubre:** —
+- **Resultado obtenido después de corregir:** —
+- **Evidencia:** —
+
+### SEGUIMIENTO
+- **Revisión previa a la muestra:** —
+- **Mostrado en clase el:** — · **Respuesta del profesor:** —
 
 ---
 
