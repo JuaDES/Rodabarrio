@@ -10,13 +10,16 @@
 #   powershell -ExecutionPolicy Bypass -File .\h06-limite-cuentas.ps1 -Version original
 #   powershell -ExecutionPolicy Bypass -File .\h06-limite-cuentas.ps1 -Version mejorada
 #   powershell -ExecutionPolicy Bypass -File .\h06-limite-cuentas.ps1 -Version mejorada -Intentos 3 -EncabezadoFalso
+#   powershell -ExecutionPolicy Bypass -File .\h06-limite-cuentas.ps1 -Version mejorada -EncabezadoCambiante
+#     (cada intento manda un X-Forwarded-For falso distinto: si la API le creyera, nunca cortaria)
 #
 # El resultado se muestra en pantalla y se guarda en un .txt en esta misma carpeta.
 
 param(
   [ValidateSet('original', 'mejorada')][string]$Version = 'mejorada',
   [int]$Intentos = 22,
-  [switch]$EncabezadoFalso
+  [switch]$EncabezadoFalso,
+  [switch]$EncabezadoCambiante
 )
 
 $api = "https://rodabarrio-api-$Version.onrender.com/api"
@@ -33,6 +36,7 @@ function Anotar([string]$texto) { Write-Host $texto; $lineas.Add($texto) }
 Anotar "H06 - version $Version - $api"
 Anotar ("Fecha y hora: " + (Get-Date -Format 'dd/MM/yyyy HH:mm:ss'))
 if ($EncabezadoFalso) { Anotar 'Con encabezado X-Forwarded-For falso (203.0.113.7), para intentar hacerse pasar por otra conexion.' }
+if ($EncabezadoCambiante) { Anotar 'Con un X-Forwarded-For falso distinto en cada intento (203.0.113.N), para intentar parecer muchas conexiones.' }
 
 Write-Host 'Despertando el servidor (puede tardar hasta un minuto)...'
 try {
@@ -48,6 +52,7 @@ $encabezados = @{}
 if ($EncabezadoFalso) { $encabezados['X-Forwarded-For'] = '203.0.113.7' }
 
 for ($i = 1; $i -le $Intentos; $i++) {
+  if ($EncabezadoCambiante) { $encabezados['X-Forwarded-For'] = '203.0.113.' + $i }
   $estado = 0; $detalle = ''
   try {
     $r = Invoke-WebRequest -Method Post -Uri "$api/auth/registro" -ContentType 'application/json' -Body $cuerpo -Headers $encabezados -UseBasicParsing -TimeoutSec 60
@@ -73,7 +78,7 @@ for ($i = 1; $i -le $Intentos; $i++) {
 Anotar ''
 Anotar ('Resumen: ' + (($cuenta.Keys | Sort-Object | ForEach-Object { "$($cuenta[$_]) x $_" }) -join ', '))
 
-$sufijo = if ($EncabezadoFalso) { '-encabezado-falso' } else { '' }
+$sufijo = if ($EncabezadoFalso) { '-encabezado-falso' } elseif ($EncabezadoCambiante) { '-encabezado-cambiante' } else { '' }
 $archivo = Join-Path $PSScriptRoot ("h06-{0}{1}-{2}.txt" -f $Version, $sufijo, (Get-Date -Format 'yyyy-MM-dd-HHmm'))
 $lineas | Out-File -FilePath $archivo -Encoding utf8
 Write-Host "Guardado en $archivo"
