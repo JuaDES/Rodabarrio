@@ -1,0 +1,26 @@
+Publicación de main y version-mejorada (commit 4ca4ecf) — 14/12/2026
+
+Render (capturas de Juan): rodabarrio-api (rama main) y rodabarrio-api-mejorada (rama version-mejorada),
+"Deploy live for 4ca4ecf" a las 19:23, carpeta backend/.
+
+19:25 y 19:30-19:34, API mejorada: seguía respondiendo con el código anterior aunque Render decía Live en 4ca4ecf.
+  - GET /api/yo/historial (cuenta de prueba h06.prueba@example.com, ya existente): solo viajes, pagos, deuda (sin totalViajes ni totalPagos de H14).
+  - POST /api/auth/registro con el email de esa cuenta y fecha de nacimiento 1800-01-01: 409 EMAIL_REGISTRADO.
+    En 4ca4ecf el control de 120 años (H11) va antes que el del email, así que tendría que dar 400.
+  Causa: Render reusó la compilación guardada. Juan hizo "Manual Deploy > Clear build cache & deploy".
+
+19:37:51, API mejorada, después del deploy limpio:
+  - POST /api/auth/registro (fecha 1800-01-01): 400 DATOS_INVALIDOS, "Revisá la fecha de nacimiento: no puede ser de hace más de 120 años."
+  - GET /api/yo/historial: viajes, pagos, deuda, totalViajes (0), totalPagos (0)
+  - POST /api/auth/salida: 204
+
+19:40:17, API de producción (rodabarrio-api), después del deploy limpio, con permiso de Juan:
+  - POST /api/auth/registro (email h06.prueba@example.com, fecha 1800-01-01): 400 DATOS_INVALIDOS,
+    "Revisá la fecha de nacimiento: no puede ser de hace más de 120 años." No se creó ninguna cuenta.
+
+Frontend (Netlify), 19:2x: https://rodabarrio.netlify.app y https://rodabarrio-mejorada.netlify.app
+  - /favicon.svg 200 image/svg+xml (H15); el código publicado incluye los títulos por pantalla (H13),
+    la confirmación para cancelar una reserva (H12) y el aviso con totalViajes (H14).
+APIs (19:2x): /api/salud 200 con las cabeceras de seguridad (H05) en producción y en la mejorada; la original sigue sin ellas.
+
+No se probó en producción el límite de cuentas por conexión (RN36, H19): habría que crear cuentas en la base real.
