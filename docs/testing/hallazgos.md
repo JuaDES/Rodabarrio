@@ -24,15 +24,15 @@ El detalle completo de cada corrección (decisiones, mensajes exactos, efectos s
 | H08 | Defecto | "Salir" no cierra la sesión en el servidor | Backend, base de datos y frontend | Media | 4 | 30/11/2026 | 01/12/2026 | 14/12/2026 | Verificado |
 | H09 | Defecto | Con la sesión vencida, la pantalla sigue mostrando al usuario | Frontend | Media | 4 | 30/11/2026 | 01/12/2026 | 14/12/2026 | Verificado |
 | H10 | Defecto | Con el servidor dormido, solo dice "Cargando…" | Frontend | Media | 4 | 30/11/2026 | 01/12/2026 | 14/12/2026 | Verificado |
-| H11 | Defecto | Se acepta una fecha de nacimiento imposible | Backend | Baja | 5 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
-| H12 | Defecto | Cancelar una reserva no pide confirmación | Frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
-| H13 | Defecto | El título de la pestaña es siempre el mismo | Frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
-| H14 | Defecto | El historial corta en 100 viajes sin avisar | Backend y frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
-| H15 | Defecto | La aplicación no tiene ícono de pestaña | Frontend | Baja | 5 | 01/12/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
+| H11 | Defecto | Se acepta una fecha de nacimiento imposible | Backend | Baja | 5 | 30/11/2026 | 01/12/2026 | Sin muestra en clase (se suspendió la del 15/12) | Corregido |
+| H12 | Defecto | Cancelar una reserva no pide confirmación | Frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | Sin muestra en clase (se suspendió la del 15/12) | Corregido |
+| H13 | Defecto | El título de la pestaña es siempre el mismo | Frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | Sin muestra en clase (se suspendió la del 15/12) | Corregido |
+| H14 | Defecto | El historial corta en 100 viajes sin avisar | Backend y frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | Sin muestra en clase (se suspendió la del 15/12) | Corregido |
+| H15 | Defecto | La aplicación no tiene ícono de pestaña | Frontend | Baja | 5 | 01/12/2026 | 01/12/2026 | Sin muestra en clase (se suspendió la del 15/12) | Corregido |
 | H16 | Pedido del profesor | Vocabulario técnico en el Proyecto de mejora | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 | Verificado |
 | H17 | Pedido del profesor | Registro de antes y después de cada hallazgo | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 | Verificado |
 | H18 | Pedido del profesor | Links a la versión original y a la mejorada, funcionando | Despliegue y documentación | — | 11 | 01/12/2026 | 09/12/2026 | 10/12/2026 | Verificado |
-| H19 | Defecto | En Render no se aplica el límite de cuentas nuevas (RN36) | Despliegue (Render) y backend | Media | — | 14/12/2026 | 14/12/2026 | A decidir con el profesor | Corregido |
+| H19 | Defecto | En Render no se aplica el límite de cuentas nuevas (RN36) | Despliegue (Render) y backend | Media | — | 14/12/2026 | 14/12/2026 | Sin muestra en clase (se suspendió la del 15/12) | Corregido |
 
 ## Avance por fecha
 
@@ -44,9 +44,8 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 | 01/12/2026 | H15 (al corregir H02); H16, H17 y H18 (pedidos del profesor) | H01 a H17 | Ninguno: la parte 1 no se pudo mostrar | 18 / 17 / 0 |
 | 09/12/2026 | — | H18 (las dos versiones publicadas y comprobadas) | — | 18 / 18 / 0 |
 | 10/12/2026 | — | — | H01 a H04 (partes 1 y 2), H16, H17 y H18: el profesor los aprobó, sin pedidos nuevos | 18 / 18 / 0 |
-| 14/12/2026 | H19 (al comprobar H06 en la versión mejorada publicada) | H19 (en la rama `mejora/H19-limite-cuentas-render`, sin unir); no hubo pedidos nuevos el 10/12 | H05 a H10 (partes 3 y 4): el profesor los aprobó, sin pedidos nuevos. Partes 1 a 4 unidas a `main` y publicadas | 19 / 19 / 13 |
-| 15/12/2026 (planificada) | — | Ninguno: no hubo pedidos nuevos el 14/12 | H11 a H15 (parte 5) | — |
-| 17/12/2026 (planificada) | — | Nada nuevo, salvo que no quede otra | Resumen del avance | **Entrega final**: todo lo aprobado unido a `main` y publicado, informe y documentación final |
+| 14/12/2026 | H19 (al comprobar H06 en la versión mejorada publicada) | H19 (en la rama `mejora/H19-limite-cuentas-render`, sin unir); no hubo pedidos nuevos el 10/12 | H05 a H10 (partes 3 y 4): el profesor los aprobó, sin pedidos nuevos. Partes 1 a 4 unidas a `main` y publicadas. Al terminar la clase, el profesor avisó que fue la última | 19 / 19 / 13 |
+| [PENDIENTE: según consigna de Classroom] | — | — | Sin clase: H11 a H15 y H19 no se mostraron en clase | **Entrega final por Classroom**, con lo que pida la consigna |
 
 **Revisión previa a la muestra:** repasar la parte, correr todos los tests, probarla en las dos versiones y preparar la demostración, durante la clase y antes de mostrarla.
 
@@ -73,6 +72,19 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 
 - **Qué se decidió:** desde el 10/12, la revisión de cada parte (leer el ANTES y el DESPUÉS, correr los tests y probar las dos versiones) se hace durante la clase, antes de la muestra, para que el trabajo se vea en clase. Lo que se haga desde casa se anota igual, con su fecha real.
 - **Qué cambió en los hallazgos:** el campo «Revisión previa a la muestra» de cada defecto pasó de "antes de la clase" a "en la clase". Las fechas no cambiaron.
+
+### 14/12/2026 — La clase de hoy fue la última; la entrega es por Classroom
+
+- **Qué dijo el profesor:** al terminar la clase del lunes 14/12/2026 avisó que el martes 15/12 no hay clase, así que la de hoy fue la última. Va a publicar en Classroom una tarea, que es donde se sube el proyecto, con la consigna de todo lo que tiene que tener el proyecto final. Todavía no está publicada.
+- **Cómo queda el plan:**
+
+  | Fecha | Qué se corrige | Qué se muestra | Qué se entrega |
+  |---|---|---|---|
+  | ~~Mar 15/12/2026~~ | — | **Clase suspendida.** H11 a H15 (parte 5) y H19 quedan sin muestra en clase | — |
+  | [PENDIENTE: según consigna de Classroom] | Nada nuevo | — | Entrega final por Classroom, con lo que pida la consigna |
+
+- **Qué cambió en los hallazgos:** H11 a H15 y H19 pasan de "muestra 15/12 (planificada)" a "sin muestra en clase". No se cambian a 14/12 porque ese día no se mostraron. Su unión a `main` sigue necesitando la aprobación del profesor (regla 7 de `CLAUDE.md`). Las fechas de detección y las de corrección reales no cambiaron. No quedan fechas de corrección planificadas: todas las correcciones ya tienen su fecha real.
+- **Alcance:** los 19 hallazgos están corregidos, así que ninguno queda "no corregido por alcance". La fecha de entrega queda como `[PENDIENTE: según consigna de Classroom]` hasta que se conozca.
 
 ---
 
@@ -361,7 +373,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Cambio aplicado:** regla nueva **RN37**: "Salir" cierra la sesión también en el servidor, en todos los dispositivos. Columna nueva `usuarios.sesion_version` (migración `backend/migrations/003_sesion_version.sql`) y ruta nueva `POST /api/auth/salida`. Archivos: `backend/src/repositories/usuarios.repository.ts`, `backend/src/services/auth.service.ts`, `backend/src/http/auth.ts`, `backend/src/routes/rutas.ts`; `frontend/src/App.tsx`, `frontend/src/api/endpoints.ts`, `frontend/src/api/cliente.ts`; `docs/spec.md`, `docs/plan.md`.
 - **Test que lo cubre:** `backend/tests/seguridad.test.ts`, "H08 — 'Salir' cierra la sesión en el servidor (RN37)" (4 tests); `frontend/src/sesionVencida.test.tsx`, "H08 — 'Salir' avisa al servidor (RN37)".
 - **Resultado obtenido después de corregir:** antes de la corrección fallaron 3 de los 4 del backend y el del frontend; después pasaron todos. Comprobado a mano: `GET /api/yo` antes de salir, `200`; salir, `204`; el mismo token después, `401`.
-- **Evidencia:** salida de los tests en `docs/pruebas/`; respuestas de la API registradas en `docs/mejoras.md`. [COMPLETAR: comprobación de que la migración 003 se aplicó en la base publicada, que solo se puede hacer después de publicar]
+- **Evidencia:** salida de los tests en `docs/pruebas/`; respuestas de la API registradas en `docs/mejoras.md`. Comprobado en la versión mejorada publicada el 14/12/2026 a las 19:01, con la cuenta de prueba que ya existía (`h06.prueba@example.com`, sin crear ninguna nueva): entrar, `200`; `GET /api/yo`, `200`; salir, `204`; el mismo token, `401 SIN_SESION`. Salida: `docs/pruebas/h08-mejorada-2026-12-14-1901.txt`. En la versión principal se comprobó de forma indirecta: la API corre las migraciones al arrancar y no arranca si alguna falla, y está funcionando con el código de H08 desde que se unió a `main` el 14/12/2026.
 
 ### SEGUIMIENTO
 - **Revisión previa a la muestra:** 14/12/2026 (real, en la clase)
@@ -457,8 +469,8 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-backend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 15/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** — (la clase del 15/12/2026 se suspendió)
+- **Mostrado en clase el:** sin muestra en clase: la clase del 15/12/2026 se suspendió y el proyecto se entrega por Classroom · **Respuesta del profesor:** — (sin unir a `main` hasta que el profesor lo apruebe)
 
 ## H12 — Cancelar una reserva no pide confirmación
 
@@ -488,8 +500,8 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 15/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** — (la clase del 15/12/2026 se suspendió)
+- **Mostrado en clase el:** sin muestra en clase: la clase del 15/12/2026 se suspendió y el proyecto se entrega por Classroom · **Respuesta del profesor:** — (sin unir a `main` hasta que el profesor lo apruebe)
 
 ## H13 — El título de la pestaña es siempre el mismo
 
@@ -519,8 +531,8 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 15/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** — (la clase del 15/12/2026 se suspendió)
+- **Mostrado en clase el:** sin muestra en clase: la clase del 15/12/2026 se suspendió y el proyecto se entrega por Classroom · **Respuesta del profesor:** — (sin unir a `main` hasta que el profesor lo apruebe)
 
 ## H14 — El historial muestra 100 viajes como máximo y no avisa
 
@@ -550,8 +562,8 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 15/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** — (la clase del 15/12/2026 se suspendió)
+- **Mostrado en clase el:** sin muestra en clase: la clase del 15/12/2026 se suspendió y el proyecto se entrega por Classroom · **Respuesta del profesor:** — (sin unir a `main` hasta que el profesor lo apruebe)
 
 ## H15 — La aplicación no tiene ícono de pestaña
 
@@ -580,8 +592,8 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 15/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 15/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** — (la clase del 15/12/2026 se suspendió)
+- **Mostrado en clase el:** sin muestra en clase: la clase del 15/12/2026 se suspendió y el proyecto se entrega por Classroom · **Respuesta del profesor:** — (sin unir a `main` hasta que el profesor lo apruebe)
 
 ## H16 — Vocabulario técnico en el Proyecto de mejora
 
@@ -713,7 +725,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 
 ### SEGUIMIENTO
 - **Revisión previa a la muestra:** —
-- **Mostrado en clase el:** — · **Respuesta del profesor:** —
+- **Mostrado en clase el:** sin muestra en clase: se detectó y se corrigió después de la última clase (14/12/2026) · **Respuesta del profesor:** — (sin unir a `main` hasta que el profesor lo apruebe; en la versión principal publicada el límite de RN36 sigue sin aplicarse)
 
 ---
 
