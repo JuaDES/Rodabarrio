@@ -14,10 +14,10 @@ El detalle completo de cada corrección (decisiones, mensajes exactos, efectos s
 
 | ID | Tipo | Hallazgo | Componente | Severidad | Parte | Detección | Corrección | Muestra en clase | Estado |
 |---|---|---|---|---|---|---|---|---|---|
-| H01 | Defecto | Se pueden probar contraseñas sin límite | Backend | Crítica | 1 | 30/11/2026 | 01/12/2026 | 10/12/2026 (planificada) | Corregido |
-| H02 | Defecto | Dependencias con vulnerabilidades conocidas | Backend y frontend | Alta | 2 | 30/11/2026 | 01/12/2026 | 10/12/2026 (planificada) | Corregido |
-| H03 | Defecto | Con contraseñas de más de 72 bytes, otra contraseña también entra | Backend | Alta | 2 | 30/11/2026 | 01/12/2026 | 10/12/2026 (planificada) | Corregido |
-| H04 | Defecto | Registrar un pago no pide confirmación | Frontend | Alta | 2 | 30/11/2026 | 01/12/2026 | 10/12/2026 (planificada) | Corregido |
+| H01 | Defecto | Se pueden probar contraseñas sin límite | Backend | Crítica | 1 | 30/11/2026 | 01/12/2026 | 10/12/2026 | Verificado |
+| H02 | Defecto | Dependencias con vulnerabilidades conocidas | Backend y frontend | Alta | 2 | 30/11/2026 | 01/12/2026 | 10/12/2026 | Verificado |
+| H03 | Defecto | Con contraseñas de más de 72 bytes, otra contraseña también entra | Backend | Alta | 2 | 30/11/2026 | 01/12/2026 | 10/12/2026 | Verificado |
+| H04 | Defecto | Registrar un pago no pide confirmación | Frontend | Alta | 2 | 30/11/2026 | 01/12/2026 | 10/12/2026 | Verificado |
 | H05 | Defecto | Faltan las cabeceras de seguridad | Despliegue y backend | Media | 3 | 30/11/2026 | 01/12/2026 | 14/12/2026 (planificada) | Corregido |
 | H06 | Defecto | Se pueden crear cuentas sin límite | Backend | Media | 3 | 30/11/2026 | 01/12/2026 | 14/12/2026 (planificada) | Corregido |
 | H07 | Defecto | El tiempo de respuesta revela qué emails tienen cuenta | Backend | Media | 3 | 30/11/2026 | 01/12/2026 | 14/12/2026 (planificada) | Corregido |
@@ -29,9 +29,9 @@ El detalle completo de cada corrección (decisiones, mensajes exactos, efectos s
 | H13 | Defecto | El título de la pestaña es siempre el mismo | Frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
 | H14 | Defecto | El historial corta en 100 viajes sin avisar | Backend y frontend | Baja | 5 | 30/11/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
 | H15 | Defecto | La aplicación no tiene ícono de pestaña | Frontend | Baja | 5 | 01/12/2026 | 01/12/2026 | 15/12/2026 (planificada) | Corregido |
-| H16 | Pedido del profesor | Vocabulario técnico en el Proyecto de mejora | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 (planificada) | Corregido |
-| H17 | Pedido del profesor | Registro de antes y después de cada hallazgo | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 (planificada) | Corregido |
-| H18 | Pedido del profesor | Links a la versión original y a la mejorada, funcionando | Despliegue y documentación | — | 11 | 01/12/2026 | 09/12/2026 | 10/12/2026 (planificada) | Corregido |
+| H16 | Pedido del profesor | Vocabulario técnico en el Proyecto de mejora | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 | Verificado |
+| H17 | Pedido del profesor | Registro de antes y después de cada hallazgo | Documentación | — | 11 | 01/12/2026 | 01/12/2026 | 10/12/2026 | Verificado |
+| H18 | Pedido del profesor | Links a la versión original y a la mejorada, funcionando | Despliegue y documentación | — | 11 | 01/12/2026 | 09/12/2026 | 10/12/2026 | Verificado |
 
 ## Avance por fecha
 
@@ -42,8 +42,8 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 | 30/11/2026 | H01 a H14 (auditoría) | — | — | 14 / 0 / 0 |
 | 01/12/2026 | H15 (al corregir H02); H16, H17 y H18 (pedidos del profesor) | H01 a H17 | Ninguno: la parte 1 no se pudo mostrar | 18 / 17 / 0 |
 | 09/12/2026 | — | H18 (las dos versiones publicadas y comprobadas) | — | 18 / 18 / 0 |
-| 10/12/2026 (planificada) | — | — | H01 a H04 (partes 1 y 2), H16, H17 y H18 | — |
-| 14/12/2026 (planificada) | — | Pedidos nuevos del 10/12, si los hay (1 o 2, con test primero) | H05 a H10 (partes 3 y 4) | — |
+| 10/12/2026 | — | — | H01 a H04 (partes 1 y 2), H16, H17 y H18: el profesor los aprobó, sin pedidos nuevos | 18 / 18 / 0 |
+| 14/12/2026 (planificada) | — | Sin pedidos nuevos del 10/12 | H05 a H10 (partes 3 y 4). Partes 1 y 2 unidas a `main` (H01 a H04 y H16 a H18 verificados) | 18 / 18 / 7 |
 | 15/12/2026 (planificada) | — | Pedidos nuevos del 14/12, si los hay (1 o 2, con test primero) | H11 a H15 (parte 5) | — |
 | 17/12/2026 (planificada) | — | Nada nuevo, salvo que no quede otra | Resumen del avance | **Entrega final**: todo lo aprobado unido a `main` y publicado, informe y documentación final |
 
@@ -113,7 +113,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 
 ## H01 — Se pueden probar contraseñas sin límite (fuerza bruta)
 
-- **Tipo:** Defecto · **Estado:** Corregido
+- **Tipo:** Defecto · **Estado:** Verificado
 - **Rama y commit:** `avances-dia-1` · "H01: límite de intentos de ingreso (RN35)"
 
 ### ANTES
@@ -140,12 +140,12 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests registrada en `docs/mejoras.md` (90 de 90). La salida completa de la suite está en `docs/pruebas/tests-backend-mejoras.txt` desde la rama `avances-dia-1-2`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 10/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** no se pudo mostrar el 01/12/2026; 10/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 10/12/2026 (real, en la clase)
+- **Mostrado en clase el:** no se pudo mostrar el 01/12/2026; 10/12/2026 · **Respuesta del profesor:** aprobó, sin pedidos nuevos. Unido a `main` el 14/12/2026.
 
 ## H02 — Dependencias con vulnerabilidades conocidas
 
-- **Tipo:** Defecto · **Estado:** Corregido
+- **Tipo:** Defecto · **Estado:** Verificado
 - **Rama y commit:** `avances-dia-1-2` · "H02: librerías sin vulnerabilidades conocidas"
 
 ### ANTES
@@ -171,12 +171,12 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** `docs/pruebas/npm-audit.txt`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 10/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 10/12/2026 (real, en la clase)
+- **Mostrado en clase el:** 10/12/2026 · **Respuesta del profesor:** aprobó, sin pedidos nuevos. Unido a `main` el 14/12/2026.
 
 ## H03 — Con contraseñas de más de 72 bytes, otra contraseña también entra
 
-- **Tipo:** Defecto · **Estado:** Corregido
+- **Tipo:** Defecto · **Estado:** Verificado
 - **Rama y commit:** `avances-dia-1-2` · "H03: contraseña de hasta 72 bytes (RN01)"
 
 ### ANTES
@@ -202,12 +202,12 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-backend-mejoras.txt`; respuestas de la API registradas en `docs/mejoras.md`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 10/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 10/12/2026 (real, en la clase)
+- **Mostrado en clase el:** 10/12/2026 · **Respuesta del profesor:** aprobó, sin pedidos nuevos. Unido a `main` el 14/12/2026.
 
 ## H04 — Registrar un pago no pide confirmación y no se puede deshacer
 
-- **Tipo:** Defecto · **Estado:** Corregido
+- **Tipo:** Defecto · **Estado:** Verificado
 - **Rama y commit:** `avances-dia-1-2` · "H04: confirmación antes de registrar un pago"
 
 ### ANTES
@@ -234,8 +234,8 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** salida de los tests en `docs/pruebas/tests-frontend-mejoras.txt`; mensajes de la pantalla registrados en `docs/mejoras.md`.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 10/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 10/12/2026 (real, en la clase)
+- **Mostrado en clase el:** 10/12/2026 · **Respuesta del profesor:** aprobó, sin pedidos nuevos. Unido a `main` el 14/12/2026.
 
 ## H05 — Faltan las cabeceras de seguridad (frontend y API)
 
@@ -579,7 +579,7 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 
 ## H16 — Vocabulario técnico en el Proyecto de mejora
 
-- **Tipo:** Pedido del profesor · **Estado:** Corregido
+- **Tipo:** Pedido del profesor · **Estado:** Verificado
 - **Rama y commit:** `avances-dia-1` · "H16 y H17: pedidos del profesor del 01/12 (vocabulario técnico y registro de antes y después)"
 
 ### ANTES
@@ -603,12 +603,12 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** el PDF nuevo y la salida de la verificación del índice.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 10/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 10/12/2026 (real, en la clase)
+- **Mostrado en clase el:** 10/12/2026 · **Respuesta del profesor:** aprobó, sin pedidos nuevos. Unido a `main` el 14/12/2026.
 
 ## H17 — Registro de antes y después de cada hallazgo
 
-- **Tipo:** Pedido del profesor · **Estado:** Corregido
+- **Tipo:** Pedido del profesor · **Estado:** Verificado
 - **Rama y commit:** `avances-dia-1` · "H16 y H17: pedidos del profesor del 01/12 (vocabulario técnico y registro de antes y después)"
 
 ### ANTES
@@ -632,12 +632,12 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** este archivo y el commit indicado.
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 10/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 10/12/2026 (real, en la clase)
+- **Mostrado en clase el:** 10/12/2026 · **Respuesta del profesor:** aprobó, sin pedidos nuevos. Unido a `main` el 14/12/2026.
 
 ## H18 — Links a la versión original y a la mejorada, funcionando
 
-- **Tipo:** Pedido del profesor · **Estado:** Corregido
+- **Tipo:** Pedido del profesor · **Estado:** Verificado
 - **Rama y commit:** `avances-dia-1` · "H18: registro del pedido de publicar la versión original y la mejorada"; `avances-dia-2-3` · "H18: permitir la API de la versión mejorada en las cabeceras de seguridad"
 
 ### ANTES
@@ -672,8 +672,8 @@ Registro de los cambios de fechas que informa el profesor (con `/profe`). No son
 - **Evidencia:** las respuestas anteriores de las dos APIs y las dos páginas, y la captura de H12 tomada en la versión original (`docs/pruebas/evidencias/H12-antes-cancelar-sin-confirmacion.png`).
 
 ### SEGUIMIENTO
-- **Revisión previa a la muestra:** 10/12/2026 (planificada, en la clase)
-- **Mostrado en clase el:** 10/12/2026 (planificada) · **Respuesta del profesor:** —
+- **Revisión previa a la muestra:** 10/12/2026 (real, en la clase)
+- **Mostrado en clase el:** 10/12/2026 · **Respuesta del profesor:** aprobó, sin pedidos nuevos. Unido a `main` el 14/12/2026.
 
 ---
 
