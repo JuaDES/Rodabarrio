@@ -43,7 +43,7 @@ Lo que pasó cada día (fechas reales) y lo que está planificado. Lo arma y lo 
 | 30/11/2026 | H01 a H14 (auditoría) | — | — | 14 / 0 / 0 |
 | 01/12/2026 | H15 (al corregir H02); H16, H17 y H18 (pedidos del profesor) | H01 a H17 | Ninguno: la parte 1 no se pudo mostrar | 18 / 17 / 0 |
 | 09/12/2026 | — | H18 (las dos versiones publicadas y comprobadas) | — | 18 / 18 / 0 |
-| 10/12/2026 | — | — | H01 a H04 (partes 1 y 2), H16, H17 y H18: el profesor los aprobó, sin pedidos nuevos | 18 / 18 / 0 |
+| 10/12/2026 | — | — | H01 a H04 (partes 1 y 2), H16, H17 y H18: el profesor los aprobó, sin pedidos nuevos | 18 / 18 / 7 |
 | 14/12/2026 | H19 (al comprobar H06 en la versión mejorada publicada) | H19 (en la rama `mejora/H19-limite-cuentas-render`); no hubo pedidos nuevos el 10/12 | H05 a H10 (partes 3 y 4): el profesor los aprobó, sin pedidos nuevos. Partes 1 a 4 unidas a `main` y publicadas. Al terminar la clase, el profesor avisó que fue la última. Después, por decisión de Juan, se unió todo a `main` (H11 a H15 y H19, sin muestra) | 19 / 19 / 13 |
 | [PENDIENTE: según consigna de Classroom] | — | — | Sin clase: H11 a H15 y H19 no se mostraron en clase | **Entrega final por Classroom**, con lo que pida la consigna |
 
